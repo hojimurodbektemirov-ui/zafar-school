@@ -75,9 +75,8 @@
   },
   {
     "ism": "Abboskhon Sharafutdinov",
-    "rasm": "abboskhon.jpg",
+    "rasm": "abboskhon-sharafutdinov-mx0o5w01.jpg",
     "yonalish": "til",
-    "video": "https://t.me/zafar_international_school/140",
     "uz": {
       "lavozim": "English instructor",
       "yutuq": "7.5",
@@ -88,26 +87,27 @@
       ],
       "batafsil": "IELTS 7.5, Speaking 8.5. Erkin muloqot, Listening va Speaking ko'nikmalari."
     },
+    "video": "https://t.me/zafar_international_school/140",
     "ru": {
       "ism": "Аббосхон Шарафутдинов",
       "lavozim": "Преподаватель английского",
       "yutuq": "7.5",
       "yutuq_izoh": "IELTS · Speaking 8.5",
+      "batafsil": "IELTS 7.5, Speaking 8.5. Свободное общение, навыки Listening и Speaking.",
       "fazilatlar": [
         "Свободное общение и Speaking-клуб",
         "Подготовка к экзамену IELTS"
-      ],
-      "batafsil": "IELTS 7.5, Speaking 8.5. Свободное общение, навыки Listening и Speaking."
+      ]
     },
     "en": {
       "lavozim": "English instructor",
       "yutuq": "7.5",
       "yutuq_izoh": "IELTS · Speaking 8.5",
+      "batafsil": "IELTS 7.5, Speaking 8.5. Free conversation, Listening and Speaking skills.",
       "fazilatlar": [
         "Free conversation and a Speaking club",
         "IELTS exam preparation"
-      ],
-      "batafsil": "IELTS 7.5, Speaking 8.5. Free conversation, Listening and Speaking skills."
+      ]
     }
   },
   {
