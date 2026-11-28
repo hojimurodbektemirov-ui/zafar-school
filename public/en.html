@@ -547,15 +547,18 @@ dialog.vb::backdrop{background:rgba(4,22,20,.9)}
 .tgrid::-webkit-scrollbar{display:none}
 .tgrid.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .tgrid img{-webkit-user-drag:none;pointer-events:none}
-.tcard{flex:0 0 calc((100% - 54px)/4.3);scroll-snap-align:start}
+.tcard{flex:0 0 calc((100% - 54px)/3.4);scroll-snap-align:start}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .tcard[hidden]{display:none}
 .t-cred{background:var(--ink);color:#fff;padding:22px 22px 52px;min-height:140px}
 .t-cred b{display:block;font-family:var(--display);font-size:clamp(30px,2.6vw,40px);line-height:1;color:var(--code);letter-spacing:-.01em}
 .t-cred span{display:block;margin-top:8px;font-size:14px;color:#CFE3DC;line-height:1.35}
-.t-who{padding:0 20px;margin-top:-38px}
-.t-who img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:4px solid var(--card);flex:none;background:var(--paper-2)}
-.t-who h3{font-size:16px;line-height:1.25;margin-top:12px}
+.t-photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+.t-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s ease}
+.tcard:hover .t-photo img{transform:scale(1.04)}
+.t-photo .t-cred{position:absolute;left:0;right:0;bottom:0;min-height:0;padding:70px 20px 18px;background:linear-gradient(rgba(14,61,56,0),rgba(8,36,33,.94) 58%)}
+.t-who{padding:18px 20px 0}
+.t-who h3{font-size:18px;line-height:1.25}
 .t-who .role{font-size:13px;color:var(--gold-d);font-weight:700;margin-top:3px}
 .tcard ul{list-style:none;padding:14px 20px 0;display:grid;gap:6px;flex:1}
 .tcard li{font-size:14px;color:var(--muted);padding-left:14px;position:relative}
@@ -571,7 +574,7 @@ dialog.tdlg{margin:auto;width:min(94vw,560px);border-radius:24px;background:var(
 dialog.tdlg::backdrop{background:rgba(4,22,20,.75)}
 .td-in{padding:28px;display:grid;gap:16px}
 .td-head{display:flex;gap:16px;align-items:center}
-.td-head img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+.td-head img{width:104px;height:130px;border-radius:16px;object-fit:cover;object-position:50% 20%;flex:none}
 .td-head h3{font-size:22px;line-height:1.2}
 .td-head .role{color:var(--gold-d);font-weight:700;font-size:14.5px;margin-top:4px}
 dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
@@ -581,7 +584,7 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 #tdList li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 #tdLink{justify-self:start}
 #tdLink[hidden]{display:none}
-@media (max-width:1050px){.tcard{flex-basis:calc((100% - 36px)/2.4)}}
+@media (max-width:1050px){.tcard{flex-basis:calc((100% - 36px)/2.3)}}
 @media (max-width:620px){.tgrid{gap:12px;margin:0 -16px;padding:0 16px 10px;scroll-padding:0 16px}.tcard{flex-basis:80%}.t-cred{min-height:0}.t-nav{display:none}}
 @media (max-width:440px){.brand small{display:none}}
 
@@ -1004,64 +1007,64 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 </div>
 <div class="tgrid row-scroll" id="tGrid">
 <article class="tcard" data-cat="it">
-        <div class="t-cred"><b>TOP</b><span>teacher · One Million Prompters, 6th place</span></div>
-        <div class="t-who"><img src="assets/teachers/xojimurod.jpg" alt="Xojimurod Bektemirov" width="72" height="72" loading="lazy"><div><h3>Xojimurod Bektemirov</h3><p class="role">Head of IT · AI and coding</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/xojimurod.jpg" alt="Xojimurod Bektemirov" width="480" height="600" loading="lazy"><div class="t-cred"><b>TOP</b><span>teacher · One Million Prompters, 6th place</span></div></div>
+        <div class="t-who"><h3>Xojimurod Bektemirov</h3><p class="role">Head of IT · AI and coding</p></div>
         <ul><li>6 years of experience, 50+ IT projects</li><li>ASTRUM Certified IT Educator, IC3</li></ul>
         <p class="t-bio" hidden>Head of the IT track. 6 years of experience and more than 50 IT projects. Professional training in Malaysia, Singapore and Türkiye. Prize winner of the national round of the "One Million Prompters" contest (6th place in the TOP-100). Holds the national ASTRUM Certified IT Educator certificate and the international IC3 Digital Literacy (Global Standard 6) certificate.</p>
         <button class="t-open" type="button">Read more</button>
       </article>
       <article class="tcard" data-cat="til" data-link="https://t.me/zafar_international_school/100">
-        <div class="t-cred"><b>2026</b><span>National Teacher of the Year winner</span></div>
-        <div class="t-who"><img src="assets/teachers/muhayyo.jpg" alt="Muhayyo Rahimova" width="72" height="72" loading="lazy"><div><h3>Muhayyo Rahimova</h3><p class="role">Uzbek language and literature · highest category</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/muhayyo.jpg" alt="Muhayyo Rahimova" width="480" height="600" loading="lazy"><div class="t-cred"><b>2026</b><span>National Teacher of the Year winner</span></div></div>
+        <div class="t-who"><h3>Muhayyo Rahimova</h3><p class="role">Uzbek language and literature · highest category</p></div>
         <ul><li>18 years of teaching experience</li><li>National Certificate A+</li></ul>
         <p class="t-bio" hidden>Winner of the national Teacher of the Year 2026 contest, National Certificate A+. 18 years of experience.</p>
         <button class="t-open" type="button">Read more</button>
       </article>
       <article class="tcard" data-cat="til" data-link="https://t.me/zafar_international_school/140">
-        <div class="t-cred"><b>7.5</b><span>IELTS · Speaking 8.5</span></div>
-        <div class="t-who"><img src="assets/teachers/abboskhon.jpg" alt="Abboskhon Sharafutdinov" width="72" height="72" loading="lazy"><div><h3>Abboskhon Sharafutdinov</h3><p class="role">English instructor</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/abboskhon.jpg" alt="Abboskhon Sharafutdinov" width="480" height="600" loading="lazy"><div class="t-cred"><b>7.5</b><span>IELTS · Speaking 8.5</span></div></div>
+        <div class="t-who"><h3>Abboskhon Sharafutdinov</h3><p class="role">English instructor</p></div>
         <ul><li>Free conversation and a Speaking club</li><li>IELTS exam preparation</li></ul>
         <p class="t-bio" hidden>IELTS 7.5, Speaking 8.5. Free conversation, Listening and Speaking skills.</p>
         <button class="t-open" type="button">Read more</button>
       </article>
       <article class="tcard" data-cat="math">
-        <div class="t-cred"><b>800</b><span>SAT Math · 800/800</span></div>
-        <div class="t-who"><img src="assets/teachers/baxriddin.jpg" alt="Baxriddin Davlatmurodov" width="72" height="72" loading="lazy"><div><h3>Baxriddin Davlatmurodov</h3><p class="role">Maths and SAT Math</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/baxriddin.jpg" alt="Baxriddin Davlatmurodov" width="480" height="600" loading="lazy"><div class="t-cred"><b>800</b><span>SAT Math · 800/800</span></div></div>
+        <div class="t-who"><h3>Baxriddin Davlatmurodov</h3><p class="role">Maths and SAT Math</p></div>
         <ul><li>100 students at 700+ in SAT Math</li><li>200+ students in universities</li></ul>
         <p class="t-bio" hidden>SAT Math 800/800, Mathematics A+. Coached 100 students to 700+ in SAT Math; 5 years of experience.</p>
         <button class="t-open" type="button">Read more</button>
       </article>
       <article class="tcard" data-cat="boshl" data-link="https://t.me/zafar_international_school/174">
-        <div class="t-cred"><b>22 years</b><span>of teaching experience</span></div>
-        <div class="t-who"><img src="assets/teachers/shoira.jpg" alt="Shoira Abdurahimova" width="72" height="72" loading="lazy"><div><h3>Shoira Abdurahimova</h3><p class="role">Primary teacher</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/shoira.jpg" alt="Shoira Abdurahimova" width="480" height="600" loading="lazy"><div class="t-cred"><b>22 years</b><span>of teaching experience</span></div></div>
+        <div class="t-who"><h3>Shoira Abdurahimova</h3><p class="role">Primary teacher</p></div>
         <ul><li>Interactive methods</li><li>Learning through play and project work</li></ul>
         <p class="t-bio" hidden>22 years of experience. An individual approach that follows each child's pace.</p>
         <button class="t-open" type="button">Read more</button>
       </article>
       <article class="tcard" data-cat="boshl" data-link="https://t.me/zafar_international_school/76">
-        <div class="t-cred"><b>27 years</b><span>of teaching experience</span></div>
-        <div class="t-who"><img src="assets/teachers/gulchexra.jpg" alt="Gulchexra Muhammadjonova" width="72" height="72" loading="lazy"><div><h3>Gulchexra Muhammadjonova</h3><p class="role">Primary teacher</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/gulchexra.jpg" alt="Gulchexra Muhammadjonova" width="480" height="600" loading="lazy"><div class="t-cred"><b>27 years</b><span>of teaching experience</span></div></div>
+        <div class="t-who"><h3>Gulchexra Muhammadjonova</h3><p class="role">Primary teacher</p></div>
         <ul><li>Teaches children to think for themselves</li><li>An individual approach to every child</li></ul>
         <p class="t-bio" hidden>27 years of experience. She raises curious, confident learners rather than grade-chasers.</p>
         <button class="t-open" type="button">Read more</button>
       </article>
       <article class="tcard" data-cat="boshl" data-link="https://t.me/zafar_international_school/77">
-        <div class="t-cred"><b>TIMSS</b><span>style mini tests</span></div>
-        <div class="t-who"><img src="assets/teachers/piroya.jpg" alt="Piroya Dehqonova" width="72" height="72" loading="lazy"><div><h3>Piroya Dehqonova</h3><p class="role">Primary teacher</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/piroya.jpg" alt="Piroya Dehqonova" width="480" height="600" loading="lazy"><div class="t-cred"><b>TIMSS</b><span>style mini tests</span></div></div>
+        <div class="t-who"><h3>Piroya Dehqonova</h3><p class="role">Primary teacher</p></div>
         <ul><li>7 years of experience</li><li>Visual materials and motivation</li></ul>
         <p class="t-bio" hidden>7 years of experience. Innovative methods, TIMSS-style mini tests and visual materials.</p>
         <button class="t-open" type="button">Read more</button>
       </article>
       <article class="tcard" data-cat="boshl" data-link="https://t.me/zafar_international_school/89">
-        <div class="t-cred"><b>Play</b><span>children find the answer themselves</span></div>
-        <div class="t-who"><img src="assets/teachers/ruxsora.jpg" alt="Ruxsora Abdujalilova" width="72" height="72" loading="lazy"><div><h3>Ruxsora Abdujalilova</h3><p class="role">Primary teacher</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/ruxsora.jpg" alt="Ruxsora Abdujalilova" width="480" height="600" loading="lazy"><div class="t-cred"><b>Play</b><span>children find the answer themselves</span></div></div>
+        <div class="t-who"><h3>Ruxsora Abdujalilova</h3><p class="role">Primary teacher</p></div>
         <ul><li>Hard topics in simple words</li><li>Interactive methods and practice</li></ul>
         <p class="t-bio" hidden>Games, practice and interactive methods: children find the answer themselves.</p>
         <button class="t-open" type="button">Read more</button>
       </article>
       <article class="tcard" data-cat="sanat" data-link="https://t.me/zafar_international_school/254">
-        <div class="t-cred"><b>Zulfiya</b><span>State Prize laureate</span></div>
-        <div class="t-who"><img src="assets/teachers/oygul.jpg" alt="Oygul Faziljanovna" width="72" height="72" loading="lazy"><div><h3>Oygul Faziljanovna</h3><p class="role">Fine art</p></div></div>
+        <div class="t-photo"><img src="assets/teachers/p/oygul.jpg" alt="Oygul Faziljanovna" width="480" height="600" loading="lazy"><div class="t-cred"><b>Zulfiya</b><span>State Prize laureate</span></div></div>
+        <div class="t-who"><h3>Oygul Faziljanovna</h3><p class="role">Fine art</p></div>
         <ul><li>An artist with 17 years of experience</li><li>Winner of international contests</li></ul>
         <p class="t-bio" hidden>Laureate of the Zulfiya State Prize, an artist with 17 years of experience and winner of international contests.</p>
         <button class="t-open" type="button">Read more</button>
@@ -1250,6 +1253,6 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 </div>
 </footer>
 <script defer src="js/t.en.js?v=4960fcf0"></script>
-<script defer="" src="js/site.js?v=c68e648c"></script>
+<script defer="" src="js/site.js?v=ed42184d"></script>
 </body>
 </html>

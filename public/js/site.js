@@ -246,7 +246,7 @@
   const tdlg = document.getElementById('tdlg');
   if (tdlg){
     tcards.forEach(c => c.querySelector('.t-open').addEventListener('click', () => {
-      document.getElementById('tdImg').src = c.querySelector('.t-who img').src;
+      document.getElementById('tdImg').src = c.querySelector('.t-photo img').src;
       document.getElementById('tdName').textContent = c.querySelector('h3').textContent;
       document.getElementById('tdRole').textContent = c.querySelector('.role').textContent;
       document.getElementById('tdCred').innerHTML = c.querySelector('.t-cred').innerHTML;

@@ -546,15 +546,18 @@ dialog.vb::backdrop{background:rgba(4,22,20,.9)}
 .tgrid::-webkit-scrollbar{display:none}
 .tgrid.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .tgrid img{-webkit-user-drag:none;pointer-events:none}
-.tcard{flex:0 0 calc((100% - 54px)/4.3);scroll-snap-align:start}
+.tcard{flex:0 0 calc((100% - 54px)/3.4);scroll-snap-align:start}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .tcard[hidden]{display:none}
 .t-cred{background:var(--ink);color:#fff;padding:22px 22px 52px;min-height:140px}
 .t-cred b{display:block;font-family:var(--display);font-size:clamp(30px,2.6vw,40px);line-height:1;color:var(--code);letter-spacing:-.01em}
 .t-cred span{display:block;margin-top:8px;font-size:14px;color:#CFE3DC;line-height:1.35}
-.t-who{padding:0 20px;margin-top:-38px}
-.t-who img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:4px solid var(--card);flex:none;background:var(--paper-2)}
-.t-who h3{font-size:16px;line-height:1.25;margin-top:12px}
+.t-photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+.t-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s ease}
+.tcard:hover .t-photo img{transform:scale(1.04)}
+.t-photo .t-cred{position:absolute;left:0;right:0;bottom:0;min-height:0;padding:70px 20px 18px;background:linear-gradient(rgba(14,61,56,0),rgba(8,36,33,.94) 58%)}
+.t-who{padding:18px 20px 0}
+.t-who h3{font-size:18px;line-height:1.25}
 .t-who .role{font-size:13px;color:var(--gold-d);font-weight:700;margin-top:3px}
 .tcard ul{list-style:none;padding:14px 20px 0;display:grid;gap:6px;flex:1}
 .tcard li{font-size:14px;color:var(--muted);padding-left:14px;position:relative}
@@ -570,7 +573,7 @@ dialog.tdlg{margin:auto;width:min(94vw,560px);border-radius:24px;background:var(
 dialog.tdlg::backdrop{background:rgba(4,22,20,.75)}
 .td-in{padding:28px;display:grid;gap:16px}
 .td-head{display:flex;gap:16px;align-items:center}
-.td-head img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+.td-head img{width:104px;height:130px;border-radius:16px;object-fit:cover;object-position:50% 20%;flex:none}
 .td-head h3{font-size:22px;line-height:1.2}
 .td-head .role{color:var(--gold-d);font-weight:700;font-size:14.5px;margin-top:4px}
 dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
@@ -580,7 +583,7 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 #tdList li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 #tdLink{justify-self:start}
 #tdLink[hidden]{display:none}
-@media (max-width:1050px){.tcard{flex-basis:calc((100% - 36px)/2.4)}}
+@media (max-width:1050px){.tcard{flex-basis:calc((100% - 36px)/2.3)}}
 @media (max-width:620px){.tgrid{gap:12px;margin:0 -16px;padding:0 16px 10px;scroll-padding:0 16px}.tcard{flex-basis:80%}.t-cred{min-height:0}.t-nav{display:none}}
 @media (max-width:440px){.brand small{display:none}}
 

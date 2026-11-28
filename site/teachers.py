@@ -32,6 +32,10 @@ def load():
                 fail(f'"{who}": uz ichida "{k}" yozilmagan')
     return data
 
+def photo(rasm):
+    # prepared 4:5 portrait (public/assets/teachers/p/) if there is one, else the uploaded photo
+    return 'p/' + rasm if os.path.exists(os.path.join(IMG_DIR, 'p', rasm)) else rasm
+
 def cards(lang, button, translit):
     e = html.escape
     x_ = lambda v: html.escape(v, quote=False)
@@ -49,8 +53,9 @@ def cards(lang, button, translit):
         link = f' data-link="{e(t["video"])}"' if t.get('video') else ''
         out.append(
             f'      <article class="tcard" data-cat="{e(t["yonalish"])}"{link}>\n'
-            f'        <div class="t-cred"><b>{x_(g("yutuq"))}</b><span>{x_(g("yutuq_izoh"))}</span></div>\n'
-            f'        <div class="t-who"><img src="assets/teachers/{e(t["rasm"])}" alt="{e(name)}" width="72" height="72" loading="lazy"><div><h3>{x_(name)}</h3><p class="role">{x_(g("lavozim"))}</p></div></div>\n'
+            f'        <div class="t-photo"><img src="assets/teachers/{e(photo(t["rasm"]))}" alt="{e(name)}" width="480" height="600" loading="lazy">'
+            f'<div class="t-cred"><b>{x_(g("yutuq"))}</b><span>{x_(g("yutuq_izoh"))}</span></div></div>\n'
+            f'        <div class="t-who"><h3>{x_(name)}</h3><p class="role">{x_(g("lavozim"))}</p></div>\n'
             f'        <ul>{"".join("<li>" + x_(x) + "</li>" for x in feats)}</ul>\n'
             f'        <p class="t-bio" hidden>{x_(g("batafsil"))}</p>\n'
             f'        <button class="t-open" type="button">{x_(button)}</button>\n'
