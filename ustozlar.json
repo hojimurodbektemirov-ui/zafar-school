@@ -148,9 +148,8 @@
   },
   {
     "ism": "Abdurahimova Shoira Shamsiddinovna",
-    "rasm": "shoira.jpg",
+    "rasm": "abdurahimova-shoira-shamsiddin-mx0o9qxj.jpg",
     "yonalish": "boshl",
-    "video": "https://t.me/zafar_international_school/174",
     "uz": {
       "lavozim": "Boshlang'ich sinf",
       "yutuq": "22 yil",
@@ -161,27 +160,28 @@
       ],
       "batafsil": "22 yillik tajriba. Har bir bolaning o'rganish tezligiga mos individual yondashuv."
     },
+    "video": "https://t.me/zafar_international_school/174",
     "ru": {
       "ism": "Абдурахимова Шоира Шамсиддиновна",
       "lavozim": "Начальные классы",
       "yutuq": "22 года",
       "yutuq_izoh": "педагогического опыта",
+      "batafsil": "Опыт 22 года. Индивидуальный подход с учётом темпа каждого ребёнка.",
       "fazilatlar": [
         "Интерактивные методы",
         "Обучение в игре и проектная работа"
-      ],
-      "batafsil": "Опыт 22 года. Индивидуальный подход с учётом темпа каждого ребёнка."
+      ]
     },
     "en": {
       "ism": "Shoira Abdurahimova",
       "lavozim": "Primary teacher",
       "yutuq": "22 years",
       "yutuq_izoh": "of teaching experience",
+      "batafsil": "22 years of experience. An individual approach that follows each child's pace.",
       "fazilatlar": [
         "Interactive methods",
         "Learning through play and project work"
-      ],
-      "batafsil": "22 years of experience. An individual approach that follows each child's pace."
+      ]
     }
   },
   {
