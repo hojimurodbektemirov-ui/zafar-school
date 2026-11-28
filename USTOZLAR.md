@@ -1,5 +1,8 @@
 # Ustoz qo'shish yoki o'zgartirish
 
+> **Eng oson yo'l: boshqaruv paneli** — https://zafar-school.uz/panel/ . U yerda yangilik va ustozlarni
+> forma orqali qo'shasiz, rasm o'zi kichraytiriladi. Quyidagi qo'lda tahrirlash usuli zaxira sifatida qoladi.
+
 Hammasi GitHub saytining o'zida qilinadi, kompyuterga hech narsa o'rnatish shart emas.
 O'zgarishni saqlaganingizdan 1–2 daqiqa o'tib sayt o'zi yangilanadi.
 

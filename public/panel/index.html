@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>ZIS · Boshqaruv paneli</title>
+<link rel="icon" href="../assets/logo-256.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<main id="loginView" class="login">
+  <div class="login-card">
+    <img src="../assets/logo-256.jpg" alt="" width="56" height="56">
+    <h1>Boshqaruv paneli</h1>
+    <p class="muted">Yangiliklar va ustozlarni qo'shish, tahrirlash. Saqlangandan 1–2 daqiqa o'tib saytda chiqadi.</p>
+    <form id="loginForm">
+      <label for="token">GitHub kaliti (token)</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." required>
+      <label class="check"><input type="checkbox" id="remember" checked> Shu qurilmada eslab qolish</label>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn" type="submit" id="loginBtn">Kirish</button>
+    </form>
+    <details class="howto">
+      <summary>Kalitni qanday olaman? (bir marta, 2 daqiqa)</summary>
+      <ol>
+        <li>GitHub'ga kiring va shu havolani oching: <b>github.com/settings/personal-access-tokens/new</b></li>
+        <li><b>Token name</b>: <code>ZIS panel</code>. <b>Expiration</b>: 1 yil (366 days).</li>
+        <li><b>Repository access</b> → <b>Only select repositories</b> → <code>zafar-school</code> ni tanlang.</li>
+        <li><b>Permissions → Repository permissions</b>:
+          <b>Contents</b> → <i>Read and write</i>, <b>Actions</b> → <i>Read-only</i> (sayt yangilanishini ko'rish uchun).</li>
+        <li>Pastda <b>Generate token</b> → chiqqan <code>github_pat_...</code> kalitni nusxalab shu yerga qo'ying.</li>
+      </ol>
+      <p class="muted">Kalit faqat sizning brauzeringizda saqlanadi va faqat shu bitta repozitoriyga ruxsat beradi. Uni hech kimga yubormang. Telefon yo'qolsa, GitHub'da kalitni o'chirib qo'ying.</p>
+    </details>
+  </div>
+</main>
+
+<!-- APP -->
+<div id="appView" hidden>
+  <header class="top">
+    <a class="brand" href="../" target="_blank" rel="noopener"><img src="../assets/logo-256.jpg" alt="" width="36" height="36"><span>ZIS panel</span></a>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="news" aria-selected="true">Yangiliklar</button>
+      <button role="tab" data-tab="teachers" aria-selected="false">Ustozlar</button>
+    </nav>
+    <div class="who"><span id="deploy" class="deploy" hidden></span><button class="btn ghost small" id="logout">Chiqish</button></div>
+  </header>
+
+  <main class="wrap">
+    <section id="tab-news">
+      <div class="bar"><h2>Yangiliklar</h2><button class="btn" id="addNews">+ Yangi yangilik</button></div>
+      <p class="muted">Saytda eng yangi 8 tasi chiqadi. 📌 "Muhim" belgilangani eng boshida, katta kartada turadi.</p>
+      <div class="list" id="newsList"></div>
+    </section>
+    <section id="tab-teachers" hidden>
+      <div class="bar"><h2>Ustozlar</h2><button class="btn" id="addTeacher">+ Yangi ustoz</button></div>
+      <p class="muted">Saytda shu tartibda chiqadi. ↑ ↓ bilan joyini o'zgartiring.</p>
+      <div class="list" id="teacherList"></div>
+    </section>
+  </main>
+</div>
+
+<!-- NEWS FORM -->
+<dialog id="newsDlg" class="dlg">
+  <form id="newsForm" method="dialog">
+    <h3 id="newsTitle">Yangi yangilik</h3>
+    <div class="photo-pick">
+      <img id="newsPrev" alt="" hidden>
+      <label class="btn ghost small">Rasm tanlash<input type="file" accept="image/*" id="newsFile" hidden></label>
+      <button type="button" class="btn ghost small" id="newsNoImg">Rasmsiz</button>
+    </div>
+    <label>Sarlavha *<input name="sarlavha" required maxlength="120"></label>
+    <label>Qisqa matn<textarea name="matn" rows="3" maxlength="300"></textarea></label>
+    <div class="row2">
+      <label>Sana *<input name="sana" type="date" required></label>
+      <label>Havola (Telegram post)<input name="havola" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
+    </div>
+    <label class="check"><input type="checkbox" name="muhim"> 📌 Muhim: eng boshida katta kartada chiqsin</label>
+    <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
+      <label>RU sarlavha<input name="ru_sarlavha" maxlength="120"></label>
+      <label>RU matn<textarea name="ru_matn" rows="2" maxlength="300"></textarea></label>
+      <label>EN sarlavha<input name="en_sarlavha" maxlength="120"></label>
+      <label>EN matn<textarea name="en_matn" rows="2" maxlength="300"></textarea></label>
+      <p class="muted small">Yozilmasa, rus va ingliz sahifalarida o'zbekcha chiqadi.</p>
+    </details>
+    <p class="err" id="newsErr" role="alert"></p>
+    <div class="actions"><button type="button" class="btn ghost" data-close>Bekor qilish</button><button class="btn" type="submit" id="newsSave">Saqlash</button></div>
+  </form>
+</dialog>
+
+<!-- TEACHER FORM -->
+<dialog id="teacherDlg" class="dlg">
+  <form id="teacherForm" method="dialog">
+    <h3 id="teacherTitle">Yangi ustoz</h3>
+    <div class="photo-pick">
+      <img id="teacherPrev" alt="" hidden class="portrait">
+      <label class="btn ghost small">Rasm tanlash *<input type="file" accept="image/*" id="teacherFile" hidden></label>
+      <span class="muted small">Tik (vertikal) rasm yaxshi chiqadi, yuz yuqori qismda.</span>
+    </div>
+    <div class="row2">
+      <label>Ism-familiya *<input name="ism" required maxlength="80"></label>
+      <label>Yo'nalish *<select name="yonalish" required>
+        <option value="boshl">Boshlang'ich sinf</option><option value="til">Tillar</option>
+        <option value="math">Matematika va SAT</option><option value="it">IT</option><option value="sanat">San'at</option>
+      </select></label>
+    </div>
+    <label>Lavozim *<input name="lavozim" required maxlength="80" placeholder="Ingliz tili o'qituvchisi"></label>
+    <div class="row2">
+      <label>Katta yozuv *<input name="yutuq" required maxlength="12" placeholder="7.5 · TOP · 22 yil"></label>
+      <label>Uning ostidagi matn *<input name="yutuq_izoh" required maxlength="60" placeholder="IELTS · Speaking 8.5"></label>
+    </div>
+    <label>Fazilatlar (har biri yangi qatordan, 2 ta)<textarea name="fazilatlar" rows="2" maxlength="200"></textarea></label>
+    <label>Batafsil (to'liq izoh) *<textarea name="batafsil" rows="3" required maxlength="600"></textarea></label>
+    <label>Video tanishuv havolasi (ixtiyoriy)<input name="video" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
+    <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
+      <div class="row2"><label>RU ism<input name="ru_ism" maxlength="80"></label><label>RU lavozim<input name="ru_lavozim" maxlength="80"></label></div>
+      <div class="row2"><label>RU katta yozuv<input name="ru_yutuq" maxlength="12"></label><label>RU ostidagi matn<input name="ru_yutuq_izoh" maxlength="60"></label></div>
+      <label>RU fazilatlar<textarea name="ru_fazilatlar" rows="2" maxlength="200"></textarea></label>
+      <label>RU batafsil<textarea name="ru_batafsil" rows="2" maxlength="600"></textarea></label>
+      <div class="row2"><label>EN ism<input name="en_ism" maxlength="80"></label><label>EN lavozim<input name="en_lavozim" maxlength="80"></label></div>
+      <div class="row2"><label>EN katta yozuv<input name="en_yutuq" maxlength="12"></label><label>EN ostidagi matn<input name="en_yutuq_izoh" maxlength="60"></label></div>
+      <label>EN fazilatlar<textarea name="en_fazilatlar" rows="2" maxlength="200"></textarea></label>
+      <label>EN batafsil<textarea name="en_batafsil" rows="2" maxlength="600"></textarea></label>
+    </details>
+    <p class="err" id="teacherErr" role="alert"></p>
+    <div class="actions"><button type="button" class="btn ghost" data-close>Bekor qilish</button><button class="btn" type="submit" id="teacherSave">Saqlash</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="panel.js"></script>
+</body>
+</html>

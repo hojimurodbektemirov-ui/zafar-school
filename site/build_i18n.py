@@ -9,6 +9,7 @@ sys.path.insert(0, HERE)
 from i18n_core import units, skip_el, to_new_alphabet, ATTRS, norm
 import strings
 import teachers
+import news
 
 ROOT = os.path.dirname(HERE)
 PUB = os.path.join(ROOT, 'public')
@@ -133,9 +134,17 @@ if __name__ == '__main__':
         mark = html[html.index('<!--USTOZLAR'):]
         mark = mark[:mark.index('-->') + 3]
         html = html.replace(mark, teachers.cards(lang, btn, to_new_alphabet).lstrip(), 1)
+        lab = {'tg': "Telegram'da o'qish", 'more': 'Batafsil'}
+        if lang != 'uz':
+            lab = {k: tr[v][lang] for k, v in lab.items()}
+        else:
+            lab = {k: to_new_alphabet(v) for k, v in lab.items()}
+        mark = html[html.index('<!--YANGILIKLAR'):]
+        mark = mark[:mark.index('-->') + 3]
+        html = html.replace(mark, news.cards(lang, lab, to_new_alphabet).lstrip(), 1)
         open(os.path.join(PUB, page), 'w', encoding='utf-8').write(html)
         print(f'public/{page}: {len(html)//1024} KB')
-    open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /admin/\nDisallow: /designs/\nSitemap: {SITE}sitemap.xml\n')
+    open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /admin/\nDisallow: /designs/\nDisallow: /panel/\nSitemap: {SITE}sitemap.xml\n')
     alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{url(p)}"/>' for c, p in PAGES.items())
     sm = ''.join(f'<url><loc>{url(p)}</loc>{alt}</url>' for p in PAGES.values())
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + sm + '</urlset>\n')

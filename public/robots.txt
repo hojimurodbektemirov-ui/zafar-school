@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /designs/
+Disallow: /panel/
 Sitemap: https://zafar-school.uz/sitemap.xml
