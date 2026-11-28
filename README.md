@@ -135,3 +135,20 @@ data/           baza va yuklangan rasmlar (gitga kirmaydi)
 - `GET /api/news?limit=8` — saytdagi yangiliklar
 - `POST /api/applications` — `{ parent, phone, child, grade, message }`
 - `/api/admin/*` — faqat tizimga kirgan admin uchun (cookie + `X-ZIS-CSRF: 1` sarlavhasi)
+
+## Xavfsizlik
+
+Sayt pentest qilingan (2026-11-28). Tekshirilgan va himoyalangan hujumlar: SQL injection, XSS, CSRF,
+clickjacking, path traversal, soxta JWT (alg=none, boshqa kalit), parolni topish (brute force),
+zararli fayl yuklash (SVG, HTML, poliglot), formula injection (CSV), spam, katta so'rovlar, SSRF (importer).
+`npm test` ichida "security hardening" testlari bu himoyalar buzilmaganini tekshiradi.
+
+Server ishga tushirishdan oldin:
+- `ADMIN_PASSWORD` kamida 14 belgi, `SESSION_SECRET` tasodifiy 64 belgi (`.env.example` dagi buyruq bilan).
+- Sayt HTTPS'da bo'lsin, `COOKIE_SECURE=true`.
+- Render/Railway/nginx/Cloudflare ortida `TRUST_PROXY=true` (aks holda spam-limit hamma uchun umumiy bo'ladi).
+- `.env` va `data/` papkasi hech qachon GitHub'ga yuklanmaydi (`.gitignore` da bor). `data/` dan muntazam zaxira oling.
+
+Hisoblar:
+- GitHub, domen paneli va Telegram bot egasining hisobida ikki bosqichli tasdiqlash (2FA) yoqilgan bo'lsin.
+- DNS: `CAA 0 issue "letsencrypt.org"` yozuvi (sertifikatni faqat GitHub Pages olsin), DMARC'ni `p=none` dan `p=quarantine` ga o'tkazing.

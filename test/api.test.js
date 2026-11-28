@@ -8,7 +8,7 @@ import { openDb } from '../src/db.js';
 import { ensureAdmin } from '../src/auth.js';
 import { seedNews } from '../src/seed.js';
 import { createApp } from '../src/app.js';
-import { parseChannelHtml, titleFromText } from '../src/importer.js';
+import { parseChannelHtml, titleFromText, safeImageUrl } from '../src/importer.js';
 
 const FIXTURE = fs.readFileSync(new URL('./fixtures/channel.html', import.meta.url), 'utf8');
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1]);
@@ -209,5 +209,38 @@ describe('importer parsing', () => {
   test('builds clean titles', () => {
     assert.equal(titleFromText('🏆 ZIS Iqtidor Granti — g‘oliblar aniqlandi 🎉\n\n12 nafar'), 'ZIS Iqtidor Granti — g‘oliblar aniqlandi');
     assert.equal(titleFromText('❄️ ZIS | Qishki kun tartibi\n📅 Noyabr'), 'ZIS | Qishki kun tartibi');
+  });
+});
+
+describe('security hardening', () => {
+  test('logout revokes the session on the server (a copied cookie stops working)', async () => {
+    const res = await post('/api/admin/login', { username: 'admin', password: 'new-password-456' }); // changed by the admin suite
+    assert.equal(res.status, 200);
+    const cookie = res.headers.get('set-cookie').split(';')[0];
+    assert.equal((await fetch(base + '/api/admin/me', { headers: { cookie } })).status, 200);
+    await fetch(base + '/api/admin/logout', { method: 'POST', headers: { cookie } });
+    assert.equal((await fetch(base + '/api/admin/me', { headers: { cookie } })).status, 401);
+  });
+
+  test('non-string credentials and oversized bodies are rejected cleanly', async () => {
+    assert.equal((await post('/api/admin/login', { username: 'admin', password: ['test-password-123'] })).status, 401);
+    const big = await post('/api/admin/login', { username: 'a'.repeat(60000), password: 'x' });
+    assert.ok([413, 429].includes(big.status), `got ${big.status}`); // 429 = login limiter already hit by earlier tests
+    assert.doesNotMatch(await big.text(), /at |Error:/);
+    const trav = await fetch(base + '/uploads/%2e%2e/test.db');
+    assert.ok([403, 404].includes(trav.status));
+    assert.doesNotMatch(await trav.text(), /SQLite|at /);
+  });
+
+  test('importer downloads pictures only from Telegram hosts over https', () => {
+    assert.ok(safeImageUrl('https://cdn4.telesco.pe/file/abc.jpg'));
+    assert.equal(safeImageUrl('http://cdn4.telesco.pe/file/abc.jpg'), null);
+    assert.equal(safeImageUrl('https://169.254.169.254/latest/meta-data'), null);
+    assert.equal(safeImageUrl('https://telesco.pe.evil.example/x.jpg'), null);
+    assert.equal(safeImageUrl('file:///etc/passwd'), null);
+  });
+
+  test('responses carry a Permissions-Policy header', async () => {
+    assert.match((await fetch(base + '/')).headers.get('permissions-policy'), /camera=\(\)/);
   });
 });

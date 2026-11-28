@@ -1267,9 +1267,9 @@
   "ru": "<a href=\"#yonalish\">Направления</a><a href=\"#sat-ap\">SAT · AP</a><a href=\"#ustozlar\">Учителя</a><a href=\"#qabul\">Приём</a><a href=\"#aloqa\">Контакты</a>",
   "en": "<a href=\"#yonalish\">Programs</a><a href=\"#sat-ap\">SAT · AP</a><a href=\"#ustozlar\">Teachers</a><a href=\"#qabul\">Admissions</a><a href=\"#aloqa\">Contact</a>"
  },
- "<span>© 2026 ZIS. All rights reserved.</span> <a class=\"dev-sign\" href=\"http://xojimurodbektemirov.uz/\" rel=\"noopener\" target=\"_blank\" title=\"Sayt muallifi\"><span class=\"tag\">&lt;/&gt;</span><span>Developed by <b><em>Master Xojimurod</em></b></span><i aria-hidden=\"true\" class=\"caret\"></i></a>": {
-  "ru": "<span>© 2026 ZIS. All rights reserved.</span> <a class=\"dev-sign\" href=\"http://xojimurodbektemirov.uz/\" rel=\"noopener\" target=\"_blank\" title=\"Автор сайта\"><span class=\"tag\">&lt;/&gt;</span><span>Developed by <b><em>Master Xojimurod</em></b></span><i aria-hidden=\"true\" class=\"caret\"></i></a>",
-  "en": "<span>© 2026 ZIS. All rights reserved.</span> <a class=\"dev-sign\" href=\"http://xojimurodbektemirov.uz/\" rel=\"noopener\" target=\"_blank\" title=\"Site author\"><span class=\"tag\">&lt;/&gt;</span><span>Developed by <b><em>Master Xojimurod</em></b></span><i aria-hidden=\"true\" class=\"caret\"></i></a>"
+ "<span>© 2026 ZIS. All rights reserved.</span> <a class=\"dev-sign\" href=\"https://xojimurodbektemirov.uz/\" rel=\"noopener\" target=\"_blank\" title=\"Sayt muallifi\"><span class=\"tag\">&lt;/&gt;</span><span>Developed by <b><em>Master Xojimurod</em></b></span><i aria-hidden=\"true\" class=\"caret\"></i></a>": {
+  "ru": "<span>© 2026 ZIS. All rights reserved.</span> <a class=\"dev-sign\" href=\"https://xojimurodbektemirov.uz/\" rel=\"noopener\" target=\"_blank\" title=\"Автор сайта\"><span class=\"tag\">&lt;/&gt;</span><span>Developed by <b><em>Master Xojimurod</em></b></span><i aria-hidden=\"true\" class=\"caret\"></i></a>",
+  "en": "<span>© 2026 ZIS. All rights reserved.</span> <a class=\"dev-sign\" href=\"https://xojimurodbektemirov.uz/\" rel=\"noopener\" target=\"_blank\" title=\"Site author\"><span class=\"tag\">&lt;/&gt;</span><span>Developed by <b><em>Master Xojimurod</em></b></span><i aria-hidden=\"true\" class=\"caret\"></i></a>"
  },
  "Zafar International School — bosh sahifa": {
   "ru": "Zafar International School — главная",

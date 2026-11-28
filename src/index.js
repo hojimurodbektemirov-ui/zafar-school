@@ -17,6 +17,7 @@ if (generated) {
   log("Bu parolni saqlab qo'ying va admin panelda o'zgartiring.");
   log('==================================================');
 }
+if (cfg.production && !cfg.trustProxy) log("Eslatma: server Render/Railway/nginx ortida bo'lsa TRUST_PROXY=true qiling, aks holda spam-limit hamma uchun umumiy bo'lib qoladi.");
 if (cfg.ephemeralSecret) log("Ogohlantirish: SESSION_SECRET berilmagan, server qayta ishga tushsa sessiyalar o'chadi.");
 const seeded = seedNews(db, cfg);
 if (seeded) log(`${seeded} ta boshlang'ich yangilik qo'shildi.`);

@@ -17,7 +17,9 @@
   /* swapping word in headline */
   const words = T.swap;
   let wi = 0; const sw = document.getElementById('swap');
-  if (!reduce) setInterval(() => { wi = (wi+1) % words.length; sw.textContent = words[wi]; }, 2200);
+  if (!reduce) setInterval(() => {
+  // Clickjacking defence for static hosting (GitHub Pages cannot send X-Frame-Options)
+  if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch { document.documentElement.style.display = 'none'; } return; } wi = (wi+1) % words.length; sw.textContent = words[wi]; }, 2200);
 
   /* terminal */
   const scripts = T.term;

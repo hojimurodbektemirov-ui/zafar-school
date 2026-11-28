@@ -29,6 +29,8 @@ jobs:
           python-version: '3.12'
       # ustozlar.json va tarjimalardan uz/ru/en sahifalarini qayta yig'adi
       - run: pip install beautifulsoup4 && python site/build_i18n.py
+      # admin panel works only with the server; old design drafts are not part of the site
+      - run: rm -rf public/admin public/designs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

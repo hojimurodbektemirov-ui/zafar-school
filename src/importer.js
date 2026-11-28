@@ -8,6 +8,15 @@ const decode = (s) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, k) => ENT[k]);
 
+// Pictures are fetched only from Telegram's own hosts (no requests to arbitrary or internal addresses).
+const IMG_HOST = /^(?:[a-z0-9-]+\.)*(?:telesco\.pe|telegram\.org|t\.me|cdn-telegram\.org)$/i;
+export function safeImageUrl(u) {
+  try { const x = new URL(u); return x.protocol === 'https:' && IMG_HOST.test(x.hostname) ? x.href : null; } catch { return null; }
+}
+const sniff = (b) => (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? 'jpg'
+  : b.subarray(0, 4).toString('hex') === '89504e47' ? 'png'
+  : b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP' ? 'webp' : null);
+
 /** Parse the public channel preview page (t.me/s/<channel>) into posts. */
 export function parseChannelHtml(html, channel) {
   const posts = [];
@@ -54,13 +63,15 @@ export async function importChannel({ db, cfg, fetchImpl = globalThis.fetch, log
     if (title.length < 3) continue;
 
     let image = '';
+    const src = safeImageUrl(p.photo);
     try {
-      const img = await fetchImpl(p.photo);
-      const type = img.headers.get('content-type') || '';
-      if (img.ok && type.startsWith('image/')) {
+      const img = src ? await fetchImpl(src, { redirect: 'error' }) : null;
+      const type = img?.headers.get('content-type') || '';
+      if (img?.ok && type.startsWith('image/')) {
         const buf = Buffer.from(await img.arrayBuffer());
-        if (buf.length < 8 * 1024 * 1024) {
-          const name = `tg-${p.id}.jpg`;
+        const ext = sniff(buf);
+        if (ext && buf.length < 8 * 1024 * 1024) {
+          const name = `tg-${p.id}.${ext}`;
           fs.writeFileSync(path.join(cfg.uploadsDir, name), buf);
           image = `/uploads/${name}`;
         }

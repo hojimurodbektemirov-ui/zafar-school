@@ -4,7 +4,7 @@ import path from 'node:path';
 import express from 'express';
 import multer from 'multer';
 import rateLimit from 'express-rate-limit';
-import { COOKIE, checkLogin, cookieOptions, issueToken, requireAdmin, setPassword } from '../auth.js';
+import { COOKIE, checkLogin, cookieOptions, issueToken, requireAdmin, revokeSessions, setPassword, verifyToken } from '../auth.js';
 import { STATUSES, STATUS_LABELS, formatPhone, validateNews } from '../validate.js';
 import { importChannel } from '../importer.js';
 import { getMeta } from '../db.js';
@@ -48,19 +48,30 @@ export function adminRouter({ db, cfg, telegram, log, fetchImpl }) {
   const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false,
     message: { error: "Juda ko'p urinish. 15 daqiqadan so'ng qayta urinib ko'ring." } });
 
-  r.post('/login', loginLimiter, json, (req, res) => {
-    const admin = checkLogin(db, req.body?.username, req.body?.password);
+  // Second limit per username: slows a password-guessing attack spread over many IP addresses.
+  const userLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false,
+    keyGenerator: (req) => 'u:' + String(req.body?.username ?? '').toLowerCase().slice(0, 60),
+    validate: { keyGeneratorIpFallback: false },
+    message: { error: "Bu login uchun juda ko'p urinish. 1 soatdan so'ng qayta urinib ko'ring." } });
+
+  r.post('/login', loginLimiter, json, userLimiter, async (req, res) => {
+    const admin = await checkLogin(db, req.body?.username, req.body?.password);
     if (!admin) return res.status(401).json({ error: "Login yoki parol noto'g'ri." });
     res.cookie(COOKIE, issueToken(cfg, admin), cookieOptions(cfg));
     res.json({ ok: true, username: admin.username });
   });
-  r.post('/logout', (_req, res) => { res.clearCookie(COOKIE, { path: '/' }); res.json({ ok: true }); });
+  r.post('/logout', (req, res) => {
+    // Revoke the token on the server too, so a copied cookie stops working after logout.
+    try { revokeSessions(db, verifyToken(cfg, req.cookies?.[COOKIE]).sub); } catch { /* already invalid */ }
+    res.clearCookie(COOKIE, { path: '/' });
+    res.json({ ok: true });
+  });
   r.get('/me', auth, (req, res) => res.json({ username: req.admin.username }));
 
-  r.post('/password', auth, json, (req, res) => {
+  r.post('/password', auth, json, async (req, res) => {
     const { current, next } = req.body || {};
-    if (!checkLogin(db, req.admin.username, current)) return res.status(400).json({ error: "Joriy parol noto'g'ri." });
-    if (typeof next !== 'string' || next.length < 10) return res.status(400).json({ error: "Yangi parol kamida 10 ta belgi bo'lsin." });
+    if (!(await checkLogin(db, req.admin.username, current))) return res.status(400).json({ error: "Joriy parol noto'g'ri." });
+    if (typeof next !== 'string' || next.length < 10 || next.length > 200) return res.status(400).json({ error: "Yangi parol kamida 10 ta belgi bo'lsin." });
     setPassword(db, req.admin.username, next);
     const admin = db.prepare('SELECT * FROM admins WHERE username = ?').get(req.admin.username);
     res.cookie(COOKIE, issueToken(cfg, admin), cookieOptions(cfg));
