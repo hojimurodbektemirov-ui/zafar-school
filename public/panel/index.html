@@ -46,14 +46,33 @@
   <header class="top">
     <a class="brand" href="../" target="_blank" rel="noopener"><img src="../assets/logo-256.jpg" alt="" width="36" height="36"><span>ZIS panel</span></a>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="news" aria-selected="true">Yangiliklar</button>
+      <button role="tab" data-tab="home" aria-selected="true">Bosh sahifa</button>
+      <button role="tab" data-tab="news" aria-selected="false">Yangiliklar</button>
       <button role="tab" data-tab="teachers" aria-selected="false">Ustozlar</button>
+      <button role="tab" data-tab="gallery" aria-selected="false">Galereya</button>
+      <button role="tab" data-tab="announce" aria-selected="false">E'lon</button>
+      <button role="tab" data-tab="history" aria-selected="false">Tarix</button>
     </nav>
     <div class="who"><span id="deploy" class="deploy" hidden></span><button class="btn ghost small" id="logout">Chiqish</button></div>
   </header>
 
   <main class="wrap">
-    <section id="tab-news">
+    <section id="tab-home">
+      <div class="bar"><h2>Xush kelibsiz!</h2><a class="btn ghost" href="../" target="_blank" rel="noopener">Saytni ochish ↗</a></div>
+      <p class="muted">Bu yerda saytdagi yangiliklar, ustozlar, galereya va e'lonni boshqarasiz. Har bir saqlash 1–2 daqiqada saytda chiqadi.</p>
+      <div class="stats" id="stats"></div>
+      <h3 class="sub">Tezkor amallar</h3>
+      <div class="quick">
+        <button class="btn" data-go="news" data-add="1">+ Yangilik</button>
+        <button class="btn ghost" data-go="teachers" data-add="1">+ Ustoz</button>
+        <button class="btn ghost" data-go="gallery" data-add="1">+ Galereyaga rasm</button>
+        <button class="btn ghost" data-go="announce">E'lonni o'zgartirish</button>
+      </div>
+      <h3 class="sub">So'nggi o'zgarishlar</h3>
+      <div class="list" id="recent"></div>
+    </section>
+
+    <section id="tab-news" hidden>
       <div class="bar"><h2>Yangiliklar</h2><button class="btn" id="addNews">+ Yangi yangilik</button></div>
       <p class="muted">Saytda eng yangi 8 tasi chiqadi. 📌 "Muhim" belgilangani eng boshida, katta kartada turadi.</p>
       <div class="list" id="newsList"></div>
@@ -62,6 +81,43 @@
       <div class="bar"><h2>Ustozlar</h2><button class="btn" id="addTeacher">+ Yangi ustoz</button></div>
       <p class="muted">Saytda shu tartibda chiqadi. ↑ ↓ bilan joyini o'zgartiring.</p>
       <div class="list" id="teacherList"></div>
+    </section>
+
+    <section id="tab-gallery" hidden>
+      <div class="bar"><h2>Galereya</h2><button class="btn" id="addGallery">+ Rasm qo'shish</button></div>
+      <p class="muted">"Maktab hayotidan kadrlar" bo'limi. Saytda shu tartibda, bir qatorda chiqadi.</p>
+      <div class="list grid" id="galleryList"></div>
+    </section>
+
+    <section id="tab-announce" hidden>
+      <div class="bar"><h2>E'lon</h2></div>
+      <p class="muted">Saytning eng tepasida yashil chiziqda chiqadigan qisqa xabar. Masalan: qabul, ochiq eshiklar kuni, tadbir.</p>
+      <form id="annForm" class="card-form">
+        <div class="ann-preview" id="annPreview" aria-hidden="true"></div>
+        <label class="check big"><input type="checkbox" name="yoqilgan"> E'lon saytda ko'rinsin</label>
+        <label>Matn *<input name="matn" maxlength="120" placeholder="2027-2028 o'quv yiliga qabul ochiq!"></label>
+        <label>Bosilganda qayerga o'tsin
+          <select name="havola_tur">
+            <option value="#qabul">Qabul bo'limiga (ariza formasi)</option>
+            <option value="#aloqa">Aloqa bo'limiga</option>
+            <option value="#yangiliklar">Yangiliklarga</option>
+            <option value="custom">Boshqa havola (Telegram post va h.k.)</option>
+            <option value="">Hech qayerga (oddiy yozuv)</option>
+          </select></label>
+        <label id="annCustom" hidden>Havola<input name="havola" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
+        <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
+          <label>RU matn<input name="ru" maxlength="120"></label>
+          <label>EN matn<input name="en" maxlength="120"></label>
+        </details>
+        <p class="err" id="annErr" role="alert"></p>
+        <div class="actions"><button class="btn" type="submit" id="annSave">Saqlash</button></div>
+      </form>
+    </section>
+
+    <section id="tab-history" hidden>
+      <div class="bar"><h2>O'zgarishlar tarixi</h2><button class="btn ghost" id="histReload">Yangilash</button></div>
+      <p class="muted">Kim, qachon, nimani o'zgartirgani. Xato saqlangan bo'lsa, "Shu holatga qaytarish" tugmasi o'sha bo'limni o'sha paytdagi holatiga qaytaradi.</p>
+      <div class="list" id="historyList"></div>
     </section>
   </main>
 </div>
@@ -82,6 +138,7 @@
       <label>Havola (Telegram post)<input name="havola" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
     </div>
     <label class="check"><input type="checkbox" name="muhim"> 📌 Muhim: eng boshida katta kartada chiqsin</label>
+    <label class="check"><input type="checkbox" name="yashirin"> 🙈 Yashirin (qoralama): saytda hozircha chiqmasin</label>
     <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
       <label>RU sarlavha<input name="ru_sarlavha" maxlength="120"></label>
       <label>RU matn<textarea name="ru_matn" rows="2" maxlength="300"></textarea></label>
@@ -130,6 +187,29 @@
     </details>
     <p class="err" id="teacherErr" role="alert"></p>
     <div class="actions"><button type="button" class="btn ghost" data-close>Bekor qilish</button><button class="btn" type="submit" id="teacherSave">Saqlash</button></div>
+  </form>
+</dialog>
+
+<!-- GALLERY FORM -->
+<dialog id="galleryDlg" class="dlg">
+  <form id="galleryForm" method="dialog">
+    <h3 id="galleryTitle">Galereyaga rasm</h3>
+    <div class="photo-pick">
+      <img id="galleryPrev" alt="" hidden>
+      <label class="btn ghost small">Rasm tanlash *<input type="file" accept="image/*" id="galleryFile" hidden></label>
+    </div>
+    <label>Sarlavha *<input name="sarlavha" required maxlength="60" placeholder="Tasviriy san'at darsi"></label>
+    <div class="row2">
+      <label>Kichik izoh<input name="izoh" maxlength="60" placeholder="17-oktabr · 50+ o'quvchi"></label>
+      <label>Turkum *<select name="turkum"><option value="Darslar">Darslar</option><option value="Yutuqlar">Yutuqlar</option><option value="Hayot">Maktab hayoti</option></select></label>
+    </div>
+    <label>Havola (ixtiyoriy)<input name="havola" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
+    <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
+      <div class="row2"><label>RU sarlavha<input name="ru_sarlavha" maxlength="60"></label><label>RU izoh<input name="ru_izoh" maxlength="60"></label></div>
+      <div class="row2"><label>EN sarlavha<input name="en_sarlavha" maxlength="60"></label><label>EN izoh<input name="en_izoh" maxlength="60"></label></div>
+    </details>
+    <p class="err" id="galleryErr" role="alert"></p>
+    <div class="actions"><button type="button" class="btn ghost" data-close>Bekor qilish</button><button class="btn" type="submit" id="gallerySave">Saqlash</button></div>
   </form>
 </dialog>
 

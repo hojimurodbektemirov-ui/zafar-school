@@ -10,6 +10,7 @@ from i18n_core import units, skip_el, to_new_alphabet, ATTRS, norm
 import strings
 import teachers
 import news
+import gallery
 
 ROOT = os.path.dirname(HERE)
 PUB = os.path.join(ROOT, 'public')
@@ -142,6 +143,10 @@ if __name__ == '__main__':
         mark = html[html.index('<!--YANGILIKLAR'):]
         mark = mark[:mark.index('-->') + 3]
         html = html.replace(mark, news.cards(lang, lab, to_new_alphabet).lstrip(), 1)
+        for tag, fn in (('<!--GALEREYA', gallery.figures), ('<!--ELON', gallery.banner)):
+            mark = html[html.index(tag):]
+            mark = mark[:mark.index('-->') + 3]
+            html = html.replace(mark, fn(lang, to_new_alphabet).lstrip(), 1)
         open(os.path.join(PUB, page), 'w', encoding='utf-8').write(html)
         print(f'public/{page}: {len(html)//1024} KB')
     open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /admin/\nDisallow: /designs/\nDisallow: /panel/\nSitemap: {SITE}sitemap.xml\n')

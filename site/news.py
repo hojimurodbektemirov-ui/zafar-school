@@ -34,6 +34,7 @@ def load():
         if x.get('havola') and not re.match(r'https?://', x['havola']):
             fail(f'"{who}": havola http(s):// bilan boshlansin')
     # "muhim": true = pinned to the top (big card), then newest first
+    data = [x for x in data if not x.get('yashirin')]  # drafts stay in the file, not on the site
     return sorted(data, key=lambda x: (bool(x.get('muhim')), x['sana']), reverse=True)
 
 def fmt_date(iso, lang, year):

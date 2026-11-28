@@ -1,0 +1,52 @@
+"""Galereya va e'lon: galereya.json, sozlamalar.json (loyiha ildizida) -> sahifaga, har bir til uchun."""
+import json, os, re, html, hashlib
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+ASSETS = os.path.join(ROOT, 'public', 'assets')
+CATS = {'Darslar', 'Yutuqlar', 'Hayot'}
+
+def _load(name):
+    try:
+        return json.load(open(os.path.join(ROOT, name), encoding='utf-8'))
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"\n❌ {name}: {e.lineno}-qatorda yozuv xatosi: {e.msg}\n")
+
+def figures(lang, translit):
+    data = _load('galereya.json')
+    x_ = lambda v: html.escape(v, quote=False)
+    out = []
+    for n, g in enumerate(data, 1):
+        who = g.get('sarlavha') or f'{n}-rasm'
+        if not g.get('rasm') or not os.path.exists(os.path.join(ASSETS, g['rasm'])):
+            raise SystemExit(f'\n❌ galereya.json: "{who}": rasm topilmadi — public/assets/{g.get("rasm")}\n')
+        if g.get('turkum') not in CATS:
+            raise SystemExit(f'\n❌ galereya.json: "{who}": turkum faqat Darslar, Yutuqlar yoki Hayot\n')
+        if g.get('havola') and not re.match(r'https?://', g['havola']):
+            raise SystemExit(f'\n❌ galereya.json: "{who}": havola http(s):// bilan boshlansin\n')
+        loc = g.get(lang) or {}
+        def t(k):
+            v = (loc.get(k) if lang != 'uz' else None) or g.get(k, '')
+            return translit(v) if lang == 'uz' else v
+        link = f' data-link="{html.escape(g["havola"])}"' if g.get('havola') else ''
+        small = f'<small>{x_(t("izoh"))}</small>' if t('izoh') else ''
+        out.append(f'      <figure class="reveal" data-cat="{g["turkum"]}"{link}><img src="assets/{html.escape(g["rasm"])}" '
+                   f'alt="{html.escape(t("sarlavha"))}" loading="lazy"><figcaption>{x_(t("sarlavha"))}{small}</figcaption></figure>')
+    return '\n'.join(out)
+
+CLOSE = {'uz': 'Yopish', 'ru': 'Закрыть', 'en': 'Close'}
+
+def banner(lang, translit):
+    e = _load('sozlamalar.json').get('elon') or {}
+    if not e.get('yoqilgan') or not e.get('matn'):
+        return ''
+    text = (e.get(lang) if lang != 'uz' else None) or e['matn']
+    if lang == 'uz':
+        text = translit(text)
+    link = e.get('havola') or ''
+    if link and not re.match(r'(https?://|#)', link):
+        link = ''
+    bid = hashlib.md5((e['matn'] + link).encode()).hexdigest()[:8]
+    inner = html.escape(text, quote=False) + (' <b aria-hidden="true">→</b>' if link else '')
+    body = (f'<a href="{html.escape(link)}"' + (' target="_blank" rel="noopener"' if link.startswith('http') else '') + f'>{inner}</a>') if link else f'<span>{inner}</span>'
+    return (f'<div class="announce" id="announce" data-id="{bid}">{body}'
+            f'<button type="button" class="announce-x" aria-label="{CLOSE[lang]}">×</button></div>')

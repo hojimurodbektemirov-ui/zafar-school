@@ -7,12 +7,15 @@
 
   const OWNER = 'hojimurodbektemirov-ui', REPO = 'zafar-school', BRANCH = 'main';
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
-  const FILES = { news: 'yangiliklar.json', teachers: 'ustozlar.json' };
+  const FILES = { news: 'yangiliklar.json', teachers: 'ustozlar.json', gallery: 'galereya.json', settings: 'sozlamalar.json' };
+  const FILE_LABEL = { 'yangiliklar.json': 'Yangiliklar', 'ustozlar.json': 'Ustozlar', 'galereya.json': 'Galereya', 'sozlamalar.json': "E'lon" };
+  const GCATS = { Darslar: 'Darslar', Yutuqlar: 'Yutuqlar', Hayot: 'Maktab hayoti' };
   const CATS = { boshl: "Boshlang'ich sinf", til: 'Tillar', math: 'Matematika va SAT', it: 'IT', sanat: "San'at" };
   const $ = (s) => document.querySelector(s);
   const KEY = 'zis_panel_token';
   let token = '';
-  const data = { news: [], teachers: [] };
+  let repoOk = false; // set once the token is known to reach the repository
+  const data = { news: [], teachers: [], gallery: [], settings: {} };
   const fresh = {}; // path -> dataURL for pictures uploaded in this session (not deployed yet)
 
   /* ---------- helpers ---------- */
@@ -47,8 +50,14 @@
     return body;
   }
   async function readJson(file) {
-    const r = await gh(`/contents/${file}?ref=${BRANCH}&t=${Date.now()}`);
-    return { list: JSON.parse(b64dec(r.content)), sha: r.sha };
+    try {
+      const r = await gh(`/contents/${file}?ref=${BRANCH}&t=${Date.now()}`);
+      return { list: JSON.parse(b64dec(r.content)), sha: r.sha };
+    } catch (e) {
+      // A missing file starts empty; the first save creates it.
+      if (e.status === 404 && repoOk) return { list: file === FILES.settings ? {} : [], sha: null };
+      throw e;
+    }
   }
   async function putFile(path, contentB64, message, sha) {
     return gh(`/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: contentB64, branch: BRANCH, ...(sha ? { sha } : {}) }) });
@@ -115,16 +124,38 @@
   }
 
   /* ---------- lists ---------- */
-  function render(kind) { kind === 'news' ? renderNews() : renderTeachers(); }
+  function render(kind) {
+    ({ news: renderNews, teachers: renderTeachers, gallery: renderGallery, settings: renderAnnounce })[kind]();
+    renderStats();
+  }
+  /** Generic list actions (teachers, gallery). */
+  async function moveItem(kind, item, dir, label) {
+    try {
+      await mutate(kind, (list) => {
+        const i = findIndex(list, item, -1), j = i + dir;
+        if (i < 0 || j < 0 || j >= list.length) return;
+        [list[i], list[j]] = [list[j], list[i]];
+      }, `Panel: ${label} tartibi`);
+      toast('Tartib saqlandi.');
+    } catch (e) { toast(e.message, true); }
+  }
+  async function deleteItem(kind, item, name, label) {
+    if (!confirm(`"${name}" ni o'chirasizmi?`)) return;
+    try {
+      await mutate(kind, (list) => { const i = findIndex(list, item, -1); if (i >= 0) list.splice(i, 1); }, `Panel: ${label} o'chirildi — ${name.slice(0, 60)}`);
+      toast("O'chirildi. Saytdan 1–2 daqiqada ketadi.");
+    } catch (e) { toast(e.message, true); }
+  }
 
   function renderNews() {
+    let shown = 0;
     const list = [...data.news].map((n, i) => ({ n, i })).sort((a, b) => (Number(!!b.n.muhim) - Number(!!a.n.muhim)) || b.n.sana.localeCompare(a.n.sana));
     const box = $('#newsList');
     if (!list.length) return box.replaceChildren(el('div', { class: 'empty', text: "Hali yangilik yo'q. \"+ Yangi yangilik\" tugmasini bosing." }));
-    box.replaceChildren(...list.map(({ n }, pos) => el('div', { class: 'item' },
+    box.replaceChildren(...list.map(({ n }) => el('div', { class: 'item' },
       n.rasm ? pic(n.rasm) : el('div', { class: 'noimg' }),
-      el('div', {}, el('h3', {}, n.sarlavha, n.muhim ? el('span', { class: 'pin', text: '📌 Muhim' }) : null),
-        el('div', { class: 'meta', text: `${n.sana}${pos >= 8 ? ' · saytda chiqmaydi (8 tadan eski)' : ''}` })),
+      el('div', {}, el('h3', {}, n.sarlavha, n.muhim ? el('span', { class: 'pin', text: '📌 Muhim' }) : null, n.yashirin ? el('span', { class: 'badge', text: '🙈 Yashirin' }) : null),
+        el('div', { class: 'meta', text: `${n.sana}${!n.yashirin && ++shown > 8 ? ' · saytda chiqmaydi (8 tadan eski)' : ''}` })),
       el('div', { class: 'btns' },
         el('button', { class: 'btn ghost small', text: 'Tahrirlash', onclick: () => openNews(n) }),
         el('button', { class: 'btn danger small', text: "O'chirish", onclick: () => delNews(n) })))));
@@ -157,7 +188,7 @@
     $('#newsTitle').textContent = n ? 'Yangilikni tahrirlash' : 'Yangi yangilik';
     const f = nf.elements;
     f.sarlavha.value = n?.sarlavha || ''; f.matn.value = n?.matn || ''; f.sana.value = n?.sana || today();
-    f.havola.value = n?.havola || ''; f.muhim.checked = !!n?.muhim;
+    f.havola.value = n?.havola || ''; f.muhim.checked = !!n?.muhim; f.yashirin.checked = !!n?.yashirin;
     for (const l of ['ru', 'en']) { f[`${l}_sarlavha`].value = n?.[l]?.sarlavha || ''; f[`${l}_matn`].value = n?.[l]?.matn || ''; }
     const p = $('#newsPrev');
     if (n?.rasm) { p.src = fresh[n.rasm] || '../assets/' + n.rasm; p.hidden = false; } else p.hidden = true;
@@ -180,6 +211,7 @@
     if (newsImg === undefined && editingNews?.rasm) item.rasm = editingNews.rasm;
     if (havola) item.havola = havola;
     if (f.muhim.checked) item.muhim = true;
+    if (f.yashirin.checked) item.yashirin = true;
     for (const l of ['ru', 'en']) {
       const s = f[`${l}_sarlavha`].value.trim(), m = f[`${l}_matn`].value.trim();
       if (s || m) item[l] = { ...(s ? { sarlavha: s } : {}), ...(m ? { matn: m } : {}) };
@@ -199,7 +231,7 @@
         if (orig) list.splice(findIndex(list, orig, -1) >= 0 ? findIndex(list, orig, -1) : list.length, 1, item);
         else list.unshift(item);
       }, `Panel: yangilik ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.sarlavha.slice(0, 60)}`);
-      $('#newsDlg').close(); toast('Saqlandi. Saytda 1–2 daqiqada chiqadi.');
+      $('#newsDlg').close(); toast(item.yashirin ? 'Qoralama saqlandi (saytda chiqmaydi).' : 'Saqlandi. Saytda 1–2 daqiqada chiqadi.');
     } catch (ex) { err.textContent = ex.message; }
     finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
   });
@@ -272,33 +304,177 @@
     } catch (ex) { err.textContent = ex.message; }
     finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
   });
-  async function moveTeacher(t, dir) {
-    try {
-      await mutate('teachers', (list) => {
-        const i = findIndex(list, t, -1), j = i + dir;
-        if (i < 0 || j < 0 || j >= list.length) return;
-        [list[i], list[j]] = [list[j], list[i]];
-      }, `Panel: ustozlar tartibi (${t.ism})`);
-      toast("Tartib saqlandi.");
-    } catch (e) { toast(e.message, true); }
-  }
-  async function delTeacher(t) {
-    if (!confirm(`${t.ism} ni ustozlar ro'yxatidan o'chirasizmi?`)) return;
+  const moveTeacher = (t, dir) => moveItem('teachers', t, dir, 'ustozlar');
+  function delTeacher(t) {
     if (data.teachers.length <= 1) { toast("Oxirgi ustozni o'chirib bo'lmaydi.", true); return; }
+    deleteItem('teachers', t, t.ism, 'ustoz');
+  }
+
+  /* ---------- gallery ---------- */
+  function renderGallery() {
+    const box = $('#galleryList'); const L = data.gallery;
+    if (!L.length) return box.replaceChildren(el('div', { class: 'empty', text: "Galereya bo'sh. \"+ Rasm qo'shish\" tugmasini bosing." }));
+    box.replaceChildren(...L.map((g, i) => el('div', { class: 'gitem' }, pic(g.rasm, g.sarlavha),
+      el('div', { class: 'gb' }, el('h3', { text: g.sarlavha }), el('div', { class: 'meta muted small', text: `${GCATS[g.turkum] || g.turkum}${g.izoh ? ' · ' + g.izoh : ''}` }),
+        el('div', { class: 'btns' },
+          el('button', { class: 'btn ghost small', text: '←', title: 'Oldinga', 'aria-label': 'Oldinga', disabled: i === 0 ? '' : null, onclick: () => moveItem('gallery', g, -1, 'galereya') }),
+          el('button', { class: 'btn ghost small', text: '→', title: 'Orqaga', 'aria-label': 'Orqaga', disabled: i === L.length - 1 ? '' : null, onclick: () => moveItem('gallery', g, 1, 'galereya') }),
+          el('button', { class: 'btn ghost small', text: 'Tahrirlash', onclick: () => openGallery(g) }),
+          el('button', { class: 'btn danger small', text: "O'chirish", onclick: () => deleteItem('gallery', g, g.sarlavha, 'galereya rasmi') }))))));
+  }
+  let editingG = null, gImg = null;
+  const gf = $('#galleryForm');
+  function openGallery(g) {
+    editingG = g || null; gImg = null; gf.reset(); $('#galleryErr').textContent = '';
+    $('#galleryTitle').textContent = g ? 'Rasmni tahrirlash' : "Galereyaga rasm qo'shish";
+    const f = gf.elements;
+    f.sarlavha.value = g?.sarlavha || ''; f.izoh.value = g?.izoh || ''; f.turkum.value = g?.turkum || 'Hayot'; f.havola.value = g?.havola || '';
+    for (const l of ['ru', 'en']) { f[`${l}_sarlavha`].value = g?.[l]?.sarlavha || ''; f[`${l}_izoh`].value = g?.[l]?.izoh || ''; }
+    const p = $('#galleryPrev');
+    if (g) { p.src = fresh[g.rasm] || '../assets/' + g.rasm; p.hidden = false; } else p.hidden = true;
+    $('#galleryDlg').showModal();
+  }
+  $('#galleryFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    try { gImg = await processImage(file, 'wide'); const p = $('#galleryPrev'); p.src = gImg.dataUrl; p.hidden = false; }
+    catch (err) { $('#galleryErr').textContent = err.message; }
+    e.target.value = '';
+  });
+  gf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = gf.elements, err = $('#galleryErr'), btn = $('#gallerySave');
+    if (!editingG && !gImg) { err.textContent = 'Rasm tanlang.'; return; }
+    const havola = f.havola.value.trim();
+    if (havola && !/^https?:\/\//i.test(havola)) { err.textContent = 'Havola https:// bilan boshlansin.'; return; }
+    const item = { rasm: editingG?.rasm || '', sarlavha: f.sarlavha.value.trim(), izoh: f.izoh.value.trim(), turkum: f.turkum.value };
+    if (item.sarlavha.length < 2) { err.textContent = 'Sarlavha yozing.'; return; }
+    if (havola) item.havola = havola;
+    for (const l of ['ru', 'en']) {
+      const t = f[`${l}_sarlavha`].value.trim(), z = f[`${l}_izoh`].value.trim();
+      if (t || z) item[l] = { ...(t ? { sarlavha: t } : {}), ...(z ? { izoh: z } : {}) };
+    }
+    btn.disabled = true; err.textContent = '';
     try {
-      await mutate('teachers', (list) => { const i = findIndex(list, t, -1); if (i >= 0) list.splice(i, 1); }, `Panel: ustoz o'chirildi — ${t.ism}`);
-      toast("O'chirildi. Saytdan 1–2 daqiqada ketadi.");
+      if (gImg) {
+        btn.textContent = 'Rasm yuklanmoqda…';
+        const path = `gallery/${slug(item.sarlavha)}.jpg`;
+        await putFile(`public/assets/${path}`, gImg.b64, `Panel: galereya rasmi (${item.sarlavha.slice(0, 40)})`);
+        fresh[path] = gImg.dataUrl; item.rasm = path;
+      }
+      btn.textContent = 'Saqlanmoqda…';
+      const orig = editingG;
+      await mutate('gallery', (list) => {
+        const i = orig ? findIndex(list, orig, -1) : -1;
+        if (i >= 0) list.splice(i, 1, item); else list.unshift(item);
+      }, `Panel: galereya ${orig ? 'tahrirlandi' : "rasm qo'shildi"} — ${item.sarlavha.slice(0, 60)}`);
+      $('#galleryDlg').close(); toast('Saqlandi. Saytda 1–2 daqiqada chiqadi.');
+    } catch (ex) { err.textContent = ex.message; }
+    finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
+  });
+
+  /* ---------- announcement ---------- */
+  const af = $('#annForm');
+  function annPreview() {
+    const f = af.elements, p = $('#annPreview');
+    const on = f.yoqilgan.checked && f.matn.value.trim();
+    p.className = 'ann-preview' + (on ? '' : ' off');
+    p.textContent = on ? f.matn.value.trim() + (f.havola_tur.value ? '  →' : '') : "E'lon o'chiq: saytda hech narsa chiqmaydi";
+    $('#annCustom').hidden = f.havola_tur.value !== 'custom';
+  }
+  function renderAnnounce() {
+    const e = data.settings.elon || {}, f = af.elements;
+    f.yoqilgan.checked = !!e.yoqilgan; f.matn.value = e.matn || ''; f.ru.value = e.ru || ''; f.en.value = e.en || '';
+    const h = e.havola || '';
+    if (['#qabul', '#aloqa', '#yangiliklar', ''].includes(h)) { f.havola_tur.value = h; f.havola.value = ''; }
+    else { f.havola_tur.value = 'custom'; f.havola.value = h; }
+    annPreview();
+  }
+  af.addEventListener('input', annPreview); af.addEventListener('change', annPreview);
+  af.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = af.elements, err = $('#annErr'), btn = $('#annSave');
+    const elon = { yoqilgan: f.yoqilgan.checked, matn: f.matn.value.trim(), havola: f.havola_tur.value === 'custom' ? f.havola.value.trim() : f.havola_tur.value };
+    if (elon.yoqilgan && elon.matn.length < 3) { err.textContent = "E'lon matnini yozing."; return; }
+    if (f.havola_tur.value === 'custom' && !/^https?:\/\//i.test(elon.havola)) { err.textContent = 'Havola https:// bilan boshlansin.'; return; }
+    if (f.ru.value.trim()) elon.ru = f.ru.value.trim();
+    if (f.en.value.trim()) elon.en = f.en.value.trim();
+    btn.disabled = true; err.textContent = '';
+    try {
+      await mutate('settings', (obj) => { obj.elon = elon; }, `Panel: e'lon ${elon.yoqilgan ? 'yangilandi' : "o'chirildi"}`);
+      toast(elon.yoqilgan ? "E'lon saqlandi. Saytda 1–2 daqiqada chiqadi." : "E'lon o'chirildi.");
+    } catch (ex) { err.textContent = ex.message; }
+    finally { btn.disabled = false; }
+  });
+
+  /* ---------- dashboard ---------- */
+  function renderStats() {
+    const onSite = data.news.filter((n) => !n.yashirin).length, hidden = data.news.length - onSite;
+    const e = data.settings.elon || {};
+    const card = (num, label, tab) => el('button', { class: 'stat', type: 'button', onclick: () => go(tab) }, el('b', { text: String(num) }), el('span', { text: label }));
+    $('#stats').replaceChildren(
+      card(Math.min(onSite, 8), `yangilik saytda${hidden ? ` · ${hidden} ta yashirin` : ''}`, 'news'),
+      card(data.teachers.length, 'ustoz', 'teachers'),
+      card(data.gallery.length, 'galereyada rasm', 'gallery'),
+      card(e.yoqilgan ? 'Yoqiq' : "O'chiq", "e'lon", 'announce'));
+  }
+
+  /* ---------- history ---------- */
+  const fmtTime = (iso) => new Date(iso).toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  async function loadHistory(limit = 25) {
+    const per = await Promise.all(Object.values(FILES).map((file) =>
+      gh(`/commits?path=${encodeURIComponent(file)}&sha=${BRANCH}&per_page=12`).then((cs) => cs.map((c) => ({ c, file }))).catch(() => [])));
+    return per.flat().sort((a, b) => b.c.commit.author.date.localeCompare(a.c.commit.author.date)).slice(0, limit);
+  }
+  function historyRow({ c, file }, withRestore) {
+    const who = c.author?.login || c.commit.author.name || '';
+    return el('div', { class: 'item hist' }, el('div', { class: 'hicon', 'aria-hidden': 'true', text: { 'yangiliklar.json': '📰', 'ustozlar.json': '👩‍🏫', 'galereya.json': '🖼️', 'sozlamalar.json': '📢' }[file] || '•' }),
+      el('div', {}, el('h3', { text: c.commit.message.split('\n')[0].replace(/^Panel: /, '') }),
+        el('div', { class: 'meta' }, el('b', { text: FILE_LABEL[file] }), ` · ${fmtTime(c.commit.author.date)} · ${who}`)),
+      withRestore ? el('div', { class: 'btns' }, el('button', { class: 'btn ghost small', text: 'Shu holatga qaytarish', onclick: () => restore(file, c) })) : el('div'));
+  }
+  async function renderHistory() {
+    const box = $('#historyList'); box.replaceChildren(el('div', { class: 'empty', text: 'Yuklanmoqda…' }));
+    try {
+      const rows = await loadHistory();
+      box.replaceChildren(...(rows.length ? rows.map((r) => historyRow(r, true)) : [el('div', { class: 'empty', text: "Hali o'zgarish yo'q." })]));
+    } catch (e) { box.replaceChildren(el('div', { class: 'empty', text: e.message })); }
+  }
+  async function renderRecent() {
+    try {
+      const rows = await loadHistory(5);
+      $('#recent').replaceChildren(...(rows.length ? rows.map((r) => historyRow(r, false)) : [el('div', { class: 'empty', text: "Hali o'zgarish yo'q." })]));
+    } catch { $('#recent').replaceChildren(); }
+  }
+  async function restore(file, c) {
+    const label = FILE_LABEL[file];
+    if (!confirm(`${label} bo'limi ${fmtTime(c.commit.author.date)} dagi holatiga qaytarilsinmi?\n\nKeyingi o'zgarishlar bekor bo'ladi (ular tarixda qoladi, xohlasangiz yana qaytara olasiz).`)) return;
+    try {
+      const old = await gh(`/contents/${file}?ref=${c.sha}`);
+      const cur = await gh(`/contents/${file}?ref=${BRANCH}&t=${Date.now()}`);
+      await putFile(file, old.content.replace(/\s/g, ''), `Panel: ${label} oldingi holatga qaytarildi (${fmtTime(c.commit.author.date)})`, cur.sha);
+      const kind = Object.keys(FILES).find((k) => FILES[k] === file);
+      data[kind] = JSON.parse(b64dec(old.content)); render(kind); watchDeploy(); renderHistory();
+      toast(`${label} qaytarildi. Saytda 1–2 daqiqada ko'rinadi.`);
     } catch (e) { toast(e.message, true); }
   }
+  $('#histReload').addEventListener('click', renderHistory);
 
   /* ---------- dialogs, tabs ---------- */
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
   $('#addNews').addEventListener('click', () => openNews(null));
   $('#addTeacher').addEventListener('click', () => openTeacher(null));
-  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    $('#tab-news').hidden = b.dataset.tab !== 'news'; $('#tab-teachers').hidden = b.dataset.tab !== 'teachers';
-  }));
+  const TABS = ['home', 'news', 'teachers', 'gallery', 'announce', 'history'];
+  function go(tab, add) {
+    document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === tab)));
+    TABS.forEach((t) => { $('#tab-' + t).hidden = t !== tab; });
+    if (tab === 'history') renderHistory();
+    if (tab === 'home') renderRecent();
+    if (add) ({ news: () => openNews(null), teachers: () => openTeacher(null), gallery: () => openGallery(null) })[tab]?.();
+    try { history.replaceState(null, '', '#' + tab); } catch { /* ignore */ }
+  }
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go, b.dataset.add)));
+  $('#addGallery').addEventListener('click', () => openGallery(null));
 
   /* ---------- session ---------- */
   function logout() {
@@ -310,10 +486,13 @@
   async function start() {
     const repo = await gh('');
     if (!repo.permissions?.push) throw new Error("Bu kalitda yozish ruxsati yo'q. Contents → Read and write tanlang.");
-    const [n, t] = await Promise.all([readJson(FILES.news), readJson(FILES.teachers)]);
-    data.news = n.list; data.teachers = t.list;
+    repoOk = true;
+    const kinds = Object.keys(FILES);
+    const loaded = await Promise.all(kinds.map((k) => readJson(FILES[k])));
+    kinds.forEach((k, i) => { data[k] = loaded[i].list; render(k); });
     $('#loginView').hidden = true; $('#appView').hidden = false;
-    renderNews(); renderTeachers();
+    const want = location.hash.slice(1);
+    go(TABS.includes(want) ? want : 'home');
   }
   $('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();

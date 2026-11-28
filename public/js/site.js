@@ -3,6 +3,13 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const T = window.ZIS_T || {}; const LANG = T.lang || document.documentElement.lang || 'uz';
 
+  /* announcement bar: closing it hides this announcement on this device */
+  const ann = document.getElementById('announce');
+  if (ann){
+    let closed = ''; try { closed = localStorage.getItem('zis_announce') || ''; } catch (e) {}
+    if (closed === ann.dataset.id) ann.remove();
+    else ann.querySelector('.announce-x').addEventListener('click', () => { ann.remove(); try { localStorage.setItem('zis_announce', ann.dataset.id); } catch (e) {} });
+  }
   /* nav */
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 30);

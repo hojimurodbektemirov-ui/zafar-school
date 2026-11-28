@@ -70,3 +70,32 @@ label.check input{width:auto}
   .row2{grid-template-columns:1fr}
   .top{padding:10px 12px}.who{margin-left:0}
 }
+
+.tabs{overflow-x:auto;scrollbar-width:none;max-width:100%}.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap}
+.sub{font-size:16px;margin:26px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.stat:hover{border-color:var(--gold)}
+.stat b{display:block;font:800 30px var(--display);color:var(--ink)}
+.stat span{color:var(--muted);font-size:13.5px}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;background:var(--paper-2);color:var(--muted);border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px;margin-left:6px}
+.list.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.gitem{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gitem img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2)}
+.gitem .gb{padding:10px 12px;display:grid;gap:8px}
+.gitem h3{font:800 14.5px var(--body)}
+.gitem .btns{display:flex;gap:6px;flex-wrap:wrap}
+.card-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px;margin-top:16px}
+.card-form details{background:var(--paper);border-radius:14px;padding:10px 12px}
+.card-form summary{font-weight:700;cursor:pointer;color:var(--ink)}
+.card-form details label{margin-top:8px}
+label.check.big{font-size:15.5px}
+.ann-preview{background:var(--gold);color:#05241f;font-weight:700;border-radius:12px;padding:10px 14px;text-align:center}
+.ann-preview.off{background:var(--paper-2);color:var(--muted);font-weight:600}
+.hist .meta b{color:var(--ink)}
+@media (max-width:620px){.stats{grid-template-columns:1fr 1fr}.list.grid{grid-template-columns:1fr 1fr}.gitem .btns .btn{padding:6px 10px}}
+.item.hist{grid-template-columns:44px 1fr auto}
+.hicon{width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;font-size:21px}
+@media (max-width:620px){.item.hist{grid-template-columns:44px 1fr}}
