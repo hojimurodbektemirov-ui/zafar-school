@@ -111,42 +111,6 @@
     }
   },
   {
-    "ism": "Baxriddin Davlatmurodov",
-    "rasm": "baxriddin.jpg",
-    "yonalish": "math",
-    "uz": {
-      "lavozim": "Matematika va SAT Math",
-      "yutuq": "800",
-      "yutuq_izoh": "SAT Math · 800/800",
-      "fazilatlar": [
-        "100 o'quvchi SAT Math'da 700+",
-        "200+ o'quvchi universitetlarda"
-      ],
-      "batafsil": "SAT Math 800/800, Matematika A+. 100 o'quvchini SAT Math'da 700+ natijaga olib chiqqan, 5 yillik tajriba."
-    },
-    "ru": {
-      "ism": "Бахриддин Давлатмуродов",
-      "lavozim": "Математика и SAT Math",
-      "yutuq": "800",
-      "yutuq_izoh": "SAT Math · 800/800",
-      "fazilatlar": [
-        "100 учеников с SAT Math 700+",
-        "200+ учеников в университетах"
-      ],
-      "batafsil": "SAT Math 800/800, математика A+. Вывел 100 учеников на 700+ по SAT Math, опыт 5 лет."
-    },
-    "en": {
-      "lavozim": "Maths and SAT Math",
-      "yutuq": "800",
-      "yutuq_izoh": "SAT Math · 800/800",
-      "fazilatlar": [
-        "100 students at 700+ in SAT Math",
-        "200+ students in universities"
-      ],
-      "batafsil": "SAT Math 800/800, Mathematics A+. Coached 100 students to 700+ in SAT Math; 5 years of experience."
-    }
-  },
-  {
     "ism": "Gulchexra Muhammadjonova",
     "rasm": "gulchexra-muhammadjonova-mx0obzrs.jpg",
     "yonalish": "boshl",
@@ -181,6 +145,42 @@
         "Teaches children to think for themselves",
         "An individual approach to every child"
       ]
+    }
+  },
+  {
+    "ism": "Baxriddin Davlatmurodov",
+    "rasm": "baxriddin.jpg",
+    "yonalish": "math",
+    "uz": {
+      "lavozim": "Matematika va SAT Math",
+      "yutuq": "800",
+      "yutuq_izoh": "SAT Math · 800/800",
+      "fazilatlar": [
+        "100 o'quvchi SAT Math'da 700+",
+        "200+ o'quvchi universitetlarda"
+      ],
+      "batafsil": "SAT Math 800/800, Matematika A+. 100 o'quvchini SAT Math'da 700+ natijaga olib chiqqan, 5 yillik tajriba."
+    },
+    "ru": {
+      "ism": "Бахриддин Давлатмуродов",
+      "lavozim": "Математика и SAT Math",
+      "yutuq": "800",
+      "yutuq_izoh": "SAT Math · 800/800",
+      "fazilatlar": [
+        "100 учеников с SAT Math 700+",
+        "200+ учеников в университетах"
+      ],
+      "batafsil": "SAT Math 800/800, математика A+. Вывел 100 учеников на 700+ по SAT Math, опыт 5 лет."
+    },
+    "en": {
+      "lavozim": "Maths and SAT Math",
+      "yutuq": "800",
+      "yutuq_izoh": "SAT Math · 800/800",
+      "fazilatlar": [
+        "100 students at 700+ in SAT Math",
+        "200+ students in universities"
+      ],
+      "batafsil": "SAT Math 800/800, Mathematics A+. Coached 100 students to 700+ in SAT Math; 5 years of experience."
     }
   },
   {
