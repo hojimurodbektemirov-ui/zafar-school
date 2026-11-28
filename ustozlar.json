@@ -75,9 +75,8 @@
   },
   {
     "ism": "Abboskhon Sharafutdinov",
-    "rasm": "abboskhon.jpg",
+    "rasm": "abboskhon-sharafutdinov-mx0o5w01.jpg",
     "yonalish": "til",
-    "video": "https://t.me/zafar_international_school/140",
     "uz": {
       "lavozim": "English instructor",
       "yutuq": "7.5",
@@ -88,26 +87,27 @@
       ],
       "batafsil": "IELTS 7.5, Speaking 8.5. Erkin muloqot, Listening va Speaking ko'nikmalari."
     },
+    "video": "https://t.me/zafar_international_school/140",
     "ru": {
       "ism": "Аббосхон Шарафутдинов",
       "lavozim": "Преподаватель английского",
       "yutuq": "7.5",
       "yutuq_izoh": "IELTS · Speaking 8.5",
+      "batafsil": "IELTS 7.5, Speaking 8.5. Свободное общение, навыки Listening и Speaking.",
       "fazilatlar": [
         "Свободное общение и Speaking-клуб",
         "Подготовка к экзамену IELTS"
-      ],
-      "batafsil": "IELTS 7.5, Speaking 8.5. Свободное общение, навыки Listening и Speaking."
+      ]
     },
     "en": {
       "lavozim": "English instructor",
       "yutuq": "7.5",
       "yutuq_izoh": "IELTS · Speaking 8.5",
+      "batafsil": "IELTS 7.5, Speaking 8.5. Free conversation, Listening and Speaking skills.",
       "fazilatlar": [
         "Free conversation and a Speaking club",
         "IELTS exam preparation"
-      ],
-      "batafsil": "IELTS 7.5, Speaking 8.5. Free conversation, Listening and Speaking skills."
+      ]
     }
   },
   {
@@ -148,9 +148,8 @@
   },
   {
     "ism": "Abdurahimova Shoira Shamsiddinovna",
-    "rasm": "shoira.jpg",
+    "rasm": "abdurahimova-shoira-shamsiddin-mx0o9qxj.jpg",
     "yonalish": "boshl",
-    "video": "https://t.me/zafar_international_school/174",
     "uz": {
       "lavozim": "Boshlang'ich sinf",
       "yutuq": "22 yil",
@@ -161,34 +160,34 @@
       ],
       "batafsil": "22 yillik tajriba. Har bir bolaning o'rganish tezligiga mos individual yondashuv."
     },
+    "video": "https://t.me/zafar_international_school/174",
     "ru": {
       "ism": "Абдурахимова Шоира Шамсиддиновна",
       "lavozim": "Начальные классы",
       "yutuq": "22 года",
       "yutuq_izoh": "педагогического опыта",
+      "batafsil": "Опыт 22 года. Индивидуальный подход с учётом темпа каждого ребёнка.",
       "fazilatlar": [
         "Интерактивные методы",
         "Обучение в игре и проектная работа"
-      ],
-      "batafsil": "Опыт 22 года. Индивидуальный подход с учётом темпа каждого ребёнка."
+      ]
     },
     "en": {
       "ism": "Shoira Abdurahimova",
       "lavozim": "Primary teacher",
       "yutuq": "22 years",
       "yutuq_izoh": "of teaching experience",
+      "batafsil": "22 years of experience. An individual approach that follows each child's pace.",
       "fazilatlar": [
         "Interactive methods",
         "Learning through play and project work"
-      ],
-      "batafsil": "22 years of experience. An individual approach that follows each child's pace."
+      ]
     }
   },
   {
     "ism": "Gulchexra Muhammadjonova",
-    "rasm": "gulchexra.jpg",
+    "rasm": "gulchexra-muhammadjonova-mx0obzrs.jpg",
     "yonalish": "boshl",
-    "video": "https://t.me/zafar_international_school/76",
     "uz": {
       "lavozim": "Boshlang'ich sinf",
       "yutuq": "27 yil",
@@ -199,26 +198,27 @@
       ],
       "batafsil": "27 yillik tajriba. Baho ortidan quvmaydigan, qiziquvchan va o'ziga ishongan shaxs tarbiyalaydi."
     },
+    "video": "https://t.me/zafar_international_school/76",
     "ru": {
       "ism": "Гулчехра Мухаммаджонова",
       "lavozim": "Начальные классы",
       "yutuq": "27 лет",
       "yutuq_izoh": "педагогического опыта",
+      "batafsil": "Опыт 27 лет. Воспитывает не гонящихся за оценками, а любознательных и уверенных в себе людей.",
       "fazilatlar": [
         "Учит самостоятельно мыслить",
         "Индивидуальный подход к каждому ребёнку"
-      ],
-      "batafsil": "Опыт 27 лет. Воспитывает не гонящихся за оценками, а любознательных и уверенных в себе людей."
+      ]
     },
     "en": {
       "lavozim": "Primary teacher",
       "yutuq": "27 years",
       "yutuq_izoh": "of teaching experience",
+      "batafsil": "27 years of experience. She raises curious, confident learners rather than grade-chasers.",
       "fazilatlar": [
         "Teaches children to think for themselves",
         "An individual approach to every child"
-      ],
-      "batafsil": "27 years of experience. She raises curious, confident learners rather than grade-chasers."
+      ]
     }
   },
   {
