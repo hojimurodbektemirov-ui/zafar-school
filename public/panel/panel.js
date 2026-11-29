@@ -4,6 +4,8 @@
 (function () {
   'use strict';
   if (window.top !== window.self) { document.documentElement.style.display = 'none'; return; }
+  // The token must never travel over plain http (an intermediary could inject a script and read it).
+  if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { location.replace('https://' + location.host + location.pathname); return; }
 
   const OWNER = 'hojimurodbektemirov-ui', REPO = 'zafar-school', BRANCH = 'main';
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
@@ -483,6 +485,17 @@
   }
   $('#logout').addEventListener('click', logout);
 
+  // Auto-logout after 30 idle minutes unless the user chose "remember" on a personal device.
+  let idleT;
+  const IDLE_MS = 30 * 60 * 1000;
+  const remembered = () => { try { return !!localStorage.getItem(KEY); } catch { return false; } };
+  function bumpIdle() {
+    clearTimeout(idleT);
+    if (!token || remembered()) return;
+    idleT = setTimeout(() => { if (token && !remembered()) { logout(); $('#loginErr').textContent = "Xavfsizlik uchun 30 daqiqa harakatsizlikdan so'ng chiqildi. Qaytadan kiring."; } }, IDLE_MS);
+  }
+  ['click', 'keydown', 'pointermove', 'touchstart'].forEach((ev) => addEventListener(ev, bumpIdle, { passive: true }));
+
   async function start() {
     const repo = await gh('');
     if (!repo.permissions?.push) throw new Error("Bu kalitda yozish ruxsati yo'q. Contents → Read and write tanlang.");
@@ -490,7 +503,7 @@
     const kinds = Object.keys(FILES);
     const loaded = await Promise.all(kinds.map((k) => readJson(FILES[k])));
     kinds.forEach((k, i) => { data[k] = loaded[i].list; render(k); });
-    $('#loginView').hidden = true; $('#appView').hidden = false;
+    $('#loginView').hidden = true; $('#appView').hidden = false; bumpIdle();
     const want = location.hash.slice(1);
     go(TABS.includes(want) ? want : 'home');
   }
@@ -498,7 +511,8 @@
     e.preventDefault();
     const btn = $('#loginBtn'), err = $('#loginErr');
     token = $('#token').value.trim(); err.textContent = '';
-    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(token)) { err.textContent = "Kalit github_pat_ bilan boshlanadi. To'liq nusxalanganini tekshiring."; return; }
+    if (/^gh[pousr]_/.test(token)) { err.textContent = "Bu klassik kalit: u barcha repozitoriyalaringizga ruxsat beradi, xavfli. Faqat zafar-school uchun \"fine-grained\" kalit yarating (github_pat_ bilan boshlanadi)."; token = ''; return; }
+    if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(token)) { err.textContent = "Kalit github_pat_ bilan boshlanadi. To'liq nusxalanganini tekshiring."; token = ''; return; }
     btn.disabled = true; btn.textContent = 'Tekshirilmoqda…';
     try {
       await start();

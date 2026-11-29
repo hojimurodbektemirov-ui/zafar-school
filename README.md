@@ -143,6 +143,11 @@ clickjacking, path traversal, soxta JWT (alg=none, boshqa kalit), parolni topish
 zararli fayl yuklash (SVG, HTML, poliglot), formula injection (CSV), spam, katta so'rovlar, SSRF (importer).
 `npm test` ichida "security hardening" testlari bu himoyalar buzilmaganini tekshiradi.
 
+Boshqaruv paneli (/panel) pentesti (2026-11-29): faqat "fine-grained" GitHub kalitlari qabul qilinadi,
+kalit sukut bo'yicha faqat joriy oynada saqlanadi va 30 daqiqa harakatsizlikdan so'ng o'chadi, panel faqat HTTPS'da ishlaydi,
+tashqi resurs yuklamaydi, CSP begona skript va begona serverga so'rovni bloklaydi. Sayt yig'ilishida barcha matnlar
+xavfsiz chiqariladi, havolalar va rasm yo'llari tekshiriladi, oxirida `security_scan` tayyor sahifalarni skanerlaydi.
+
 Server ishga tushirishdan oldin:
 - `ADMIN_PASSWORD` kamida 14 belgi, `SESSION_SECRET` tasodifiy 64 belgi (`.env.example` dagi buyruq bilan).
 - Sayt HTTPS'da bo'lsin, `COOKIE_SECURE=true`.

@@ -1,6 +1,7 @@
 """Ustozlar kartalari: ustozlar.json (loyiha ildizida) -> #tGrid ichiga, har bir til uchun.
 Rasmlar: public/assets/teachers/<rasm>. Xato bo'lsa tushunarli o'zbekcha xabar bilan to'xtaydi."""
-import json, os, html
+import json, os, re, html
+SAFE = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|webp)')  # plain file name, no folders
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FILE = os.path.join(ROOT, 'ustozlar.json')
@@ -25,7 +26,9 @@ def load():
                 fail(f'"{who}" uchun "{k}" yozilmagan')
         if t['yonalish'] not in CATS:
             fail(f'"{who}": yonalish faqat {", ".join(sorted(CATS))} bo\'lishi mumkin, siz "{t["yonalish"]}" yozdingiz')
-        if not os.path.exists(os.path.join(IMG_DIR, t['rasm'])):
+        if t.get('video') and not re.match(r'https?://[^\s"<>]+$', t['video']):
+            fail(f'"{who}": video havolasi http(s):// bilan boshlansin')
+        if not SAFE.fullmatch(t['rasm']) or not os.path.exists(os.path.join(IMG_DIR, t['rasm'])):
             fail(f'"{who}": rasm topilmadi — public/assets/teachers/{t["rasm"]} (fayl nomi harfma-harf bir xil bo\'lsin, katta-kichik harf ham)')
         for k in FIELDS:
             if not t['uz'].get(k):

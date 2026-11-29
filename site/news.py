@@ -6,6 +6,7 @@ ROOT = os.path.dirname(HERE)
 FILE = os.path.join(ROOT, 'yangiliklar.json')
 ASSETS = os.path.join(ROOT, 'public', 'assets')
 SHOW = 8
+SAFE = re.compile(r'(?:[a-z0-9-]+/)?[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|webp)')  # e.g. news/x.jpg, no ../
 MONTHS = {
     'uz': ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
     'ru': ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
@@ -29,7 +30,7 @@ def load():
                 fail(f'"{who}" uchun "{k}" yozilmagan')
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', x['sana']):
             fail(f'"{who}": sana YYYY-MM-DD shaklida bo\'lsin, masalan 2026-11-28')
-        if x.get('rasm') and not os.path.exists(os.path.join(ASSETS, x['rasm'])):
+        if x.get('rasm') and (not SAFE.fullmatch(x['rasm']) or not os.path.exists(os.path.join(ASSETS, x['rasm']))):
             fail(f'"{who}": rasm topilmadi — public/assets/{x["rasm"]}')
         if x.get('havola') and not re.match(r'https?://', x['havola']):
             fail(f'"{who}": havola http(s):// bilan boshlansin')

@@ -101,6 +101,24 @@ def translate(lang, tr):
     site_js['src'] = f'js/site.js?v={ver("site.js")}'
     return str(soup)
 
+def security_scan(html, page):
+    """Last gate before publishing: no inline event handlers, no script/data URLs, no foreign scripts."""
+    soup = BeautifulSoup(html, 'html.parser')
+    problems = []
+    for el in soup.find_all(True):
+        for a, v in el.attrs.items():
+            v = ' '.join(v) if isinstance(v, list) else str(v)
+            if a.lower().startswith('on'):
+                problems.append(f'<{el.name} {a}=...>')
+            if a in ('href', 'src', 'data-link', 'data-src', 'action', 'poster') and re.match(r'\s*(javascript|data|vbscript):', v, re.I):
+                problems.append(f'<{el.name} {a}="{v[:30]}">')
+        if el.name == 'script' and el.get('src') and not el['src'].startswith('js/'):
+            problems.append(f'<script src="{el["src"][:40]}">')
+        if el.name == 'script' and not el.get('src') and el.get('type') != 'application/ld+json':
+            problems.append('<script> inline')
+    if problems:
+        raise SystemExit(f'\n❌ Xavfsizlik tekshiruvi: {page} sahifasida xavfli kod topildi, sayt joylanmaydi: ' + '; '.join(problems[:5]) + '\n')
+
 def ver(name):
     # short content hash so browsers fetch the new file after every change
     import hashlib
@@ -147,6 +165,7 @@ if __name__ == '__main__':
             mark = html[html.index(tag):]
             mark = mark[:mark.index('-->') + 3]
             html = html.replace(mark, fn(lang, to_new_alphabet).lstrip(), 1)
+        security_scan(html, page)
         open(os.path.join(PUB, page), 'w', encoding='utf-8').write(html)
         print(f'public/{page}: {len(html)//1024} KB')
     open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /admin/\nDisallow: /designs/\nDisallow: /panel/\nSitemap: {SITE}sitemap.xml\n')

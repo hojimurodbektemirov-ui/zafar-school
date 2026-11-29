@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'none'; img-src 'self' data: blob:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>ZIS · Boshqaruv paneli</title>
 <link rel="icon" href="../assets/logo-256.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="panel.css?v=00af53c3">
+<link rel="stylesheet" href="panel.css?v=e925ebc9">
 </head>
 <body>
 
@@ -22,7 +21,7 @@
     <form id="loginForm">
       <label for="token">GitHub kaliti (token)</label>
       <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." required>
-      <label class="check"><input type="checkbox" id="remember" checked> Shu qurilmada eslab qolish</label>
+      <label class="check"><input type="checkbox" id="remember"> Shu qurilmada eslab qolish <span class="muted small">(faqat shaxsiy kompyuter yoki telefonda)</span></label>
       <p class="err" id="loginErr" role="alert"></p>
       <button class="btn" type="submit" id="loginBtn">Kirish</button>
     </form>
@@ -214,6 +213,6 @@
 </dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="panel.js?v=5a31b34d"></script>
+<script src="panel.js?v=4aab410f"></script>
 </body>
 </html>

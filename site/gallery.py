@@ -4,6 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ASSETS = os.path.join(ROOT, 'public', 'assets')
 CATS = {'Darslar', 'Yutuqlar', 'Hayot'}
+SAFE = re.compile(r'(?:[a-z0-9-]+/)?[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|webp)')  # e.g. gallery/x.jpg, no ../
 
 def _load(name):
     try:
@@ -17,7 +18,7 @@ def figures(lang, translit):
     out = []
     for n, g in enumerate(data, 1):
         who = g.get('sarlavha') or f'{n}-rasm'
-        if not g.get('rasm') or not os.path.exists(os.path.join(ASSETS, g['rasm'])):
+        if not g.get('rasm') or not SAFE.fullmatch(g['rasm']) or not os.path.exists(os.path.join(ASSETS, g['rasm'])):
             raise SystemExit(f'\n❌ galereya.json: "{who}": rasm topilmadi — public/assets/{g.get("rasm")}\n')
         if g.get('turkum') not in CATS:
             raise SystemExit(f'\n❌ galereya.json: "{who}": turkum faqat Darslar, Yutuqlar yoki Hayot\n')

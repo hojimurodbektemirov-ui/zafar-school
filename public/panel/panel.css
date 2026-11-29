@@ -1,4 +1,4 @@
-:root{--ink:#0E3D38;--ink-2:#145049;--paper:#F2F5F0;--paper-2:#E4EBE2;--card:#fff;--text:#14213D;--muted:#5A6478;--line:#D2DCCF;--gold:#2DB441;--gold-d:#17772A;--err:#C0392B;--display:"Unbounded",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
+:root{--ink:#0E3D38;--ink-2:#145049;--paper:#F2F5F0;--paper-2:#E4EBE2;--card:#fff;--text:#14213D;--muted:#5A6478;--line:#D2DCCF;--gold:#2DB441;--gold-d:#17772A;--err:#C0392B;--display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 [hidden]{display:none !important}
 *{box-sizing:border-box;margin:0}
 body{font:15px/1.5 var(--body);color:var(--text);background:var(--paper);min-height:100vh}

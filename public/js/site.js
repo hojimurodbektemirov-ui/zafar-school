@@ -1,5 +1,6 @@
 /* Zafar International School — sayt skripti */
 (function(){
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : 'https://t.me/zafar_international_school';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const T = window.ZIS_T || {}; const LANG = T.lang || document.documentElement.lang || 'uz';
 
@@ -165,7 +166,7 @@
   let cur=0;
   const visible=()=>figs.filter(f=>!f.classList.contains('hide'));
   function show(i){ const v=visible(); cur=(i+v.length)%v.length; const f=v[cur], im=f.querySelector('img');
-    lbImg.src=im.src; lbImg.alt=im.alt; lbCap.textContent=f.querySelector('figcaption').firstChild.textContent; lbLink.href=f.dataset.link; }
+    lbImg.src=im.src; lbImg.alt=im.alt; lbCap.textContent=f.querySelector('figcaption').firstChild.textContent; lbLink.href=safeUrl(f.dataset.link); }
   figs.forEach(f=>{ f.tabIndex=0; f.setAttribute('role','button');
     const open=()=>{ show(visible().indexOf(f)); lb.showModal(); };
     f.addEventListener('click',open); f.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();open();} }); });
@@ -179,7 +180,7 @@
   const vb=document.getElementById('vb'), vbVideo=document.getElementById('vbVideo');
   document.querySelectorAll('.reel').forEach(a=>a.addEventListener('click',()=>{
     vbVideo.poster=a.querySelector('img').src; vbVideo.src=a.dataset.src;
-    document.getElementById('vbLink').href=a.dataset.link;
+    document.getElementById('vbLink').href=safeUrl(a.dataset.link);
     document.getElementById('vbCap').textContent=a.querySelector('span').firstChild.textContent;
     vb.showModal(); vbVideo.play().catch(()=>{});
   }));
@@ -262,7 +263,7 @@
       document.getElementById('tdBio').textContent = c.querySelector('.t-bio').textContent;
       document.getElementById('tdList').innerHTML = c.querySelector('ul').innerHTML;
       const link = document.getElementById('tdLink');
-      link.hidden = !c.dataset.link; if (c.dataset.link) link.href = c.dataset.link;
+      link.hidden = !c.dataset.link; if (c.dataset.link) link.href = safeUrl(c.dataset.link);
       tdlg.showModal();
     }));
     document.getElementById('tdClose').onclick = () => tdlg.close();
@@ -285,7 +286,7 @@
   function newsCard(n, feature){
     const a = document.createElement('a');
     a.className = 'post in' + (feature ? ' feature' : '');
-    a.href = n.link || 'https://t.me/zafar_international_school'; a.target = '_blank'; a.rel = 'noopener';
+    a.href = safeUrl(n.link); a.target = '_blank'; a.rel = 'noopener';
     if (n.image){ const img = document.createElement('img'); img.src = n.image; img.alt = ''; img.loading = 'lazy'; a.appendChild(img); }
     const body = document.createElement('div'); body.className = 'body';
     const t = document.createElement('time'); t.dateTime = n.published_at; t.textContent = fmtDate(n.published_at);
