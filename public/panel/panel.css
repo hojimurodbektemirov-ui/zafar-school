@@ -114,3 +114,8 @@ label.check.big{font-size:15.5px}
 .mt-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .mt-status.ok{color:var(--gold-d)}.mt-status.bad{color:var(--err)}
 input.auto,textarea.auto{background:#f4fbf5}
+.pics-title{font-weight:700;font-size:13.5px;color:var(--ink)}
+.pics-title.album{background:#eaf7ec;border-radius:10px;padding:8px 10px;color:var(--gold-d)}
+.pic .tag{font-size:10px}
+/* Save / Cancel always visible at the bottom of long forms */
+.dlg form .actions{position:sticky;bottom:-24px;z-index:3;background:#fff;margin:6px -24px -24px;padding:12px 24px;border-top:1px solid var(--line)}

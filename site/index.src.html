@@ -340,7 +340,12 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .post-media img{transition:transform .5s ease}.post-media:hover img{transform:scale(1.04)}
 .post.feature .post-media{width:46%;flex:none}.post.feature .post-media img{width:100%;height:100%;min-height:360px}
 .post-count,.g-count{position:absolute;top:12px;right:12px;background:rgba(5,30,27,.78);color:#fff;font:700 13px var(--body);padding:5px 10px;border-radius:999px;pointer-events:none}
-.post.album .more{text-decoration:none}.post.album .more:hover{text-decoration:underline}
+.post-thumbs{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;pointer-events:none}
+.post-thumbs img,.post-thumbs b{width:52px!important;height:52px!important;min-height:0!important;aspect-ratio:1!important;object-fit:cover;border-radius:10px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.post-thumbs b{display:grid;place-items:center;background:rgba(5,30,27,.8);color:#fff;font:800 15px var(--body)}
+.post-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:16px}.post-actions .more{margin-top:0}
+.album-open{border:0;background:none;padding:0;cursor:pointer;font:inherit;font-weight:700;font-size:14.5px;color:var(--ink)}
+.post.album .more{text-decoration:none}.post.album .more:hover,.album-open:hover{text-decoration:underline}
 .post.feature .body{padding:34px;justify-content:center}
 .post.feature h3{font-size:26px}
 .post.hidden{display:none}

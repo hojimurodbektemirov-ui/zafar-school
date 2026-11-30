@@ -180,6 +180,7 @@
       show(visible().indexOf(f)); lb.showModal(); };
     f.addEventListener('click',open); f.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();open();} }); });
   document.querySelectorAll('.post-media').forEach(b=>b.addEventListener('click',()=>openAlbum(b, b.dataset.cap || '')));
+  document.querySelectorAll('.album-open').forEach(b=>b.addEventListener('click',()=>{ const m=b.closest('.post').querySelector('.post-media'); if (m) openAlbum(m, m.dataset.cap || ''); }));
   document.getElementById('lbClose').onclick=()=>lb.close();
   document.getElementById('lbPrev').onclick=()=>show(cur-1);
   document.getElementById('lbNext').onclick=()=>show(cur+1);

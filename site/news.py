@@ -49,6 +49,8 @@ def photos(x):
     return ([main] if main else []) + [p for p in pics if p != main]
 
 COUNT_LABEL = {'uz': "ta rasm", 'ru': 'фото', 'en': 'photos'}
+ALBUM = {'uz': 'Albom', 'ru': 'Альбом', 'en': 'Album'}
+VIEW_ALBUM = {'uz': "Albomni ko'rish", 'ru': 'Смотреть альбом', 'en': 'View album'}
 
 def fmt_date(iso, lang, year):
     y, m, d = (int(v) for v in iso.split('-'))
@@ -75,10 +77,15 @@ def cards(lang, labels, translit):
         if len(pics) > 1:
             # album: the picture opens a viewer with all photos, the text link goes to Telegram
             album = html.escape(json.dumps(['assets/' + p for p in pics]))
+            thumbs = ''.join(f'<img src="assets/{html.escape(p)}" alt="" loading="lazy">' for p in pics[1:4])
+            extra = f'<b>+{len(pics) - 4}</b>' if len(pics) > 4 else ''
+            n_label = f'{ALBUM[lang]} · {len(pics)} {COUNT_LABEL[lang]}'
+            view = translit(VIEW_ALBUM[lang]) if lang == 'uz' else VIEW_ALBUM[lang]
             media = (f'<button type="button" class="post-media" data-album="{album}" data-cap="{html.escape(g("sarlavha"))}"'
-                     + (f' data-link="{html.escape(link)}"' if link else '') + f' aria-label="{len(pics)} {COUNT_LABEL[lang]}">'
-                     f'{img}<span class="post-count">📷 {len(pics)}</span></button>')
-            tail = (f'<a class="more" href="{html.escape(link)}" target="_blank" rel="noopener">{x_(more)}</a>' if link else '') + '</div>'
+                     + (f' data-link="{html.escape(link)}"' if link else '') + f' aria-label="{html.escape(n_label)}">'
+                     f'{img}<span class="post-thumbs" aria-hidden="true">{thumbs}{extra}</span><span class="post-count">📷 {x_(n_label)}</span></button>')
+            tail = ('<div class="post-actions"><button type="button" class="more album-open">📚 ' + x_(view) + f' ({len(pics)})</button>'
+                    + (f'<a class="more" href="{html.escape(link)}" target="_blank" rel="noopener">{x_(more)}</a>' if link else '') + '</div></div>')
             out.append(f'      <article class="{cls} album">{media}{head}{tail}</article>')
             continue
         body = head + (f'<span class="more">{x_(more)}</span>' if more else '') + '</div>'

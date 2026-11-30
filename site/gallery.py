@@ -37,7 +37,7 @@ def figures(lang, translit):
         album, count = '', ''
         if len(pics) > 1:
             album = f' data-album="{html.escape(json.dumps(["assets/" + p for p in pics]))}"'
-            count = f'<span class="g-count">📷 {len(pics)}</span>'
+            count = f'<span class="g-count">📷 {ALBUM[lang]} · {len(pics)}</span>'
         out.append(f'      <figure class="reveal" data-cat="{g["turkum"]}"{link}{album}><img src="assets/{html.escape(pics[0])}" '
                    f'alt="{html.escape(t("sarlavha"))}" loading="lazy">{count}<figcaption>{x_(t("sarlavha"))}{small}</figcaption></figure>')
     return '\n'.join(out)
@@ -46,6 +46,8 @@ def photos(x):
     pics = [p for p in (x.get('rasmlar') or []) if p]
     main = x.get('rasm') or (pics[0] if pics else '')
     return ([main] if main else []) + [p for p in pics if p != main]
+
+ALBUM = {'uz': 'Albom', 'ru': 'Альбом', 'en': 'Album'}
 
 CLOSE = {'uz': 'Yopish', 'ru': 'Закрыть', 'en': 'Close'}
 

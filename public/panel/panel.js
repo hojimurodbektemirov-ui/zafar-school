@@ -82,7 +82,8 @@
       const head = (await gh(`/git/ref/heads/${BRANCH}`)).object.sha;
       const base = (await gh(`/git/commits/${head}`)).tree.sha;
       const list = await readJsonAt(FILES[kind], head);
-      fn(list);
+      try { fn(list); } catch (e) { if (e instanceof Gone) { data[kind] = list; render(kind); } throw e; }
+      if (Array.isArray(list)) list.forEach((x) => { if (x && typeof x === 'object' && !x.id) x.id = uid(); }); // permanent ids
       const jb = await blob(b64enc(JSON.stringify(list, null, 2) + '\n'));
       const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base, tree: [...extra, { path: FILES[kind], mode: '100644', type: 'blob', sha: jb.sha }] }) });
       const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: tree.sha, parents: [head] }) });
@@ -93,7 +94,21 @@
     }
   }
   const sameItem = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const findIndex = (list, orig, fallback) => { const i = list.findIndex((x) => sameItem(x, orig)); return i >= 0 ? i : fallback; };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  /** Find the item being edited: by its permanent id, then exact copy, then by its main fields. -1 if it is gone. */
+  function findIndex(list, orig) {
+    if (!orig) return -1;
+    let i = orig.id ? list.findIndex((x) => x.id === orig.id) : -1;
+    if (i < 0) i = list.findIndex((x) => sameItem(x, orig));
+    if (i < 0 && !orig.id) {
+      const key = (x) => [x.sarlavha, x.sana, x.ism, x.rasm].join('|');
+      const hits = list.map((x, j) => (key(x) === key(orig) ? j : -1)).filter((j) => j >= 0);
+      if (hits.length) i = hits[0];
+    }
+    return i;
+  }
+  class Gone extends Error {}
+  const mustFind = (list, orig) => { const i = findIndex(list, orig); if (i < 0) throw new Gone("Bu yozuv boshqa oynada o'zgartirilgan yoki allaqachon o'chirilgan. Ro'yxat yangilandi — qaytadan urinib ko'ring."); return i; };
 
   /* ---------- pictures: resize in the browser before upload ---------- */
   function processImage(file, mode) {
@@ -127,12 +142,21 @@
   /* ---------- multi-photo picker (news, gallery) ---------- */
   function makePicker(box, input, errEl, max = 10) {
     let pics = []; // {path, src, b64?}; pics[0] is the main picture
-    const draw = () => box.replaceChildren(...pics.map((p, i) => el('div', { class: 'pic' + (i === 0 ? ' cover' : '') },
+    const wrap = box.closest('.pics-box'), title = wrap.querySelector('.pics-title'), pickTxt = wrap.querySelector('.pick-txt');
+    const star = pickTxt.textContent.includes('*') ? ' *' : '';
+    function label() { // the wording follows the number of pictures: single photo vs album
+      const n = pics.length;
+      title.className = 'pics-title' + (n > 1 ? ' album' : '');
+      title.textContent = n === 0 ? 'Rasm' + star : n === 1 ? '1 ta rasm — saytda oddiy rasm bo\'lib chiqadi. Yana qo\'shsangiz, albom bo\'ladi.'
+        : `📚 Albom: ${n} ta rasm — saytda "📷 Albom · ${n} ta rasm" bo'lib chiqadi, bosilganda varaqlanadi.`;
+      pickTxt.textContent = (n ? "+ Albomga rasm qo'shish" : "+ Rasm qo'shish") + (n ? '' : star);
+    }
+    const draw = () => { label(); box.replaceChildren(...pics.map((p, i) => el('div', { class: 'pic' + (i === 0 ? ' cover' : '') },
       el('img', { src: p.src, alt: '' }),
       el('button', { type: 'button', class: 'star', title: 'Asosiy rasm qilish', 'aria-label': 'Asosiy rasm qilish', 'aria-pressed': String(i === 0), text: '★',
         onclick: () => { pics.unshift(pics.splice(i, 1)[0]); draw(); } }),
       el('button', { type: 'button', class: 'rm', title: 'Olib tashlash', 'aria-label': 'Rasmni olib tashlash', text: '×', onclick: () => { pics.splice(i, 1); draw(); } }),
-      i === 0 ? el('span', { class: 'tag', text: 'ASOSIY' }) : null)));
+      i === 0 ? el('span', { class: 'tag', text: pics.length > 1 ? 'ALBOM MUQOVASI' : 'ASOSIY' }) : null))); };
     input.addEventListener('change', async () => {
       const files = [...input.files]; input.value = '';
       if (pics.length + files.length > max) errEl.textContent = `${max} tadan ko'p rasm bo'lmaydi, ortiqchasi olinmadi.`;
@@ -258,22 +282,25 @@
     renderStats();
   }
   /** Generic list actions (teachers, gallery). */
+  let listBusy = false;
   async function moveItem(kind, item, dir, label) {
+    if (listBusy) return; listBusy = true;
     try {
       await mutate(kind, (list) => {
-        const i = findIndex(list, item, -1), j = i + dir;
-        if (i < 0 || j < 0 || j >= list.length) return;
+        const i = mustFind(list, item), j = i + dir;
+        if (j < 0 || j >= list.length) return;
         [list[i], list[j]] = [list[j], list[i]];
       }, `Panel: ${label} tartibi`);
       toast('Tartib saqlandi.');
-    } catch (e) { toast(e.message, true); }
+    } catch (e) { toast(e.message, true); } finally { listBusy = false; }
   }
   async function deleteItem(kind, item, name, label) {
-    if (!confirm(`"${name}" ni o'chirasizmi?`)) return;
+    if (listBusy || !confirm(`"${name}" ni o'chirasizmi?`)) return;
+    listBusy = true;
     try {
-      await mutate(kind, (list) => { const i = findIndex(list, item, -1); if (i >= 0) list.splice(i, 1); }, `Panel: ${label} o'chirildi — ${name.slice(0, 60)}`);
+      await mutate(kind, (list) => { list.splice(mustFind(list, item), 1); }, `Panel: ${label} o'chirildi — ${name.slice(0, 60)}`);
       toast("O'chirildi. Saytdan 1–2 daqiqada ketadi.");
-    } catch (e) { toast(e.message, true); }
+    } catch (e) { toast(e.message, true); } finally { listBusy = false; }
   }
 
   function renderNews() {
@@ -326,6 +353,7 @@
   }
   nf.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('#newsSave').disabled) return; // already saving (double click / Enter)
     const f = nf.elements, err = $('#newsErr'), btn = $('#newsSave');
     const havola = f.havola.value.trim();
     if (havola && !/^https?:\/\//i.test(havola)) { err.textContent = 'Havola https:// bilan boshlansin.'; return; }
@@ -342,23 +370,17 @@
         if (t || m) item[l] = { ...(t ? { sarlavha: t } : {}), ...(m ? { matn: m } : {}) };
       }
       const res = newsPics.finish('news', item.sarlavha); setPhotos(item, res);
-      const orig = editingNews;
+      const orig = editingNews; item.id = orig?.id || uid();
       await mutate('news', (list) => {
         if (item.muhim) list.forEach((x) => { delete x.muhim; }); // only one pinned news
-        const i = orig ? findIndex(list, orig, -1) : -1;
-        if (i >= 0) list.splice(i, 1, item); else list.unshift(item);
+        if (orig) list.splice(mustFind(list, orig), 1, item); else list.unshift(item);
       }, `Panel: yangilik ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.sarlavha.slice(0, 60)}`, res.uploads, (t) => { btn.textContent = t; });
       $('#newsDlg').close(); toast(item.yashirin ? 'Qoralama saqlandi (saytda chiqmaydi).' : 'Saqlandi. Saytda 1–2 daqiqada chiqadi.');
     } catch (ex) { err.textContent = ex.message; }
     finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
   });
-  async function delNews(n) {
-    if (!confirm(`"${n.sarlavha}" yangiligini o'chirasizmi?`)) return;
-    try {
-      await mutate('news', (list) => { const i = findIndex(list, n, -1); if (i >= 0) list.splice(i, 1); }, `Panel: yangilik o'chirildi — ${n.sarlavha.slice(0, 60)}`);
-      toast("O'chirildi. Saytdan 1–2 daqiqada ketadi.");
-    } catch (e) { toast(e.message, true); }
-  }
+  const delNews = (n) => deleteItem('news', n, n.sarlavha, 'yangilik');
+
 
   /* ---------- teacher form ---------- */
   let editingT = null, tImg = null;
@@ -390,6 +412,7 @@
   });
   tf.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('#teacherSave').disabled) return; // already saving (double click / Enter)
     const f = tf.elements, err = $('#teacherErr'), btn = $('#teacherSave');
     if (!editingT && !tImg) { err.textContent = 'Ustoz rasmini tanlang.'; return; }
     const video = f.video.value.trim();
@@ -415,10 +438,9 @@
         uploads.push({ path: `public/assets/teachers/${name}`, b64: tImg.b64 });
         fresh['teachers/' + name] = tImg.dataUrl; item.rasm = name;
       }
-      const orig = editingT;
+      const orig = editingT; item.id = orig?.id || uid();
       await mutate('teachers', (list) => {
-        const i = orig ? findIndex(list, orig, -1) : -1;
-        if (i >= 0) list.splice(i, 1, item); else list.push(item);
+        if (orig) list.splice(mustFind(list, orig), 1, item); else list.push(item);
       }, `Panel: ustoz ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.ism}`, uploads, (t) => { btn.textContent = t; });
       $('#teacherDlg').close(); toast('Saqlandi. Saytda 1–2 daqiqada chiqadi.');
     } catch (ex) { err.textContent = ex.message; }
@@ -457,6 +479,7 @@
   }
   gf.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('#gallerySave').disabled) return; // already saving (double click / Enter)
     const f = gf.elements, err = $('#galleryErr'), btn = $('#gallerySave');
     if (!galleryPics.count) { err.textContent = 'Kamida bitta rasm tanlang.'; return; }
     const havola = f.havola.value.trim();
@@ -472,10 +495,9 @@
         if (t || z) item[l] = { ...(t ? { sarlavha: t } : {}), ...(z ? { izoh: z } : {}) };
       }
       const res = galleryPics.finish('gallery', item.sarlavha); setPhotos(item, res);
-      const orig = editingG;
+      const orig = editingG; item.id = orig?.id || uid();
       await mutate('gallery', (list) => {
-        const i = orig ? findIndex(list, orig, -1) : -1;
-        if (i >= 0) list.splice(i, 1, item); else list.unshift(item);
+        if (orig) list.splice(mustFind(list, orig), 1, item); else list.unshift(item);
       }, `Panel: galereya ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.sarlavha.slice(0, 60)}`, res.uploads, (t) => { btn.textContent = t; });
       $('#galleryDlg').close(); toast('Saqlandi. Saytda 1–2 daqiqada chiqadi.');
     } catch (ex) { err.textContent = ex.message; }
@@ -503,6 +525,7 @@
   const annMT = autoTranslate(af, [['matn', 'ru', 'en']]);
   af.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('#annSave').disabled) return; // already saving (double click / Enter)
     const f = af.elements, err = $('#annErr'), btn = $('#annSave');
     const elon = { yoqilgan: f.yoqilgan.checked, matn: f.matn.value.trim(), havola: f.havola_tur.value === 'custom' ? f.havola.value.trim() : f.havola_tur.value };
     if (elon.yoqilgan && elon.matn.length < 3) { err.textContent = "E'lon matnini yozing."; return; }

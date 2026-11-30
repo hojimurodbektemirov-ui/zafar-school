@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ZIS · Boshqaruv paneli</title>
 <link rel="icon" href="../assets/logo-256.jpg">
-<link rel="stylesheet" href="panel.css?v=76cd7e52">
+<link rel="stylesheet" href="panel.css?v=ad1797bc">
 </head>
 <body>
 
@@ -127,8 +127,9 @@
   <form id="newsForm" method="dialog">
     <h3 id="newsTitle">Yangi yangilik</h3>
     <div class="pics-box">
+      <p class="pics-title"></p>
       <div class="pics" id="newsPics"></div>
-      <div class="pics-bar"><label class="btn ghost small">+ Rasm qo'shish<input type="file" accept="image/*" multiple id="newsFile" hidden></label>
+      <div class="pics-bar"><label class="btn ghost small"><span class="pick-txt">+ Rasm qo'shish</span><input type="file" accept="image/*" multiple id="newsFile" hidden></label>
       <span class="muted small">10 tagacha, bir yo'la bir nechtasini tanlash mumkin. ⭐ — asosiy rasm (kartada ko'rinadi).</span></div>
     </div>
     <label>Sarlavha *<input name="sarlavha" required maxlength="120"></label>
@@ -197,8 +198,9 @@
   <form id="galleryForm" method="dialog">
     <h3 id="galleryTitle">Galereyaga rasm</h3>
     <div class="pics-box">
+      <p class="pics-title"></p>
       <div class="pics" id="galleryPics"></div>
-      <div class="pics-bar"><label class="btn ghost small">+ Rasm qo'shish *<input type="file" accept="image/*" multiple id="galleryFile" hidden></label>
+      <div class="pics-bar"><label class="btn ghost small"><span class="pick-txt">+ Rasm qo'shish *</span><input type="file" accept="image/*" multiple id="galleryFile" hidden></label>
       <span class="muted small">10 tagacha. ⭐ — asosiy rasm (galereyada ko'rinadi, qolganlari bosilganda varaqlanadi).</span></div>
     </div>
     <label>Sarlavha *<input name="sarlavha" required maxlength="60" placeholder="Tasviriy san'at darsi"></label>
@@ -218,6 +220,6 @@
 </dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="panel.js?v=e95ecd15"></script>
+<script src="panel.js?v=628746bf"></script>
 </body>
 </html>

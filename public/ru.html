@@ -341,7 +341,12 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .post-media img{transition:transform .5s ease}.post-media:hover img{transform:scale(1.04)}
 .post.feature .post-media{width:46%;flex:none}.post.feature .post-media img{width:100%;height:100%;min-height:360px}
 .post-count,.g-count{position:absolute;top:12px;right:12px;background:rgba(5,30,27,.78);color:#fff;font:700 13px var(--body);padding:5px 10px;border-radius:999px;pointer-events:none}
-.post.album .more{text-decoration:none}.post.album .more:hover{text-decoration:underline}
+.post-thumbs{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;pointer-events:none}
+.post-thumbs img,.post-thumbs b{width:52px!important;height:52px!important;min-height:0!important;aspect-ratio:1!important;object-fit:cover;border-radius:10px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.post-thumbs b{display:grid;place-items:center;background:rgba(5,30,27,.8);color:#fff;font:800 15px var(--body)}
+.post-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:16px}.post-actions .more{margin-top:0}
+.album-open{border:0;background:none;padding:0;cursor:pointer;font:inherit;font-weight:700;font-size:14.5px;color:var(--ink)}
+.post.album .more{text-decoration:none}.post.album .more:hover,.album-open:hover{text-decoration:underline}
 .post.feature .body{padding:34px;justify-content:center}
 .post.feature h3{font-size:26px}
 .post.hidden{display:none}
@@ -996,7 +1001,7 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <h2 class="reveal">Последние новости</h2>
 <p class="lead reveal">Главные события. Полная лента — в нашем Telegram-канале.</p>
 <div class="news" id="news">
-<a class="post reveal feature" href="https://t.me/zafar_international_school/360" target="_blank" rel="noopener"><img src="assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-28">28 ноября 2026</time><h3>⭐️Ibrat Debate in Altinkul</h3><p>Bugungi 'Ibrat debate' dan lavhalar. O'quvchilarimiz bugun Oltinko'l Ihtisoslashgan maktabi o'quvchilari bilan ' Buying vs renting a house' mavzusida muhokamada qatnashishdi. Begona jamoa oldida ingliz tilida gapirishda ilk tajribalariga ega bo'ldilar. Kamchiliklarini bilib olishdi. Kecha hayajonlar</p><span class="more">Читать в Telegram</span></div></a>
+<article class="post reveal feature album"><button type="button" class="post-media" data-album="[&quot;assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-2.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-3.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-4.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-5.jpg&quot;]" data-cap="⭐️Дебаты Ибрата в Алтынкуле" data-link="https://t.me/zafar_international_school/360" aria-label="Альбом · 5 фото"><img src="assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg" alt="" loading="lazy"><span class="post-thumbs" aria-hidden="true"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-2.jpg" alt="" loading="lazy"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-3.jpg" alt="" loading="lazy"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-4.jpg" alt="" loading="lazy"><b>+1</b></span><span class="post-count">📷 Альбом · 5 фото</span></button><div class="body"><time datetime="2026-11-28">28 ноября 2026</time><h3>⭐️Дебаты Ибрата в Алтынкуле</h3><p>Фрагменты сегодняшних дебатов «Ибрат». Сегодня наши ученики приняли участие в дискуссии со студентами из специализированной школы Алтинкёль на тему «Покупка или аренда жилья». Для них это был первый опыт выступления на английском языке перед иностранной аудиторией. Они узнали о своих недостатках. Вчерашние события.</p><div class="post-actions"><button type="button" class="more album-open">📚 Смотреть альбом (5)</button><a class="more" href="https://t.me/zafar_international_school/360" target="_blank" rel="noopener">Читать в Telegram</a></div></div></article>
       <a class="post reveal" href="https://t.me/zafar_international_school/346" target="_blank" rel="noopener"><img src="assets/photos/preschool-04.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-16">16 ноября</time><h3>Открыт набор в группу Pre-School 0.4</h3><p>Места есть для всех 14 детей из листа ожидания. Группа ограничена 18 детьми. Первый урок: 19 ноября, 09:00.</p><span class="more">Читать в Telegram</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/339" target="_blank" rel="noopener"><img src="assets/photos/irn-sovrin.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-13">13 ноября</time><h3>4-е место в республиканском TOP-10!</h3><p>За высокие результаты экзамена IRN наша школа вошла в число 10 сильнейших учебных заведений республики. Организаторы олимпиады IRON лично наградили победителей и вручили школе специальный приз.</p><span class="more">Читать в Telegram</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/329" target="_blank" rel="noopener"><img src="assets/photos/maktab-avtobusi.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-11">11 ноября</time><h3>Будет специальный школьный автобус</h3><p>Автобус с кондиционером, у каждого ребёнка своё место и ремень. Приоритет — дальним маршрутам и младшим классам.</p><span class="more">Читать в Telegram</span></div></a>
@@ -1267,6 +1272,6 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 </div>
 </footer>
 <script defer src="js/t.ru.js?v=c2deed4a"></script>
-<script defer="" src="js/site.js?v=7fbb11af"></script>
+<script defer="" src="js/site.js?v=1c05d8f4"></script>
 </body>
 </html>
