@@ -1,5 +1,21 @@
 [
   {
+    "video": "videos/ustozlar-bilimi-talim-sifatini-mx2wcive.mp4",
+    "muqova": "videos/ustozlar-bilimi-talim-sifatini-mx2wcive.jpg",
+    "sarlavha": "🧠 USTOZLAR BILIMI — TA’LIM SIFATINING POYDEVORI!",
+    "izoh": "28-noyabr, 2026",
+    "havola": "https://t.me/zafar_international_school/365",
+    "ru": {
+      "sarlavha": "🧠 ПЕДАГОГИЧЕСКОЕ ОБРАЗОВАНИЕ — ОСНОВА КАЧЕСТВЕННОГО ОБРАЗОВАНИЯ!",
+      "izoh": "28 ноября 2026 г."
+    },
+    "en": {
+      "sarlavha": "🧠 TEACHER EDUCATION IS THE FOUNDATION OF QUALITY EDUCATION!",
+      "izoh": "November 28, 2026"
+    },
+    "id": "mx2wcivvmj6g5"
+  },
+  {
     "video": "videos/ochilish.mp4",
     "muqova": "videos/ochilish.jpg",
     "sarlavha": "Maktab ochilishi",
@@ -12,7 +28,8 @@
     "en": {
       "sarlavha": "School opening",
       "izoh": "2 September 2026"
-    }
+    },
+    "id": "mx2wcpt63lj9y"
   },
   {
     "video": "videos/it-5sinf.mp4",
@@ -27,7 +44,8 @@
     "en": {
       "sarlavha": "Grade 5 IT lesson",
       "izoh": "Computer lab"
-    }
+    },
+    "id": "mx2wcpt6ry4yz"
   },
   {
     "video": "videos/english-7sinf.mp4",
@@ -42,7 +60,8 @@
     "en": {
       "sarlavha": "Grade 7 English",
       "izoh": "English lesson"
-    }
+    },
+    "id": "mx2wcpt6gyg0y"
   },
   {
     "video": "videos/it-6sinf.mp4",
@@ -57,7 +76,8 @@
     "en": {
       "sarlavha": "Grade 6 computer science",
       "izoh": "IT Grade 6"
-    }
+    },
+    "id": "mx2wcpt68dkgs"
   },
   {
     "video": "videos/irn-sovrin.mp4",
@@ -72,7 +92,8 @@
     "en": {
       "sarlavha": "IRN: special prize",
       "izoh": "TOP-10 · 4th place"
-    }
+    },
+    "id": "mx2wcpt6g3y80"
   },
   {
     "video": "videos/jim-metod.mp4",
@@ -87,7 +108,8 @@
     "en": {
       "sarlavha": "Silence in 5 seconds",
       "izoh": "A teacher's trick"
-    }
+    },
+    "id": "mx2wcpt65cbu7"
   },
   {
     "video": "videos/tushlik.mp4",
@@ -102,7 +124,8 @@
     "en": {
       "sarlavha": "Lunchtime",
       "izoh": "School canteen"
-    }
+    },
+    "id": "mx2wcpt69s772"
   },
   {
     "video": "videos/shirintoylar.mp4",
@@ -117,7 +140,8 @@
     "en": {
       "sarlavha": "Our little ones",
       "izoh": "Pre-School"
-    }
+    },
+    "id": "mx2wcpt6smmds"
   },
   {
     "video": "videos/chorak-yakuni.mp4",
@@ -132,7 +156,8 @@
     "en": {
       "sarlavha": "End of term",
       "izoh": "Awards day"
-    }
+    },
+    "id": "mx2wcpt6obka1"
   },
   {
     "video": "videos/islom-sivilizatsiya.mp4",
@@ -147,7 +172,8 @@
     "en": {
       "sarlavha": "Centre of Islamic Civilization",
       "izoh": "Trip to Tashkent"
-    }
+    },
+    "id": "mx2wcpt6gu02w"
   },
   {
     "video": "videos/beshqozon.mp4",
@@ -162,7 +188,8 @@
     "en": {
       "sarlavha": "Lunch at Besh Qozon",
       "izoh": "Trip to Tashkent"
-    }
+    },
+    "id": "mx2wcpt6vemyv"
   },
   {
     "video": "videos/bayroq-kuni.mp4",
@@ -177,6 +204,7 @@
     "en": {
       "sarlavha": "National Flag Day",
       "izoh": "18 November"
-    }
+    },
+    "id": "mx2wcpt6qoe26"
   }
 ]
