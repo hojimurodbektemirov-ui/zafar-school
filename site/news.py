@@ -30,13 +30,25 @@ def load():
                 fail(f'"{who}" uchun "{k}" yozilmagan')
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', x['sana']):
             fail(f'"{who}": sana YYYY-MM-DD shaklida bo\'lsin, masalan 2026-11-28')
-        if x.get('rasm') and (not SAFE.fullmatch(x['rasm']) or not os.path.exists(os.path.join(ASSETS, x['rasm']))):
-            fail(f'"{who}": rasm topilmadi — public/assets/{x["rasm"]}')
+        pics = photos(x)
+        if len(pics) > 10:
+            fail(f'"{who}": 10 tadan ko\'p rasm bo\'lmasin')
+        for r in pics:
+            if not SAFE.fullmatch(r) or not os.path.exists(os.path.join(ASSETS, r)):
+                fail(f'"{who}": rasm topilmadi — public/assets/{r}')
         if x.get('havola') and not re.match(r'https?://', x['havola']):
             fail(f'"{who}": havola http(s):// bilan boshlansin')
     # "muhim": true = pinned to the top (big card), then newest first
     data = [x for x in data if not x.get('yashirin')]  # drafts stay in the file, not on the site
     return sorted(data, key=lambda x: (bool(x.get('muhim')), x['sana']), reverse=True)
+
+def photos(x):
+    """All pictures of an item, the main one (rasm) first."""
+    pics = [p for p in (x.get('rasmlar') or []) if p]
+    main = x.get('rasm') or (pics[0] if pics else '')
+    return ([main] if main else []) + [p for p in pics if p != main]
+
+COUNT_LABEL = {'uz': "ta rasm", 'ru': 'фото', 'en': 'photos'}
 
 def fmt_date(iso, lang, year):
     y, m, d = (int(v) for v in iso.split('-'))
@@ -57,9 +69,19 @@ def cards(lang, labels, translit):
         cls = 'post reveal' + (' feature' if i == 0 else '')
         link = n.get('havola', '')
         more = (labels['tg'] if 't.me/' in link else labels['more']) if link else ''
-        img = f'<img src="assets/{html.escape(n["rasm"])}" alt="" loading="lazy">' if n.get('rasm') else ''
-        body = (f'<div class="body"><time datetime="{n["sana"]}">{fmt_date(n["sana"], lang, i == 0)}</time><h3>{x_(g("sarlavha"))}</h3>'
-                f'<p>{x_(g("matn"))}</p>' + (f'<span class="more">{x_(more)}</span>' if more else '') + '</div>')
+        pics = photos(n)
+        img = f'<img src="assets/{html.escape(pics[0])}" alt="" loading="lazy">' if pics else ''
+        head = f'<div class="body"><time datetime="{n["sana"]}">{fmt_date(n["sana"], lang, i == 0)}</time><h3>{x_(g("sarlavha"))}</h3><p>{x_(g("matn"))}</p>'
+        if len(pics) > 1:
+            # album: the picture opens a viewer with all photos, the text link goes to Telegram
+            album = html.escape(json.dumps(['assets/' + p for p in pics]))
+            media = (f'<button type="button" class="post-media" data-album="{album}" data-cap="{html.escape(g("sarlavha"))}"'
+                     + (f' data-link="{html.escape(link)}"' if link else '') + f' aria-label="{len(pics)} {COUNT_LABEL[lang]}">'
+                     f'{img}<span class="post-count">📷 {len(pics)}</span></button>')
+            tail = (f'<a class="more" href="{html.escape(link)}" target="_blank" rel="noopener">{x_(more)}</a>' if link else '') + '</div>'
+            out.append(f'      <article class="{cls} album">{media}{head}{tail}</article>')
+            continue
+        body = head + (f'<span class="more">{x_(more)}</span>' if more else '') + '</div>'
         if link:
             out.append(f'      <a class="{cls}" href="{html.escape(link)}" target="_blank" rel="noopener">{img}{body}</a>')
         else:

@@ -64,15 +64,32 @@
   async function putFile(path, contentB64, message, sha) {
     return gh(`/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: contentB64, branch: BRANCH, ...(sha ? { sha } : {}) }) });
   }
-  /** Load the newest file, change it with fn, save. Retries once if someone saved in between. */
-  async function mutate(kind, fn, message) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const { list, sha } = await readJson(FILES[kind]);
+  async function readJsonAt(file, ref) {
+    try { const r = await gh(`/contents/${file}?ref=${ref}`); return JSON.parse(b64dec(r.content)); }
+    catch (e) { if (e.status === 404) return file === FILES.settings ? {} : []; throw e; }
+  }
+  const blob = (b64) => gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
+  /** One commit with the changed JSON and any new pictures: the site rebuilds once and never sees half a change.
+      Reads the newest version, applies fn, and retries if someone saved in between. */
+  async function mutate(kind, fn, message, pictures = [], progress = () => {}) {
+    const extra = [];
+    for (const [i, f] of pictures.entries()) {
+      progress(`Rasm ${i + 1}/${pictures.length} yuklanmoqda…`);
+      extra.push({ path: f.path, mode: '100644', type: 'blob', sha: (await blob(f.b64)).sha });
+    }
+    progress('Saqlanmoqda…');
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = (await gh(`/git/ref/heads/${BRANCH}`)).object.sha;
+      const base = (await gh(`/git/commits/${head}`)).tree.sha;
+      const list = await readJsonAt(FILES[kind], head);
       fn(list);
+      const jb = await blob(b64enc(JSON.stringify(list, null, 2) + '\n'));
+      const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base, tree: [...extra, { path: FILES[kind], mode: '100644', type: 'blob', sha: jb.sha }] }) });
+      const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: tree.sha, parents: [head] }) });
       try {
-        await putFile(FILES[kind], b64enc(JSON.stringify(list, null, 2) + '\n'), message, sha);
+        await gh(`/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
         data[kind] = list; render(kind); watchDeploy(); return;
-      } catch (e) { if (e.status !== 409 || attempt) throw e; }
+      } catch (e) { if (e.status !== 422 || attempt === 2) throw e; } // 422 = someone saved meanwhile: rebase and retry
     }
   }
   const sameItem = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -106,6 +123,116 @@
     else i.src = '../assets/' + path;
     return i;
   };
+
+  /* ---------- multi-photo picker (news, gallery) ---------- */
+  function makePicker(box, input, errEl, max = 10) {
+    let pics = []; // {path, src, b64?}; pics[0] is the main picture
+    const draw = () => box.replaceChildren(...pics.map((p, i) => el('div', { class: 'pic' + (i === 0 ? ' cover' : '') },
+      el('img', { src: p.src, alt: '' }),
+      el('button', { type: 'button', class: 'star', title: 'Asosiy rasm qilish', 'aria-label': 'Asosiy rasm qilish', 'aria-pressed': String(i === 0), text: '★',
+        onclick: () => { pics.unshift(pics.splice(i, 1)[0]); draw(); } }),
+      el('button', { type: 'button', class: 'rm', title: 'Olib tashlash', 'aria-label': 'Rasmni olib tashlash', text: '×', onclick: () => { pics.splice(i, 1); draw(); } }),
+      i === 0 ? el('span', { class: 'tag', text: 'ASOSIY' }) : null)));
+    input.addEventListener('change', async () => {
+      const files = [...input.files]; input.value = '';
+      if (pics.length + files.length > max) errEl.textContent = `${max} tadan ko'p rasm bo'lmaydi, ortiqchasi olinmadi.`;
+      for (const file of files.slice(0, Math.max(0, max - pics.length))) {
+        try { const r = await processImage(file, 'wide'); pics.push({ src: r.dataUrl, b64: r.b64 }); draw(); }
+        catch (e) { errEl.textContent = e.message; }
+      }
+    });
+    return {
+      set(item) { pics = photosOf(item).map((path) => ({ path, src: fresh[path] || '../assets/' + path })); draw(); },
+      get count() { return pics.length; },
+      /** Give new pictures file names; returns {main, all, uploads}. */
+      finish(prefix, name) {
+        const base = slug(name), uploads = [];
+        const all = pics.map((p, i) => {
+          if (p.path) return p.path;
+          p.path = `${prefix}/${base}-${i + 1}.jpg`; fresh[p.path] = p.src;
+          uploads.push({ path: `public/assets/${p.path}`, b64: p.b64 });
+          return p.path;
+        });
+        return { main: all[0] || '', all, uploads };
+      },
+    };
+  }
+  const photosOf = (x) => { const list = (x?.rasmlar || []).filter(Boolean); const main = x?.rasm || list[0] || ''; return main ? [main, ...list.filter((p) => p !== main)] : []; };
+  const setPhotos = (item, res) => { if (res.main) item.rasm = res.main; if (res.all.length > 1) item.rasmlar = res.all; };
+
+  /* ---------- automatic translation (Uzbek -> Russian, English) ---------- */
+  const mtCache = new Map();
+  const decodeEntities = (t) => new DOMParser().parseFromString(t, 'text/html').documentElement.textContent;
+  function chunks(text, size = 450) { // the free service takes up to ~500 characters per request
+    const out = []; let cur = '';
+    for (const part of text.match(/[^.!?\n]+[.!?]*\s*|\n/g) || [text]) {
+      if ((cur + part).length > size && cur) { out.push(cur); cur = ''; }
+      cur += part;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  async function mt(text, to) {
+    text = text.trim(); if (!text) return '';
+    const key = to + '|' + text; if (mtCache.has(key)) return mtCache.get(key);
+    const parts = [];
+    for (const c of chunks(text)) {
+      const r = await fetch(`https://api.mymemory.translated.net/get?langpair=uz|${to}&q=${encodeURIComponent(c.trim())}`);
+      const j = await r.json().catch(() => null);
+      if (!j || j.quotaFinished || Number(j.responseStatus) !== 200) throw new Error(j?.quotaFinished ? "Bugungi bepul tarjima limiti tugadi, ertaga yana ishlaydi. Hozircha qo'lda yozing." : "Tarjima xizmati javob bermadi. Keyinroq qayta urinib ko'ring.");
+      parts.push(decodeEntities(j.responseData.translatedText || ''));
+    }
+    const out = parts.join(' ').replace(/\s+([.,!?])/g, '$1').trim();
+    mtCache.set(key, out); return out;
+  }
+  // Uzbek Latin -> Russian Cyrillic for names (names are transliterated, not translated)
+  function toCyr(s) {
+    const M = [["o'", 'о'], ["g'", 'г'], ['sh', 'ш'], ['ch', 'ч'], ['yo', 'ё'], ['yu', 'ю'], ['ya', 'я'], ['ye', 'е'], ['ts', 'ц'],
+      ['a', 'а'], ['b', 'б'], ['d', 'д'], ['e', 'е'], ['f', 'ф'], ['g', 'г'], ['h', 'х'], ['i', 'и'], ['j', 'дж'], ['k', 'к'], ['l', 'л'], ['m', 'м'],
+      ['n', 'н'], ['o', 'о'], ['p', 'п'], ['q', 'к'], ['r', 'р'], ['s', 'с'], ['t', 'т'], ['u', 'у'], ['v', 'в'], ['x', 'х'], ['y', 'й'], ['z', 'з'], ['c', 'к'], ['w', 'в']];
+    const t = String(s).replace(/[ʻʼ‘’`]/g, "'"); let out = '';
+    for (let i = 0; i < t.length;) {
+      const low = t.slice(i).toLowerCase(); const m = M.find(([a]) => low.startsWith(a));
+      if (!m) { out += t[i] === "'" ? '' : t[i]; i++; continue; }
+      const up = t[i] !== t[i].toLowerCase(); out += up ? m[1][0].toUpperCase() + m[1].slice(1) : m[1]; i += m[0].length;
+    }
+    return out.replace(/(^|\s)е/g, '$1э').replace(/(^|\s)Е/g, '$1Э');
+  }
+  /** Wire auto-translation into a form. pairs: [uzField, ruField, enField, kind] kind: 'text' | 'lines' | 'name' */
+  function autoTranslate(form, pairs) {
+    const det = form.querySelector('details.mt'), status = form.querySelector('.mt-status');
+    const say = (t, cls) => { status.textContent = t; status.className = 'mt-status muted small' + (cls ? ' ' + cls : ''); };
+    const targets = pairs.flatMap(([, ru, en]) => [ru, en]).filter(Boolean).map((n) => form.elements[n]);
+    targets.forEach((t) => t.addEventListener('input', () => { t.dataset.auto = '0'; t.classList.remove('auto'); }));
+    let busy = 0;
+    // mode: 'change' = the Uzbek text was edited (refresh all but hand-edited translations),
+    //       'fill' = before saving (only empty ones), 'force' = the button (all)
+    async function run(pair, mode) {
+      const [src, ru, en, kind] = pair; const v = form.elements[src].value.trim();
+      const want = (t) => mode === 'force' || !t.value.trim() || (mode === 'change' && t.dataset.auto === '1');
+      const jobs = [[ru, 'ru'], [en, 'en']].filter(([n]) => n).map(([n, lang]) => [form.elements[n], lang])
+        .filter(([t, lang]) => (kind !== 'name' || lang === 'ru') && want(t));
+      if (!v || !jobs.length) return;
+      busy++; say('🌐 Tarjima qilinmoqda…'); det.open = true;
+      try {
+        for (const [t, lang] of jobs) {
+          let out;
+          if (kind === 'name') out = toCyr(v);
+          else if (kind === 'lines') out = (await Promise.all(v.split('\n').filter((x) => x.trim()).map((x) => mt(x, lang)))).join('\n');
+          else out = await mt(v, lang);
+          t.value = out; t.dataset.auto = '1'; t.classList.add('auto');
+        }
+        if (!--busy) say("✓ Avtomatik tarjima qilindi — tekshirib chiqing (yashil maydonlar).", 'ok');
+      } catch (e) { busy--; say(e.message, 'bad'); }
+    }
+    pairs.forEach((pair) => form.elements[pair[0]].addEventListener('change', () => run(pair, 'change')));
+    form.querySelector('[data-mt]').addEventListener('click', () => pairs.forEach((pair) => run(pair, 'force')));
+    return {
+      // saved translations follow their Uzbek text: they are refreshed when it changes, unless edited by hand now
+      reset() { targets.forEach((t) => { t.dataset.auto = '1'; t.classList.remove('auto'); }); say(''); },
+      async fillEmpty() { await Promise.all(pairs.map((pair) => run(pair, 'fill'))); },
+    };
+  }
 
   /* ---------- deploy status ---------- */
   let deployTimer;
@@ -155,7 +282,7 @@
     const box = $('#newsList');
     if (!list.length) return box.replaceChildren(el('div', { class: 'empty', text: "Hali yangilik yo'q. \"+ Yangi yangilik\" tugmasini bosing." }));
     box.replaceChildren(...list.map(({ n }) => el('div', { class: 'item' },
-      n.rasm ? pic(n.rasm) : el('div', { class: 'noimg' }),
+      photosOf(n)[0] ? pic(photosOf(n)[0]) : el('div', { class: 'noimg' }),
       el('div', {}, el('h3', {}, n.sarlavha, n.muhim ? el('span', { class: 'pin', text: '📌 Muhim' }) : null, n.yashirin ? el('span', { class: 'badge', text: '🙈 Yashirin' }) : null),
         el('div', { class: 'meta', text: `${n.sana}${!n.yashirin && ++shown > 8 ? ' · saytda chiqmaydi (8 tadan eski)' : ''}` })),
       el('div', { class: 'btns' },
@@ -183,26 +310,20 @@
   }
 
   /* ---------- news form ---------- */
-  let editingNews = null, newsImg = undefined; // undefined = unchanged, null = remove, {..} = new picture
+  let editingNews = null;
   const nf = $('#newsForm');
+  const newsPics = makePicker($('#newsPics'), $('#newsFile'), $('#newsErr'));
+  const newsMT = autoTranslate(nf, [['sarlavha', 'ru_sarlavha', 'en_sarlavha'], ['matn', 'ru_matn', 'en_matn']]);
   function openNews(n) {
-    editingNews = n || null; newsImg = undefined; nf.reset(); $('#newsErr').textContent = '';
+    editingNews = n || null; nf.reset(); $('#newsErr').textContent = '';
     $('#newsTitle').textContent = n ? 'Yangilikni tahrirlash' : 'Yangi yangilik';
     const f = nf.elements;
     f.sarlavha.value = n?.sarlavha || ''; f.matn.value = n?.matn || ''; f.sana.value = n?.sana || today();
     f.havola.value = n?.havola || ''; f.muhim.checked = !!n?.muhim; f.yashirin.checked = !!n?.yashirin;
     for (const l of ['ru', 'en']) { f[`${l}_sarlavha`].value = n?.[l]?.sarlavha || ''; f[`${l}_matn`].value = n?.[l]?.matn || ''; }
-    const p = $('#newsPrev');
-    if (n?.rasm) { p.src = fresh[n.rasm] || '../assets/' + n.rasm; p.hidden = false; } else p.hidden = true;
+    newsPics.set(n); newsMT.reset(); nf.querySelector('details.mt').open = false;
     $('#newsDlg').showModal();
   }
-  $('#newsFile').addEventListener('change', async (e) => {
-    const file = e.target.files[0]; if (!file) return;
-    try { newsImg = await processImage(file, 'wide'); const p = $('#newsPrev'); p.src = newsImg.dataUrl; p.hidden = false; }
-    catch (err) { $('#newsErr').textContent = err.message; }
-    e.target.value = '';
-  });
-  $('#newsNoImg').addEventListener('click', () => { newsImg = null; $('#newsPrev').hidden = true; });
   nf.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = nf.elements, err = $('#newsErr'), btn = $('#newsSave');
@@ -210,29 +331,23 @@
     if (havola && !/^https?:\/\//i.test(havola)) { err.textContent = 'Havola https:// bilan boshlansin.'; return; }
     const item = { sana: f.sana.value, sarlavha: f.sarlavha.value.trim(), matn: f.matn.value.trim() };
     if (item.sarlavha.length < 3) { err.textContent = 'Sarlavha kamida 3 ta harf.'; return; }
-    if (newsImg === undefined && editingNews?.rasm) item.rasm = editingNews.rasm;
-    if (havola) item.havola = havola;
-    if (f.muhim.checked) item.muhim = true;
-    if (f.yashirin.checked) item.yashirin = true;
-    for (const l of ['ru', 'en']) {
-      const s = f[`${l}_sarlavha`].value.trim(), m = f[`${l}_matn`].value.trim();
-      if (s || m) item[l] = { ...(s ? { sarlavha: s } : {}), ...(m ? { matn: m } : {}) };
-    }
     btn.disabled = true; err.textContent = '';
     try {
-      if (newsImg) {
-        btn.textContent = 'Rasm yuklanmoqda…';
-        const path = `news/${slug(item.sarlavha)}.jpg`;
-        await putFile(`public/assets/${path}`, newsImg.b64, `Panel: yangilik rasmi (${item.sarlavha.slice(0, 40)})`);
-        fresh[path] = newsImg.dataUrl; item.rasm = path;
+      btn.textContent = 'Tarjima…'; await newsMT.fillEmpty().catch(() => {});
+      if (havola) item.havola = havola;
+      if (f.muhim.checked) item.muhim = true;
+      if (f.yashirin.checked) item.yashirin = true;
+      for (const l of ['ru', 'en']) {
+        const t = f[`${l}_sarlavha`].value.trim(), m = f[`${l}_matn`].value.trim();
+        if (t || m) item[l] = { ...(t ? { sarlavha: t } : {}), ...(m ? { matn: m } : {}) };
       }
-      btn.textContent = 'Saqlanmoqda…';
+      const res = newsPics.finish('news', item.sarlavha); setPhotos(item, res);
       const orig = editingNews;
       await mutate('news', (list) => {
         if (item.muhim) list.forEach((x) => { delete x.muhim; }); // only one pinned news
-        if (orig) list.splice(findIndex(list, orig, -1) >= 0 ? findIndex(list, orig, -1) : list.length, 1, item);
-        else list.unshift(item);
-      }, `Panel: yangilik ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.sarlavha.slice(0, 60)}`);
+        const i = orig ? findIndex(list, orig, -1) : -1;
+        if (i >= 0) list.splice(i, 1, item); else list.unshift(item);
+      }, `Panel: yangilik ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.sarlavha.slice(0, 60)}`, res.uploads, (t) => { btn.textContent = t; });
       $('#newsDlg').close(); toast(item.yashirin ? 'Qoralama saqlandi (saytda chiqmaydi).' : 'Saqlandi. Saytda 1–2 daqiqada chiqadi.');
     } catch (ex) { err.textContent = ex.message; }
     finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
@@ -249,6 +364,8 @@
   let editingT = null, tImg = null;
   const tf = $('#teacherForm');
   const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 4);
+  const teacherMT = autoTranslate(tf, [['ism', 'ru_ism', null, 'name'], ['lavozim', 'ru_lavozim', 'en_lavozim'], ['yutuq_izoh', 'ru_yutuq_izoh', 'en_yutuq_izoh'],
+    ['fazilatlar', 'ru_fazilatlar', 'en_fazilatlar', 'lines'], ['batafsil', 'ru_batafsil', 'en_batafsil']]);
   function openTeacher(t) {
     editingT = t || null; tImg = null; tf.reset(); $('#teacherErr').textContent = '';
     $('#teacherTitle').textContent = t ? 'Ustozni tahrirlash' : 'Yangi ustoz';
@@ -260,6 +377,7 @@
       for (const k of ['ism', 'lavozim', 'yutuq', 'yutuq_izoh', 'batafsil']) f[`${l}_${k}`].value = t?.[l]?.[k] || '';
       f[`${l}_fazilatlar`].value = (t?.[l]?.fazilatlar || []).join('\n');
     }
+    teacherMT.reset(); tf.querySelector('details.mt').open = false;
     const p = $('#teacherPrev');
     if (t) { const i = teacherPic(t); p.src = i.src; p.onerror = () => { p.onerror = null; p.src = '../assets/teachers/' + t.rasm; }; p.hidden = false; } else p.hidden = true;
     $('#teacherDlg').showModal();
@@ -281,27 +399,27 @@
       uz: { lavozim: f.lavozim.value.trim(), yutuq: f.yutuq.value.trim(), yutuq_izoh: f.yutuq_izoh.value.trim(), fazilatlar: lines(f.fazilatlar.value), batafsil: f.batafsil.value.trim() },
     };
     if (video) item.video = video;
+    if (item.ism.length < 3) { err.textContent = 'Ism-familiyani yozing.'; return; }
+    btn.disabled = true; btn.textContent = 'Tarjima…'; await teacherMT.fillEmpty().catch(() => {});
     for (const l of ['ru', 'en']) {
       const x = {};
       for (const k of ['ism', 'lavozim', 'yutuq', 'yutuq_izoh', 'batafsil']) { const v = f[`${l}_${k}`].value.trim(); if (v) x[k] = v; }
       const fz = lines(f[`${l}_fazilatlar`].value); if (fz.length) x.fazilatlar = fz;
       if (Object.keys(x).length) item[l] = x;
     }
-    if (item.ism.length < 3) { err.textContent = 'Ism-familiyani yozing.'; return; }
-    btn.disabled = true; err.textContent = '';
+    err.textContent = '';
     try {
+      const uploads = [];
       if (tImg) {
-        btn.textContent = 'Rasm yuklanmoqda…';
         const name = `${slug(item.ism)}.jpg`;
-        await putFile(`public/assets/teachers/${name}`, tImg.b64, `Panel: ustoz rasmi (${item.ism})`);
+        uploads.push({ path: `public/assets/teachers/${name}`, b64: tImg.b64 });
         fresh['teachers/' + name] = tImg.dataUrl; item.rasm = name;
       }
-      btn.textContent = 'Saqlanmoqda…';
       const orig = editingT;
       await mutate('teachers', (list) => {
         const i = orig ? findIndex(list, orig, -1) : -1;
         if (i >= 0) list.splice(i, 1, item); else list.push(item);
-      }, `Panel: ustoz ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.ism}`);
+      }, `Panel: ustoz ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.ism}`, uploads, (t) => { btn.textContent = t; });
       $('#teacherDlg').close(); toast('Saqlandi. Saytda 1–2 daqiqada chiqadi.');
     } catch (ex) { err.textContent = ex.message; }
     finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
@@ -316,59 +434,49 @@
   function renderGallery() {
     const box = $('#galleryList'); const L = data.gallery;
     if (!L.length) return box.replaceChildren(el('div', { class: 'empty', text: "Galereya bo'sh. \"+ Rasm qo'shish\" tugmasini bosing." }));
-    box.replaceChildren(...L.map((g, i) => el('div', { class: 'gitem' }, pic(g.rasm, g.sarlavha),
-      el('div', { class: 'gb' }, el('h3', { text: g.sarlavha }), el('div', { class: 'meta muted small', text: `${GCATS[g.turkum] || g.turkum}${g.izoh ? ' · ' + g.izoh : ''}` }),
+    box.replaceChildren(...L.map((g, i) => el('div', { class: 'gitem' }, pic(photosOf(g)[0] || g.rasm, g.sarlavha),
+      el('div', { class: 'gb' }, el('h3', { text: g.sarlavha }), el('div', { class: 'meta muted small', text: `${GCATS[g.turkum] || g.turkum}${photosOf(g).length > 1 ? ` · 📷 ${photosOf(g).length}` : ''}${g.izoh ? ' · ' + g.izoh : ''}` }),
         el('div', { class: 'btns' },
           el('button', { class: 'btn ghost small', text: '←', title: 'Oldinga', 'aria-label': 'Oldinga', disabled: i === 0 ? '' : null, onclick: () => moveItem('gallery', g, -1, 'galereya') }),
           el('button', { class: 'btn ghost small', text: '→', title: 'Orqaga', 'aria-label': 'Orqaga', disabled: i === L.length - 1 ? '' : null, onclick: () => moveItem('gallery', g, 1, 'galereya') }),
           el('button', { class: 'btn ghost small', text: 'Tahrirlash', onclick: () => openGallery(g) }),
           el('button', { class: 'btn danger small', text: "O'chirish", onclick: () => deleteItem('gallery', g, g.sarlavha, 'galereya rasmi') }))))));
   }
-  let editingG = null, gImg = null;
+  let editingG = null;
   const gf = $('#galleryForm');
+  const galleryPics = makePicker($('#galleryPics'), $('#galleryFile'), $('#galleryErr'));
+  const galleryMT = autoTranslate(gf, [['sarlavha', 'ru_sarlavha', 'en_sarlavha'], ['izoh', 'ru_izoh', 'en_izoh']]);
   function openGallery(g) {
-    editingG = g || null; gImg = null; gf.reset(); $('#galleryErr').textContent = '';
+    editingG = g || null; gf.reset(); $('#galleryErr').textContent = '';
     $('#galleryTitle').textContent = g ? 'Rasmni tahrirlash' : "Galereyaga rasm qo'shish";
     const f = gf.elements;
     f.sarlavha.value = g?.sarlavha || ''; f.izoh.value = g?.izoh || ''; f.turkum.value = g?.turkum || 'Hayot'; f.havola.value = g?.havola || '';
     for (const l of ['ru', 'en']) { f[`${l}_sarlavha`].value = g?.[l]?.sarlavha || ''; f[`${l}_izoh`].value = g?.[l]?.izoh || ''; }
-    const p = $('#galleryPrev');
-    if (g) { p.src = fresh[g.rasm] || '../assets/' + g.rasm; p.hidden = false; } else p.hidden = true;
+    galleryPics.set(g); galleryMT.reset(); gf.querySelector('details.mt').open = false;
     $('#galleryDlg').showModal();
   }
-  $('#galleryFile').addEventListener('change', async (e) => {
-    const file = e.target.files[0]; if (!file) return;
-    try { gImg = await processImage(file, 'wide'); const p = $('#galleryPrev'); p.src = gImg.dataUrl; p.hidden = false; }
-    catch (err) { $('#galleryErr').textContent = err.message; }
-    e.target.value = '';
-  });
   gf.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = gf.elements, err = $('#galleryErr'), btn = $('#gallerySave');
-    if (!editingG && !gImg) { err.textContent = 'Rasm tanlang.'; return; }
+    if (!galleryPics.count) { err.textContent = 'Kamida bitta rasm tanlang.'; return; }
     const havola = f.havola.value.trim();
     if (havola && !/^https?:\/\//i.test(havola)) { err.textContent = 'Havola https:// bilan boshlansin.'; return; }
-    const item = { rasm: editingG?.rasm || '', sarlavha: f.sarlavha.value.trim(), izoh: f.izoh.value.trim(), turkum: f.turkum.value };
+    const item = { rasm: '', sarlavha: f.sarlavha.value.trim(), izoh: f.izoh.value.trim(), turkum: f.turkum.value };
     if (item.sarlavha.length < 2) { err.textContent = 'Sarlavha yozing.'; return; }
-    if (havola) item.havola = havola;
-    for (const l of ['ru', 'en']) {
-      const t = f[`${l}_sarlavha`].value.trim(), z = f[`${l}_izoh`].value.trim();
-      if (t || z) item[l] = { ...(t ? { sarlavha: t } : {}), ...(z ? { izoh: z } : {}) };
-    }
     btn.disabled = true; err.textContent = '';
     try {
-      if (gImg) {
-        btn.textContent = 'Rasm yuklanmoqda…';
-        const path = `gallery/${slug(item.sarlavha)}.jpg`;
-        await putFile(`public/assets/${path}`, gImg.b64, `Panel: galereya rasmi (${item.sarlavha.slice(0, 40)})`);
-        fresh[path] = gImg.dataUrl; item.rasm = path;
+      btn.textContent = 'Tarjima…'; await galleryMT.fillEmpty().catch(() => {});
+      if (havola) item.havola = havola;
+      for (const l of ['ru', 'en']) {
+        const t = f[`${l}_sarlavha`].value.trim(), z = f[`${l}_izoh`].value.trim();
+        if (t || z) item[l] = { ...(t ? { sarlavha: t } : {}), ...(z ? { izoh: z } : {}) };
       }
-      btn.textContent = 'Saqlanmoqda…';
+      const res = galleryPics.finish('gallery', item.sarlavha); setPhotos(item, res);
       const orig = editingG;
       await mutate('gallery', (list) => {
         const i = orig ? findIndex(list, orig, -1) : -1;
         if (i >= 0) list.splice(i, 1, item); else list.unshift(item);
-      }, `Panel: galereya ${orig ? 'tahrirlandi' : "rasm qo'shildi"} — ${item.sarlavha.slice(0, 60)}`);
+      }, `Panel: galereya ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.sarlavha.slice(0, 60)}`, res.uploads, (t) => { btn.textContent = t; });
       $('#galleryDlg').close(); toast('Saqlandi. Saytda 1–2 daqiqada chiqadi.');
     } catch (ex) { err.textContent = ex.message; }
     finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
@@ -389,15 +497,17 @@
     const h = e.havola || '';
     if (['#qabul', '#aloqa', '#yangiliklar', ''].includes(h)) { f.havola_tur.value = h; f.havola.value = ''; }
     else { f.havola_tur.value = 'custom'; f.havola.value = h; }
-    annPreview();
+    annPreview(); annMT.reset();
   }
   af.addEventListener('input', annPreview); af.addEventListener('change', annPreview);
+  const annMT = autoTranslate(af, [['matn', 'ru', 'en']]);
   af.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = af.elements, err = $('#annErr'), btn = $('#annSave');
     const elon = { yoqilgan: f.yoqilgan.checked, matn: f.matn.value.trim(), havola: f.havola_tur.value === 'custom' ? f.havola.value.trim() : f.havola_tur.value };
     if (elon.yoqilgan && elon.matn.length < 3) { err.textContent = "E'lon matnini yozing."; return; }
     if (f.havola_tur.value === 'custom' && !/^https?:\/\//i.test(elon.havola)) { err.textContent = 'Havola https:// bilan boshlansin.'; return; }
+    await annMT.fillEmpty().catch(() => {});
     if (f.ru.value.trim()) elon.ru = f.ru.value.trim();
     if (f.en.value.trim()) elon.en = f.en.value.trim();
     btn.disabled = true; err.textContent = '';

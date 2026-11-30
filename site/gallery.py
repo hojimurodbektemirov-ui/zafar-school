@@ -18,8 +18,12 @@ def figures(lang, translit):
     out = []
     for n, g in enumerate(data, 1):
         who = g.get('sarlavha') or f'{n}-rasm'
-        if not g.get('rasm') or not SAFE.fullmatch(g['rasm']) or not os.path.exists(os.path.join(ASSETS, g['rasm'])):
-            raise SystemExit(f'\n❌ galereya.json: "{who}": rasm topilmadi — public/assets/{g.get("rasm")}\n')
+        pics = photos(g)
+        if not pics or len(pics) > 10:
+            raise SystemExit(f'\n❌ galereya.json: "{who}": 1 tadan 10 tagacha rasm bo\'lsin\n')
+        for r in pics:
+            if not SAFE.fullmatch(r) or not os.path.exists(os.path.join(ASSETS, r)):
+                raise SystemExit(f'\n❌ galereya.json: "{who}": rasm topilmadi — public/assets/{r}\n')
         if g.get('turkum') not in CATS:
             raise SystemExit(f'\n❌ galereya.json: "{who}": turkum faqat Darslar, Yutuqlar yoki Hayot\n')
         if g.get('havola') and not re.match(r'https?://', g['havola']):
@@ -30,9 +34,18 @@ def figures(lang, translit):
             return translit(v) if lang == 'uz' else v
         link = f' data-link="{html.escape(g["havola"])}"' if g.get('havola') else ''
         small = f'<small>{x_(t("izoh"))}</small>' if t('izoh') else ''
-        out.append(f'      <figure class="reveal" data-cat="{g["turkum"]}"{link}><img src="assets/{html.escape(g["rasm"])}" '
-                   f'alt="{html.escape(t("sarlavha"))}" loading="lazy"><figcaption>{x_(t("sarlavha"))}{small}</figcaption></figure>')
+        album, count = '', ''
+        if len(pics) > 1:
+            album = f' data-album="{html.escape(json.dumps(["assets/" + p for p in pics]))}"'
+            count = f'<span class="g-count">📷 {len(pics)}</span>'
+        out.append(f'      <figure class="reveal" data-cat="{g["turkum"]}"{link}{album}><img src="assets/{html.escape(pics[0])}" '
+                   f'alt="{html.escape(t("sarlavha"))}" loading="lazy">{count}<figcaption>{x_(t("sarlavha"))}{small}</figcaption></figure>')
     return '\n'.join(out)
+
+def photos(x):
+    pics = [p for p in (x.get('rasmlar') or []) if p]
+    main = x.get('rasm') or (pics[0] if pics else '')
+    return ([main] if main else []) + [p for p in pics if p != main]
 
 CLOSE = {'uz': 'Yopish', 'ru': 'Закрыть', 'en': 'Close'}
 

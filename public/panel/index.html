@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'none'; img-src 'self' data: blob:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'none'; img-src 'self' data: blob:; connect-src https://api.github.com https://api.mymemory.translated.net; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>ZIS · Boshqaruv paneli</title>
 <link rel="icon" href="../assets/logo-256.jpg">
-<link rel="stylesheet" href="panel.css?v=e925ebc9">
+<link rel="stylesheet" href="panel.css?v=76cd7e52">
 </head>
 <body>
 
@@ -104,7 +104,8 @@
             <option value="">Hech qayerga (oddiy yozuv)</option>
           </select></label>
         <label id="annCustom" hidden>Havola<input name="havola" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
-        <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
+        <details class="mt"><summary>Ruscha va inglizcha — avtomatik tarjima</summary>
+      <div class="mt-row"><button type="button" class="btn ghost small" data-mt>🌐 Qaytadan tarjima qilish</button><span class="mt-status muted small"></span></div>
           <label>RU matn<input name="ru" maxlength="120"></label>
           <label>EN matn<input name="en" maxlength="120"></label>
         </details>
@@ -125,10 +126,10 @@
 <dialog id="newsDlg" class="dlg">
   <form id="newsForm" method="dialog">
     <h3 id="newsTitle">Yangi yangilik</h3>
-    <div class="photo-pick">
-      <img id="newsPrev" alt="" hidden>
-      <label class="btn ghost small">Rasm tanlash<input type="file" accept="image/*" id="newsFile" hidden></label>
-      <button type="button" class="btn ghost small" id="newsNoImg">Rasmsiz</button>
+    <div class="pics-box">
+      <div class="pics" id="newsPics"></div>
+      <div class="pics-bar"><label class="btn ghost small">+ Rasm qo'shish<input type="file" accept="image/*" multiple id="newsFile" hidden></label>
+      <span class="muted small">10 tagacha, bir yo'la bir nechtasini tanlash mumkin. ⭐ — asosiy rasm (kartada ko'rinadi).</span></div>
     </div>
     <label>Sarlavha *<input name="sarlavha" required maxlength="120"></label>
     <label>Qisqa matn<textarea name="matn" rows="3" maxlength="300"></textarea></label>
@@ -138,12 +139,13 @@
     </div>
     <label class="check"><input type="checkbox" name="muhim"> 📌 Muhim: eng boshida katta kartada chiqsin</label>
     <label class="check"><input type="checkbox" name="yashirin"> 🙈 Yashirin (qoralama): saytda hozircha chiqmasin</label>
-    <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
+    <details class="mt"><summary>Ruscha va inglizcha — avtomatik tarjima</summary>
+      <div class="mt-row"><button type="button" class="btn ghost small" data-mt>🌐 Qaytadan tarjima qilish</button><span class="mt-status muted small"></span></div>
       <label>RU sarlavha<input name="ru_sarlavha" maxlength="120"></label>
       <label>RU matn<textarea name="ru_matn" rows="2" maxlength="300"></textarea></label>
       <label>EN sarlavha<input name="en_sarlavha" maxlength="120"></label>
       <label>EN matn<textarea name="en_matn" rows="2" maxlength="300"></textarea></label>
-      <p class="muted small">Yozilmasa, rus va ingliz sahifalarida o'zbekcha chiqadi.</p>
+      <p class="muted small">O'zbekcha maydonni to'ldirib chiqishingiz bilan tarjima o'zi yoziladi. Tekshirib, kerak bo'lsa tuzating.</p>
     </details>
     <p class="err" id="newsErr" role="alert"></p>
     <div class="actions"><button type="button" class="btn ghost" data-close>Bekor qilish</button><button class="btn" type="submit" id="newsSave">Saqlash</button></div>
@@ -174,7 +176,8 @@
     <label>Fazilatlar (har biri yangi qatordan, 2 ta)<textarea name="fazilatlar" rows="2" maxlength="200"></textarea></label>
     <label>Batafsil (to'liq izoh) *<textarea name="batafsil" rows="3" required maxlength="600"></textarea></label>
     <label>Video tanishuv havolasi (ixtiyoriy)<input name="video" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
-    <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
+    <details class="mt"><summary>Ruscha va inglizcha — avtomatik tarjima</summary>
+      <div class="mt-row"><button type="button" class="btn ghost small" data-mt>🌐 Qaytadan tarjima qilish</button><span class="mt-status muted small"></span></div>
       <div class="row2"><label>RU ism<input name="ru_ism" maxlength="80"></label><label>RU lavozim<input name="ru_lavozim" maxlength="80"></label></div>
       <div class="row2"><label>RU katta yozuv<input name="ru_yutuq" maxlength="12"></label><label>RU ostidagi matn<input name="ru_yutuq_izoh" maxlength="60"></label></div>
       <label>RU fazilatlar<textarea name="ru_fazilatlar" rows="2" maxlength="200"></textarea></label>
@@ -193,9 +196,10 @@
 <dialog id="galleryDlg" class="dlg">
   <form id="galleryForm" method="dialog">
     <h3 id="galleryTitle">Galereyaga rasm</h3>
-    <div class="photo-pick">
-      <img id="galleryPrev" alt="" hidden>
-      <label class="btn ghost small">Rasm tanlash *<input type="file" accept="image/*" id="galleryFile" hidden></label>
+    <div class="pics-box">
+      <div class="pics" id="galleryPics"></div>
+      <div class="pics-bar"><label class="btn ghost small">+ Rasm qo'shish *<input type="file" accept="image/*" multiple id="galleryFile" hidden></label>
+      <span class="muted small">10 tagacha. ⭐ — asosiy rasm (galereyada ko'rinadi, qolganlari bosilganda varaqlanadi).</span></div>
     </div>
     <label>Sarlavha *<input name="sarlavha" required maxlength="60" placeholder="Tasviriy san'at darsi"></label>
     <div class="row2">
@@ -203,7 +207,8 @@
       <label>Turkum *<select name="turkum"><option value="Darslar">Darslar</option><option value="Yutuqlar">Yutuqlar</option><option value="Hayot">Maktab hayoti</option></select></label>
     </div>
     <label>Havola (ixtiyoriy)<input name="havola" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
-    <details><summary>Ruscha va inglizcha (ixtiyoriy)</summary>
+    <details class="mt"><summary>Ruscha va inglizcha — avtomatik tarjima</summary>
+      <div class="mt-row"><button type="button" class="btn ghost small" data-mt>🌐 Qaytadan tarjima qilish</button><span class="mt-status muted small"></span></div>
       <div class="row2"><label>RU sarlavha<input name="ru_sarlavha" maxlength="60"></label><label>RU izoh<input name="ru_izoh" maxlength="60"></label></div>
       <div class="row2"><label>EN sarlavha<input name="en_sarlavha" maxlength="60"></label><label>EN izoh<input name="en_izoh" maxlength="60"></label></div>
     </details>
@@ -213,6 +218,6 @@
 </dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="panel.js?v=4aab410f"></script>
+<script src="panel.js?v=e95ecd15"></script>
 </body>
 </html>

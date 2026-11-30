@@ -162,19 +162,32 @@
     b.setAttribute('aria-pressed','true');
     figs.forEach(f=>f.classList.toggle('hide', b.dataset.f!=='all' && f.dataset.cat!==b.dataset.f));
   }));
+  /* lightbox: a gallery picture, or an album (several photos of one news item / gallery card) */
   const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), lbLink=document.getElementById('lbLink');
-  let cur=0;
+  let items=[], cur=0;
   const visible=()=>figs.filter(f=>!f.classList.contains('hide'));
-  function show(i){ const v=visible(); cur=(i+v.length)%v.length; const f=v[cur], im=f.querySelector('img');
-    lbImg.src=im.src; lbImg.alt=im.alt; lbCap.textContent=f.querySelector('figcaption').firstChild.textContent; lbLink.href=safeUrl(f.dataset.link); }
+  const albumOf = el => { try { const a = JSON.parse(el.dataset.album || '[]'); return Array.isArray(a) ? a.filter(u => /^assets\/[\w\/.-]+$/.test(u)) : []; } catch (e) { return []; } };
+  function show(i){ if (!items.length) return; cur=(i+items.length)%items.length; const it=items[cur];
+    lbImg.src=it.src; lbImg.alt=it.cap; lbCap.textContent=it.cap + (items.length > 1 && it.album ? `  ·  ${cur+1}/${items.length}` : '');
+    lbLink.hidden=!it.link; if (it.link) lbLink.href=safeUrl(it.link);
+    lb.classList.toggle('single', items.length < 2); }
+  function openAlbum(el, cap){ const a=albumOf(el); items=a.map(src=>({src, cap, link: el.dataset.link || '', album: true})); show(0); lb.showModal(); }
   figs.forEach(f=>{ f.tabIndex=0; f.setAttribute('role','button');
-    const open=()=>{ show(visible().indexOf(f)); lb.showModal(); };
+    const cap=()=>f.querySelector('figcaption').firstChild.textContent;
+    const open=()=>{
+      if (albumOf(f).length > 1) return openAlbum(f, cap());
+      items=visible().map(v=>({src:v.querySelector('img').src, cap:v.querySelector('figcaption').firstChild.textContent, link:v.dataset.link||''}));
+      show(visible().indexOf(f)); lb.showModal(); };
     f.addEventListener('click',open); f.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();open();} }); });
+  document.querySelectorAll('.post-media').forEach(b=>b.addEventListener('click',()=>openAlbum(b, b.dataset.cap || '')));
   document.getElementById('lbClose').onclick=()=>lb.close();
   document.getElementById('lbPrev').onclick=()=>show(cur-1);
   document.getElementById('lbNext').onclick=()=>show(cur+1);
   lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
   lb.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); });
+  // swipe on phones
+  let tx=null; lb.addEventListener('touchstart',e=>{ tx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) show(cur+(dx<0?1:-1)); tx=null; });
 
   /* reels: play video in-page via Telegram embed */
   const vb=document.getElementById('vb'), vbVideo=document.getElementById('vbVideo');

@@ -337,6 +337,11 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .post .more{margin-top:16px;font-weight:700;font-size:14.5px;color:var(--ink)}
 .post.feature{grid-column:span 2;flex-direction:row}
 .post.feature img{width:46%;aspect-ratio:auto;height:auto;min-height:360px}
+.post-media{position:relative;display:block;padding:0;border:0;background:none;cursor:zoom-in;font:inherit;color:inherit;overflow:hidden}
+.post-media img{transition:transform .5s ease}.post-media:hover img{transform:scale(1.04)}
+.post.feature .post-media{width:46%;flex:none}.post.feature .post-media img{width:100%;height:100%;min-height:360px}
+.post-count,.g-count{position:absolute;top:12px;right:12px;background:rgba(5,30,27,.78);color:#fff;font:700 13px var(--body);padding:5px 10px;border-radius:999px;pointer-events:none}
+.post.album .more{text-decoration:none}.post.album .more:hover{text-decoration:underline}
 .post.feature .body{padding:34px;justify-content:center}
 .post.feature h3{font-size:26px}
 .post.hidden{display:none}
@@ -349,6 +354,8 @@ dialog.lb::backdrop{background:rgba(4,22,20,.88)}
 .lb img{max-width:100%;max-height:78vh;border-radius:14px;margin:0 auto}
 .lb figcaption{color:#fff;margin-top:14px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
 .lb figcaption a{color:var(--gold);font-weight:700}
+.lb figcaption a[hidden]{display:none}
+.lb.single .lb-nav{display:none}
 .lb-close{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:24px;cursor:pointer}
 .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer;color:var(--ink)}
 .lb-prev{left:16px}.lb-next{right:16px}
@@ -366,7 +373,7 @@ dialog.vb::backdrop{background:rgba(4,22,20,.9)}
 .teacher.join a{color:var(--gold);font-weight:700}
 
 @media (max-width:1080px){.news{grid-template-columns:1fr 1fr}.post.feature{grid-column:span 2}}
-@media (max-width:700px){.news{grid-template-columns:1fr}.post.feature{grid-column:auto;flex-direction:column}.post.feature img{width:100%;min-height:0;aspect-ratio:4/3;height:auto}.post.feature .body{padding:22px 24px 24px}.post.feature h3{font-size:20px}.reel{flex-basis:150px}}
+@media (max-width:700px){.news{grid-template-columns:1fr}.post.feature{grid-column:auto;flex-direction:column}.post.feature img,.post.feature .post-media{width:100%;min-height:0;aspect-ratio:4/3;height:auto}.post.feature .post-media img{min-height:0}.post.feature .body{padding:22px 24px 24px}.post.feature h3{font-size:20px}.reel{flex-basis:150px}}
 @media (max-width:600px){.gallery figure{height:280px;border-radius:14px}.gallery figcaption{font-size:13px;padding:30px 10px 10px}.gallery figcaption small{display:none}.g-bar .t-nav{display:none}}
 
 
@@ -991,14 +998,14 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <h2 class="reveal">Sönggi yangiliklar</h2>
 <p class="lead reveal">Eng muhim voqealar. Töliq tasma uçun Telegram kanalimizga obuna böling.</p>
 <div class="news" id="news">
-<a class="post reveal feature" href="https://t.me/zafar_international_school/339" target="_blank" rel="noopener"><img src="assets/photos/irn-sovrin.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-13">13-noyabr, 2026</time><h3>Respublika TOP-10 içida 4-örin!</h3><p>IRN imtihonida yuqori natijalar uçun maktabimiz respublikaning eng kuçli 10 ta ta'lim muassasasi qatoridan joy oldi. IRON olimpiadasi taşkilotçilari ğoliblarni şaxsan taqdirlab, maktabga maxsus sovrin topşirdi.</p><span class="more">Telegram'da öqiş</span></div></a>
+<a class="post reveal feature" href="https://t.me/zafar_international_school/360" target="_blank" rel="noopener"><img src="assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-28">28-noyabr, 2026</time><h3>⭐️Ibrat Debate in Altinkul</h3><p>Bugungi 'Ibrat debate' dan lavhalar. Öquvçilarimiz bugun Oltinköl Ihtisoslaşgan maktabi öquvçilari bilan ' Buying vs renting a house' mavzusida muhokamada qatnaşişdi. Begona jamoa oldida ingliz tilida gapirişda ilk tajribalariga ega böldilar. Kamçiliklarini bilib olişdi. Keça hayajonlar</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/346" target="_blank" rel="noopener"><img src="assets/photos/preschool-04.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-16">16-noyabr</time><h3>Pre-School 0.4 guruhiga qabul oçildi</h3><p>Navbatda turgan 14 bolaning barçasiga örin bor. Guruh 18 nafar bilan çeklangan. Birinçi dars: 19-noyabr, 09:00.</p><span class="more">Telegram'da öqiş</span></div></a>
+      <a class="post reveal" href="https://t.me/zafar_international_school/339" target="_blank" rel="noopener"><img src="assets/photos/irn-sovrin.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-13">13-noyabr</time><h3>Respublika TOP-10 içida 4-örin!</h3><p>IRN imtihonida yuqori natijalar uçun maktabimiz respublikaning eng kuçli 10 ta ta'lim muassasasi qatoridan joy oldi. IRON olimpiadasi taşkilotçilari ğoliblarni şaxsan taqdirlab, maktabga maxsus sovrin topşirdi.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/329" target="_blank" rel="noopener"><img src="assets/photos/maktab-avtobusi.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-11">11-noyabr</time><h3>Maxsus maktab avtobusi keladi</h3><p>Konditsionerli avtobus, har bola alohida örinda, kamar bilan. Uzoqda yaşovçilar va kiçik sinflarga ustunlik.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/328" target="_blank" rel="noopener"><img src="assets/photos/grant-rahmat.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-10">10-noyabr</time><h3>Iqtidor granti: 12 ğolib aniqlandi</h3><p>100 mln sömlik fond töliq taqsimlandi. Boş grant 8-sinf öquvçisiga: 85,61 ball, öqiş butunlay bepul.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/284" target="_blank" rel="noopener"><img src="assets/photos/ominahon-finalist.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-01">1-noyabr</time><h3>Ominahon — xalqaro olimpiada finalisti</h3><p>NextGen xalqaro olimpiadasining hal qiluvçi bosqiçi. Ğolibni Avstraliyadagi finalga 100% grant kutadi.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/250" target="_blank" rel="noopener"><img src="assets/photos/olimpiada-jamoa.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-10-17">17-oktabr</time><h3>50 dan ortiq öquvçi IRN olimpiadasida</h3><p>Maxsus tayyorgarlikdan söng öquvçilarimiz olimpiadaga yöl oldi. Natija: respublika böyiça 4-örin.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/254" target="_blank" rel="noopener"><img src="assets/photos/sanat-darsi-1.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-10-17">17-oktabr</time><h3>"Art terapiya party" va sevimli ustoz</h3><p>Zulfiya nomidagi davlat mukofoti sovrindori, 17 yillik tajribali rassom Oygul Faziljanovna ota-onalar va bolalar bilan birga ijod qildi.</p><span class="more">Telegram'da öqiş</span></div></a>
-      <a class="post reveal" href="https://t.me/zafar_international_school/234" target="_blank" rel="noopener"><img src="assets/photos/termos-sovga.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-10-13">13-oktabr</time><h3>Har bir öquvçiga termos sovğa</h3><p>Sovuq kunlar boşlanişi bilan maktab barça öquvçilarga sifatli termos sovğa qildi.</p><span class="more">Telegram'da öqiş</span></div></a>
 </div>
 <div class="news-more"><a class="btn btn-ink" href="https://t.me/zafar_international_school" rel="noopener" target="_blank">Barça yangiliklar Telegram'da</a></div>
 </div>
@@ -1272,6 +1279,6 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 </div>
 </footer>
 <script defer src="js/t.uz.js?v=a70b6e0c"></script>
-<script defer="" src="js/site.js?v=dcafc010"></script>
+<script defer="" src="js/site.js?v=7fbb11af"></script>
 </body>
 </html>
