@@ -161,7 +161,7 @@ if __name__ == '__main__':
         mark = html[html.index('<!--YANGILIKLAR'):]
         mark = mark[:mark.index('-->') + 3]
         html = html.replace(mark, news.cards(lang, lab, to_new_alphabet).lstrip(), 1)
-        for tag, fn in (('<!--GALEREYA', gallery.figures), ('<!--ELON', gallery.banner)):
+        for tag, fn in (('<!--GALEREYA', gallery.figures), ('<!--ELON', gallery.banner), ('<!--VIDEOLAR', gallery.reels)):
             mark = html[html.index(tag):]
             mark = mark[:mark.index('-->') + 3]
             html = html.replace(mark, fn(lang, to_new_alphabet).lstrip(), 1)

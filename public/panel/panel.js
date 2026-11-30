@@ -9,15 +9,15 @@
 
   const OWNER = 'hojimurodbektemirov-ui', REPO = 'zafar-school', BRANCH = 'main';
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
-  const FILES = { news: 'yangiliklar.json', teachers: 'ustozlar.json', gallery: 'galereya.json', settings: 'sozlamalar.json' };
-  const FILE_LABEL = { 'yangiliklar.json': 'Yangiliklar', 'ustozlar.json': 'Ustozlar', 'galereya.json': 'Galereya', 'sozlamalar.json': "E'lon" };
+  const FILES = { news: 'yangiliklar.json', teachers: 'ustozlar.json', gallery: 'galereya.json', videos: 'videolar.json', settings: 'sozlamalar.json' };
+  const FILE_LABEL = { 'yangiliklar.json': 'Yangiliklar', 'ustozlar.json': 'Ustozlar', 'galereya.json': 'Galereya', 'videolar.json': 'Videolar', 'sozlamalar.json': "E'lon" };
   const GCATS = { Darslar: 'Darslar', Yutuqlar: 'Yutuqlar', Hayot: 'Maktab hayoti' };
   const CATS = { boshl: "Boshlang'ich sinf", til: 'Tillar', math: 'Matematika va SAT', it: 'IT', sanat: "San'at" };
   const $ = (s) => document.querySelector(s);
   const KEY = 'zis_panel_token';
   let token = '';
   let repoOk = false; // set once the token is known to reach the repository
-  const data = { news: [], teachers: [], gallery: [], settings: {} };
+  const data = { news: [], teachers: [], gallery: [], videos: [], settings: {} };
   const fresh = {}; // path -> dataURL for pictures uploaded in this session (not deployed yet)
 
   /* ---------- helpers ---------- */
@@ -225,7 +225,14 @@
   /** Wire auto-translation into a form. pairs: [uzField, ruField, enField, kind] kind: 'text' | 'lines' | 'name' */
   function autoTranslate(form, pairs) {
     const det = form.querySelector('details.mt'), status = form.querySelector('.mt-status');
-    const say = (t, cls) => { status.textContent = t; status.className = 'mt-status muted small' + (cls ? ' ' + cls : ''); };
+    let sum = det.querySelector('.mt-sum');
+    if (!sum) { sum = el('span', { class: 'mt-sum' }); det.querySelector('summary').append(sum); }
+    // Status is shown on the (closed) summary line too. The section is never opened automatically:
+    // changing the layout while the user clicks "Saqlash" would move the button and swallow the click.
+    const say = (t, cls) => {
+      status.textContent = t; status.className = 'mt-status muted small' + (cls ? ' ' + cls : '');
+      sum.textContent = t ? ' · ' + t.replace(/ — .*$/, '') : ''; sum.className = 'mt-sum' + (cls ? ' ' + cls : '');
+    };
     const targets = pairs.flatMap(([, ru, en]) => [ru, en]).filter(Boolean).map((n) => form.elements[n]);
     targets.forEach((t) => t.addEventListener('input', () => { t.dataset.auto = '0'; t.classList.remove('auto'); }));
     let busy = 0;
@@ -237,7 +244,7 @@
       const jobs = [[ru, 'ru'], [en, 'en']].filter(([n]) => n).map(([n, lang]) => [form.elements[n], lang])
         .filter(([t, lang]) => (kind !== 'name' || lang === 'ru') && want(t));
       if (!v || !jobs.length) return;
-      busy++; say('🌐 Tarjima qilinmoqda…'); det.open = true;
+      busy++; say('🌐 Tarjima qilinmoqda…');
       try {
         for (const [t, lang] of jobs) {
           let out;
@@ -246,7 +253,7 @@
           else out = await mt(v, lang);
           t.value = out; t.dataset.auto = '1'; t.classList.add('auto');
         }
-        if (!--busy) say("✓ Avtomatik tarjima qilindi — tekshirib chiqing (yashil maydonlar).", 'ok');
+        if (!--busy) say("✓ Tarjima tayyor — ochib tekshirib chiqing (yashil maydonlar).", 'ok');
       } catch (e) { busy--; say(e.message, 'bad'); }
     }
     pairs.forEach((pair) => form.elements[pair[0]].addEventListener('change', () => run(pair, 'change')));
@@ -278,7 +285,7 @@
 
   /* ---------- lists ---------- */
   function render(kind) {
-    ({ news: renderNews, teachers: renderTeachers, gallery: renderGallery, settings: renderAnnounce })[kind]();
+    ({ news: renderNews, teachers: renderTeachers, gallery: renderGallery, videos: renderVideos, settings: renderAnnounce })[kind]();
     renderStats();
   }
   /** Generic list actions (teachers, gallery). */
@@ -504,6 +511,155 @@
     finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
   });
 
+  /* ---------- videos ---------- */
+  const VMAX_MB = 40, VMAX_SEC = 180;
+  const blobToB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error("Faylni o'qib bo'lmadi.")); r.readAsDataURL(blob); });
+  let audioCtx = null;
+  const wakeAudio = () => { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch { audioCtx = null; } };
+  function openVideoEl(src) {
+    return new Promise((resolve, reject) => {
+      const v = document.createElement('video');
+      v.preload = 'auto'; v.playsInline = true; v.src = src;
+      v.onloadedmetadata = () => resolve(v);
+      v.onerror = () => reject(new Error("Bu videoni brauzer ocha olmadi. MP4 (telefon kamerasi) formatidagi video tanlang."));
+    });
+  }
+  /** Grab a frame (as JPEG) to use as the cover picture. */
+  async function grabFrame(v, at) {
+    await new Promise((res) => { v.onseeked = res; v.currentTime = Math.min(Math.max(at, 0), Math.max(0, v.duration - 0.1)); });
+    const k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    const dataUrl = c.toDataURL('image/jpeg', 0.82);
+    return { dataUrl, b64: dataUrl.split(',')[1] };
+  }
+  /** Re-encode in the browser to at most 720p / ~1.2 Mbit/s. Takes about as long as the video plays. */
+  async function compressVideo(v, onProgress) {
+    // H.264 MP4 plays everywhere; without an H.264 encoder fall back to WebM VP8 (widest support), never VP9-in-MP4
+    const types = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1.4D401F,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm'];
+    const mime = window.MediaRecorder && types.find((t) => MediaRecorder.isTypeSupported(t));
+    if (!mime) throw new Error("Bu brauzer videoni siqa olmaydi. Chrome yoki Safari'ning yangi versiyasida oching.");
+    const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight), 720 / Math.min(v.videoWidth, v.videoHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k / 2) * 2; c.height = Math.round(v.videoHeight * k / 2) * 2;
+    const ctx = c.getContext('2d');
+    const stream = c.captureStream(30);
+    if (audioCtx) { // sound goes into the recording only, the speakers stay silent
+      try { const src = audioCtx.createMediaElementSource(v), dest = audioCtx.createMediaStreamDestination(); src.connect(dest); dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t)); } catch { /* no audio track */ }
+    }
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 1200000, audioBitsPerSecond: 96000 });
+    const parts = []; rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+    const stopped = new Promise((res) => { rec.onstop = res; });
+    v.currentTime = 0; await new Promise((res) => { v.onseeked = res; });
+    let raf = 0;
+    const draw = () => { ctx.drawImage(v, 0, 0, c.width, c.height); onProgress(v.currentTime / v.duration); raf = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(draw) : requestAnimationFrame(draw); };
+    rec.start(1000); draw();
+    await v.play();
+    await new Promise((res) => { v.onended = res; });
+    if (v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(raf); else cancelAnimationFrame(raf);
+    rec.stop(); await stopped;
+    return { blob: new Blob(parts, { type: mime.split(';')[0] }), ext: mime.includes('mp4') ? 'mp4' : 'webm' };
+  }
+  function renderVideos() {
+    const box = $('#videoList'); const L = data.videos;
+    if (!L.length) return box.replaceChildren(el('div', { class: 'empty', text: "Hali video yo'q. \"+ Video qo'shish\" tugmasini bosing." }));
+    box.replaceChildren(...L.map((v, i) => el('div', { class: 'gitem' }, pic(v.muqova, v.sarlavha),
+      el('div', { class: 'gb' }, el('h3', { text: v.sarlavha }), el('div', { class: 'meta muted small', text: v.izoh || '' }),
+        el('div', { class: 'btns' },
+          el('button', { class: 'btn ghost small', text: '←', title: 'Oldinga', 'aria-label': 'Oldinga', disabled: i === 0 ? '' : null, onclick: () => moveItem('videos', v, -1, 'videolar') }),
+          el('button', { class: 'btn ghost small', text: '→', title: 'Orqaga', 'aria-label': 'Orqaga', disabled: i === L.length - 1 ? '' : null, onclick: () => moveItem('videos', v, 1, 'videolar') }),
+          el('button', { class: 'btn ghost small', text: 'Tahrirlash', onclick: () => openVideo(v) }),
+          el('button', { class: 'btn danger small', text: "O'chirish", onclick: () => deleteItem('videos', v, v.sarlavha, 'video') }))))));
+  }
+  let editingV = null, vNew = null, vPoster = null, vEl = null, vBusy = false;
+  const vf = $('#videoForm');
+  const videoMT = autoTranslate(vf, [['sarlavha', 'ru_sarlavha', 'en_sarlavha'], ['izoh', 'ru_izoh', 'en_izoh']]);
+  const vProg = (x) => { $('#videoProg').hidden = x == null; if (x != null) $('#videoProg i').style.width = Math.round(x * 100) + '%'; };
+  function showPoster(src) { const p = $('#videoPoster'); p.src = src; p.hidden = !src; $('#videoNo').hidden = !!src; }
+  function openVideo(v) {
+    if (vBusy) return;
+    editingV = v || null; vNew = null; vPoster = null; vEl = null; vf.reset(); $('#videoErr').textContent = ''; vProg(null);
+    $('#videoTitle').textContent = v ? 'Videoni tahrirlash' : "Video qo'shish";
+    const f = vf.elements;
+    f.sarlavha.value = v?.sarlavha || ''; f.izoh.value = v?.izoh || ''; f.havola.value = v?.havola || '';
+    for (const l of ['ru', 'en']) { f[`${l}_sarlavha`].value = v?.[l]?.sarlavha || ''; f[`${l}_izoh`].value = v?.[l]?.izoh || ''; }
+    showPoster(v ? (fresh[v.muqova] || '../assets/' + v.muqova) : '');
+    $('#videoFrame').hidden = true; $('#posterPickBtn').hidden = !v;
+    $('#videoInfo').textContent = v ? "Videoning o'zini almashtirish uchun yangisini tanlang. Faqat matn yoki muqovani ham o'zgartirsa bo'ladi." : `${VMAX_SEC / 60} daqiqagacha. Telefondagi katta video saytga yuklashdan oldin shu yerda avtomatik siqiladi (720p).`;
+    videoMT.reset(); vf.querySelector('details.mt').open = false;
+    $('#videoDlg').showModal();
+  }
+  $('#videoPickBtn').addEventListener('click', wakeAudio);
+  $('#videoFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+    const err = $('#videoErr'), info = $('#videoInfo'), save = $('#videoSave');
+    err.textContent = ''; vNew = null;
+    if (!file.type.startsWith('video/')) { err.textContent = 'Video fayl tanlang.'; return; }
+    vBusy = true; save.disabled = true;
+    const url = URL.createObjectURL(file);
+    try {
+      vEl = await openVideoEl(url);
+      if (vEl.duration > VMAX_SEC) throw new Error(`Video ${Math.round(vEl.duration)} soniya. ${VMAX_SEC / 60} daqiqadan qisqa video tanlang (yoki qirqib oling).`);
+      vPoster = await grabFrame(vEl, Math.min(1, vEl.duration / 3)); showPoster(vPoster.dataUrl);
+      $('#videoFrame').hidden = false; $('#posterPickBtn').hidden = false;
+      const mb = file.size / 1048576;
+      const origExt = /mp4/.test(file.type) ? 'mp4' : /webm/.test(file.type) ? 'webm' : '';
+      const fits = origExt && Math.max(vEl.videoWidth, vEl.videoHeight) <= 1280;
+      if (fits && mb <= 8) { vNew = { blob: file, ext: origExt }; info.textContent = `✓ Video tayyor (${mb.toFixed(1)} MB), siqish shart emas.`; }
+      else {
+        info.textContent = `⏳ Video siqilmoqda (${mb.toFixed(0)} MB → ~${Math.max(1, Math.round(vEl.duration * 0.16))} MB). Bu video davomiyligicha vaqt oladi — oynani yopmang va boshqa oynaga o'tmang.`;
+        vProg(0);
+        const out = await compressVideo(vEl, vProg);
+        const outMb = out.blob.size / 1048576;
+        if (outMb >= mb && fits && mb <= VMAX_MB) vNew = { blob: file, ext: origExt }; // the original was already smaller
+        else vNew = out;
+        const finalMb = vNew.blob.size / 1048576;
+        if (finalMb > VMAX_MB) { vNew = null; throw new Error(`Siqilgandan keyin ham ${finalMb.toFixed(0)} MB. Qisqaroq video tanlang.`); }
+        info.textContent = `✓ Video tayyor: ${mb.toFixed(1)} MB → ${finalMb.toFixed(1)} MB.`;
+        vProg(1);
+      }
+      vEl.pause(); vEl.muted = true;
+    } catch (ex) { err.textContent = ex.message; info.textContent = ''; vProg(null); }
+    finally { vBusy = false; save.disabled = false; }
+  });
+  $('#videoFrame').addEventListener('click', async () => {
+    if (!vEl) return;
+    vPoster = await grabFrame(vEl, Math.random() * vEl.duration); showPoster(vPoster.dataUrl);
+  });
+  $('#posterFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+    try { vPoster = await processImage(file, 'wide'); showPoster(vPoster.dataUrl); } catch (ex) { $('#videoErr').textContent = ex.message; }
+  });
+  $('#videoDlg').addEventListener('cancel', (e) => { if (vBusy) e.preventDefault(); }); // do not lose a running compression
+  vf.querySelector('[data-close]').addEventListener('click', (e) => { if (vBusy && !confirm("Video hali siqilmoqda. Bekor qilasizmi?")) { e.stopImmediatePropagation(); } }, true);
+  vf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = vf.elements, err = $('#videoErr'), btn = $('#videoSave');
+    if (btn.disabled || vBusy) return;
+    if (!editingV && !vNew) { err.textContent = 'Video tanlang.'; return; }
+    const havola = f.havola.value.trim();
+    if (havola && !/^https?:\/\//i.test(havola)) { err.textContent = 'Havola https:// bilan boshlansin.'; return; }
+    const item = { video: editingV?.video || '', muqova: editingV?.muqova || '', sarlavha: f.sarlavha.value.trim(), izoh: f.izoh.value.trim() };
+    if (item.sarlavha.length < 2) { err.textContent = 'Sarlavha yozing.'; return; }
+    btn.disabled = true; err.textContent = '';
+    try {
+      btn.textContent = 'Tarjima…'; await videoMT.fillEmpty().catch(() => {});
+      if (havola) item.havola = havola;
+      for (const l of ['ru', 'en']) {
+        const t = f[`${l}_sarlavha`].value.trim(), z = f[`${l}_izoh`].value.trim();
+        if (t || z) item[l] = { ...(t ? { sarlavha: t } : {}), ...(z ? { izoh: z } : {}) };
+      }
+      const base = slug(item.sarlavha), uploads = [];
+      if (vNew) { btn.textContent = 'Tayyorlanmoqda…'; item.video = `videos/${base}.${vNew.ext}`; uploads.push({ path: `public/assets/${item.video}`, b64: await blobToB64(vNew.blob) }); }
+      if (vPoster) { item.muqova = `videos/${base}.jpg`; fresh[item.muqova] = vPoster.dataUrl; uploads.push({ path: `public/assets/${item.muqova}`, b64: vPoster.b64 }); }
+      const orig = editingV; item.id = orig?.id || uid();
+      await mutate('videos', (list) => {
+        if (orig) list.splice(mustFind(list, orig), 1, item); else list.unshift(item);
+      }, `Panel: video ${orig ? 'tahrirlandi' : "qo'shildi"} — ${item.sarlavha.slice(0, 60)}`, uploads, (t) => { btn.textContent = t.replace('Rasm', 'Fayl'); });
+      $('#videoDlg').close(); toast('Saqlandi. Saytda 1–2 daqiqada chiqadi.');
+    } catch (ex) { err.textContent = ex.message; }
+    finally { btn.disabled = false; btn.textContent = 'Saqlash'; }
+  });
+
   /* ---------- announcement ---------- */
   const af = $('#annForm');
   function annPreview() {
@@ -550,6 +706,7 @@
       card(Math.min(onSite, 8), `yangilik saytda${hidden ? ` · ${hidden} ta yashirin` : ''}`, 'news'),
       card(data.teachers.length, 'ustoz', 'teachers'),
       card(data.gallery.length, 'galereyada rasm', 'gallery'),
+      card(data.videos.length, 'video', 'videos'),
       card(e.yoqilgan ? 'Yoqiq' : "O'chiq", "e'lon", 'announce'));
   }
 
@@ -562,7 +719,7 @@
   }
   function historyRow({ c, file }, withRestore) {
     const who = c.author?.login || c.commit.author.name || '';
-    return el('div', { class: 'item hist' }, el('div', { class: 'hicon', 'aria-hidden': 'true', text: { 'yangiliklar.json': '📰', 'ustozlar.json': '👩‍🏫', 'galereya.json': '🖼️', 'sozlamalar.json': '📢' }[file] || '•' }),
+    return el('div', { class: 'item hist' }, el('div', { class: 'hicon', 'aria-hidden': 'true', text: { 'yangiliklar.json': '📰', 'ustozlar.json': '👩‍🏫', 'galereya.json': '🖼️', 'videolar.json': '🎬', 'sozlamalar.json': '📢' }[file] || '•' }),
       el('div', {}, el('h3', { text: c.commit.message.split('\n')[0].replace(/^Panel: /, '') }),
         el('div', { class: 'meta' }, el('b', { text: FILE_LABEL[file] }), ` · ${fmtTime(c.commit.author.date)} · ${who}`)),
       withRestore ? el('div', { class: 'btns' }, el('button', { class: 'btn ghost small', text: 'Shu holatga qaytarish', onclick: () => restore(file, c) })) : el('div'));
@@ -598,18 +755,19 @@
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
   $('#addNews').addEventListener('click', () => openNews(null));
   $('#addTeacher').addEventListener('click', () => openTeacher(null));
-  const TABS = ['home', 'news', 'teachers', 'gallery', 'announce', 'history'];
+  const TABS = ['home', 'news', 'teachers', 'gallery', 'videos', 'announce', 'history'];
   function go(tab, add) {
     document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === tab)));
     TABS.forEach((t) => { $('#tab-' + t).hidden = t !== tab; });
     if (tab === 'history') renderHistory();
     if (tab === 'home') renderRecent();
-    if (add) ({ news: () => openNews(null), teachers: () => openTeacher(null), gallery: () => openGallery(null) })[tab]?.();
+    if (add) ({ news: () => openNews(null), teachers: () => openTeacher(null), gallery: () => openGallery(null), videos: () => openVideo(null) })[tab]?.();
     try { history.replaceState(null, '', '#' + tab); } catch { /* ignore */ }
   }
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go, b.dataset.add)));
   $('#addGallery').addEventListener('click', () => openGallery(null));
+  $('#addVideo').addEventListener('click', () => openVideo(null));
 
   /* ---------- session ---------- */
   function logout() {

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'none'; img-src 'self' data: blob:; connect-src https://api.github.com https://api.mymemory.translated.net; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://api.github.com https://api.mymemory.translated.net; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>ZIS · Boshqaruv paneli</title>
 <link rel="icon" href="../assets/logo-256.jpg">
-<link rel="stylesheet" href="panel.css?v=ad1797bc">
+<link rel="stylesheet" href="panel.css?v=64bb4823">
 </head>
 <body>
 
@@ -49,6 +49,7 @@
       <button role="tab" data-tab="news" aria-selected="false">Yangiliklar</button>
       <button role="tab" data-tab="teachers" aria-selected="false">Ustozlar</button>
       <button role="tab" data-tab="gallery" aria-selected="false">Galereya</button>
+      <button role="tab" data-tab="videos" aria-selected="false">Videolar</button>
       <button role="tab" data-tab="announce" aria-selected="false">E'lon</button>
       <button role="tab" data-tab="history" aria-selected="false">Tarix</button>
     </nav>
@@ -65,6 +66,7 @@
         <button class="btn" data-go="news" data-add="1">+ Yangilik</button>
         <button class="btn ghost" data-go="teachers" data-add="1">+ Ustoz</button>
         <button class="btn ghost" data-go="gallery" data-add="1">+ Galereyaga rasm</button>
+        <button class="btn ghost" data-go="videos" data-add="1">+ Video</button>
         <button class="btn ghost" data-go="announce">E'lonni o'zgartirish</button>
       </div>
       <h3 class="sub">So'nggi o'zgarishlar</h3>
@@ -86,6 +88,12 @@
       <div class="bar"><h2>Galereya</h2><button class="btn" id="addGallery">+ Rasm qo'shish</button></div>
       <p class="muted">"Maktab hayotidan kadrlar" bo'limi. Saytda shu tartibda, bir qatorda chiqadi.</p>
       <div class="list grid" id="galleryList"></div>
+    </section>
+
+    <section id="tab-videos" hidden>
+      <div class="bar"><h2>Videolar</h2><button class="btn" id="addVideo">+ Video qo'shish</button></div>
+      <p class="muted">"ZIS'da bir kun — videoda" bo'limi. Saytda shu tartibda, bir qatorda chiqadi; bosilganda video sahifaning o'zida ochiladi.</p>
+      <div class="list grid vgrid" id="videoList"></div>
     </section>
 
     <section id="tab-announce" hidden>
@@ -219,7 +227,36 @@
   </form>
 </dialog>
 
+<!-- VIDEO FORM -->
+<dialog id="videoDlg" class="dlg">
+  <form id="videoForm" method="dialog">
+    <h3 id="videoTitle">Video qo'shish</h3>
+    <div class="vpick">
+      <div class="vprev"><img id="videoPoster" alt="" hidden><span id="videoNo">Video tanlanmagan</span></div>
+      <div class="vside">
+        <label class="btn ghost small" id="videoPickBtn"><span>🎬 Video tanlash *</span><input type="file" accept="video/*" id="videoFile" hidden></label>
+        <button type="button" class="btn ghost small" id="videoFrame" hidden>🔄 Boshqa kadrni muqova qilish</button>
+        <label class="btn ghost small" id="posterPickBtn" hidden>🖼️ Muqovaga o'z rasmingiz<input type="file" accept="image/*" id="posterFile" hidden></label>
+        <p class="muted small" id="videoInfo">3 daqiqagacha. Telefondagi katta video saytga yuklashdan oldin shu yerda avtomatik siqiladi (720p).</p>
+        <div class="vprogress" id="videoProg" hidden><i></i></div>
+      </div>
+    </div>
+    <label>Sarlavha *<input name="sarlavha" required maxlength="50" placeholder="5-sinf IT darsi"></label>
+    <div class="row2">
+      <label>Kichik izoh<input name="izoh" maxlength="40" placeholder="Grade 5 · 28-noyabr"></label>
+      <label>Telegram havola (ixtiyoriy)<input name="havola" type="url" placeholder="https://t.me/zafar_international_school/..."></label>
+    </div>
+    <details class="mt"><summary>Ruscha va inglizcha — avtomatik tarjima</summary>
+      <div class="mt-row"><button type="button" class="btn ghost small" data-mt>🌐 Qaytadan tarjima qilish</button><span class="mt-status muted small"></span></div>
+      <div class="row2"><label>RU sarlavha<input name="ru_sarlavha" maxlength="50"></label><label>RU izoh<input name="ru_izoh" maxlength="40"></label></div>
+      <div class="row2"><label>EN sarlavha<input name="en_sarlavha" maxlength="50"></label><label>EN izoh<input name="en_izoh" maxlength="40"></label></div>
+    </details>
+    <p class="err" id="videoErr" role="alert"></p>
+    <div class="actions"><button type="button" class="btn ghost" data-close>Bekor qilish</button><button class="btn" type="submit" id="videoSave">Saqlash</button></div>
+  </form>
+</dialog>
+
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="panel.js?v=628746bf"></script>
+<script src="panel.js?v=eff845ee"></script>
 </body>
 </html>

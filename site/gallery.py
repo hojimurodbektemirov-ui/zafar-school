@@ -49,6 +49,32 @@ def photos(x):
 
 ALBUM = {'uz': 'Albom', 'ru': 'Альбом', 'en': 'Album'}
 
+VSAFE = re.compile(r'videos/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:mp4|webm)')
+PSAFE = re.compile(r'videos/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|webp)')
+PLAY = '<i class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i>'
+
+def reels(lang, translit):
+    """Video cards for "ZIS'da bir kun — videoda" from videolar.json."""
+    data = _load('videolar.json')
+    x_ = lambda v: html.escape(v, quote=False)
+    out = []
+    for n, v in enumerate(data, 1):
+        who = v.get('sarlavha') or f'{n}-video'
+        for k, rx in (('video', VSAFE), ('muqova', PSAFE)):
+            if not v.get(k) or not rx.fullmatch(v[k]) or not os.path.exists(os.path.join(ASSETS, v[k])):
+                raise SystemExit(f'\n❌ videolar.json: "{who}": {k} topilmadi — public/assets/{v.get(k)}\n')
+        if v.get('havola') and not re.match(r'https?://[^\s"<>]+$', v['havola']):
+            raise SystemExit(f'\n❌ videolar.json: "{who}": havola http(s):// bilan boshlansin\n')
+        loc = v.get(lang) or {}
+        def t(k):
+            val = (loc.get(k) if lang != 'uz' else None) or v.get(k, '')
+            return translit(val) if lang == 'uz' else val
+        link = f' data-link="{html.escape(v["havola"])}"' if v.get('havola') else ''
+        small = f'<small>{x_(t("izoh"))}</small>' if t('izoh') else ''
+        out.append(f'        <button class="reel" type="button" data-src="assets/{html.escape(v["video"])}"{link}>'
+                   f'<img src="assets/{html.escape(v["muqova"])}" alt="" loading="lazy">{PLAY}<span>{x_(t("sarlavha"))}{small}</span></button>')
+    return '\n'.join(out)
+
 CLOSE = {'uz': 'Yopish', 'ru': 'Закрыть', 'en': 'Close'}
 
 def banner(lang, translit):

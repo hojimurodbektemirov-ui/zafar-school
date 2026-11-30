@@ -1,0 +1,182 @@
+[
+  {
+    "video": "videos/ochilish.mp4",
+    "muqova": "videos/ochilish.jpg",
+    "sarlavha": "Maktab ochilishi",
+    "izoh": "2-sentyabr, 2026",
+    "havola": "https://t.me/zafar_international_school/115",
+    "ru": {
+      "sarlavha": "Открытие школы",
+      "izoh": "2 сентября 2026"
+    },
+    "en": {
+      "sarlavha": "School opening",
+      "izoh": "2 September 2026"
+    }
+  },
+  {
+    "video": "videos/it-5sinf.mp4",
+    "muqova": "videos/it-5sinf.jpg",
+    "sarlavha": "5-sinf IT darsi",
+    "izoh": "Grade 5 IT Lesson",
+    "havola": "https://t.me/zafar_international_school/154",
+    "ru": {
+      "sarlavha": "Урок IT в 5 классе",
+      "izoh": "Grade 5 IT Lesson"
+    },
+    "en": {
+      "sarlavha": "Grade 5 IT lesson",
+      "izoh": "Computer lab"
+    }
+  },
+  {
+    "video": "videos/english-7sinf.mp4",
+    "muqova": "videos/english-7sinf.jpg",
+    "sarlavha": "7-sinf ingliz tili",
+    "izoh": "English lesson",
+    "havola": "https://t.me/zafar_international_school/153",
+    "ru": {
+      "sarlavha": "Английский в 7 классе",
+      "izoh": "English lesson"
+    },
+    "en": {
+      "sarlavha": "Grade 7 English",
+      "izoh": "English lesson"
+    }
+  },
+  {
+    "video": "videos/it-6sinf.mp4",
+    "muqova": "videos/it-6sinf.jpg",
+    "sarlavha": "6-sinf informatika",
+    "izoh": "IT Grade 6",
+    "havola": "https://t.me/zafar_international_school/167",
+    "ru": {
+      "sarlavha": "Информатика в 6 классе",
+      "izoh": "IT Grade 6"
+    },
+    "en": {
+      "sarlavha": "Grade 6 computer science",
+      "izoh": "IT Grade 6"
+    }
+  },
+  {
+    "video": "videos/irn-sovrin.mp4",
+    "muqova": "videos/irn-sovrin.jpg",
+    "sarlavha": "IRN: maxsus sovrin",
+    "izoh": "TOP-10 · 4-o'rin",
+    "havola": "https://t.me/zafar_international_school/339",
+    "ru": {
+      "sarlavha": "IRN: специальный приз",
+      "izoh": "TOP-10 · 4-е место"
+    },
+    "en": {
+      "sarlavha": "IRN: special prize",
+      "izoh": "TOP-10 · 4th place"
+    }
+  },
+  {
+    "video": "videos/jim-metod.mp4",
+    "muqova": "videos/jim-metod.jpg",
+    "sarlavha": "5 soniyada jimjitlik",
+    "izoh": "Ustoz sirlari",
+    "havola": "https://t.me/zafar_international_school/264",
+    "ru": {
+      "sarlavha": "Тишина за 5 секунд",
+      "izoh": "Секреты учителя"
+    },
+    "en": {
+      "sarlavha": "Silence in 5 seconds",
+      "izoh": "A teacher's trick"
+    }
+  },
+  {
+    "video": "videos/tushlik.mp4",
+    "muqova": "videos/tushlik.jpg",
+    "sarlavha": "Tushlik vaqti",
+    "izoh": "Lunchtime",
+    "havola": "https://t.me/zafar_international_school/175",
+    "ru": {
+      "sarlavha": "Время обеда",
+      "izoh": "Lunchtime"
+    },
+    "en": {
+      "sarlavha": "Lunchtime",
+      "izoh": "School canteen"
+    }
+  },
+  {
+    "video": "videos/shirintoylar.mp4",
+    "muqova": "videos/shirintoylar.jpg",
+    "sarlavha": "Shirintoy erkatoylar",
+    "izoh": "Pre-School",
+    "havola": "https://t.me/zafar_international_school/221",
+    "ru": {
+      "sarlavha": "Наши малыши",
+      "izoh": "Pre-School"
+    },
+    "en": {
+      "sarlavha": "Our little ones",
+      "izoh": "Pre-School"
+    }
+  },
+  {
+    "video": "videos/chorak-yakuni.mp4",
+    "muqova": "videos/chorak-yakuni.jpg",
+    "sarlavha": "Chorak yakunlari",
+    "izoh": "Taqdirlash kuni",
+    "havola": "https://t.me/zafar_international_school/292",
+    "ru": {
+      "sarlavha": "Итоги четверти",
+      "izoh": "День награждения"
+    },
+    "en": {
+      "sarlavha": "End of term",
+      "izoh": "Awards day"
+    }
+  },
+  {
+    "video": "videos/islom-sivilizatsiya.mp4",
+    "muqova": "videos/islom-sivilizatsiya.jpg",
+    "sarlavha": "Islom sivilizatsiyasi markazi",
+    "izoh": "Toshkent sayohati",
+    "havola": "https://t.me/zafar_international_school/319",
+    "ru": {
+      "sarlavha": "Центр исламской цивилизации",
+      "izoh": "Поездка в Ташкент"
+    },
+    "en": {
+      "sarlavha": "Centre of Islamic Civilization",
+      "izoh": "Trip to Tashkent"
+    }
+  },
+  {
+    "video": "videos/beshqozon.mp4",
+    "muqova": "videos/beshqozon.jpg",
+    "sarlavha": "\"Beshqozon\"da dasturxon",
+    "izoh": "Toshkent sayohati",
+    "havola": "https://t.me/zafar_international_school/323",
+    "ru": {
+      "sarlavha": "Обед в «Беш Козон»",
+      "izoh": "Поездка в Ташкент"
+    },
+    "en": {
+      "sarlavha": "Lunch at Besh Qozon",
+      "izoh": "Trip to Tashkent"
+    }
+  },
+  {
+    "video": "videos/bayroq-kuni.mp4",
+    "muqova": "videos/bayroq-kuni.jpg",
+    "sarlavha": "Davlat bayrog'i kuni",
+    "izoh": "18-noyabr",
+    "havola": "https://t.me/zafar_international_school/355",
+    "ru": {
+      "sarlavha": "День государственного флага",
+      "izoh": "18 ноября"
+    },
+    "en": {
+      "sarlavha": "National Flag Day",
+      "izoh": "18 November"
+    }
+  }
+]
