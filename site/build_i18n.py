@@ -116,6 +116,15 @@ def security_scan(html, page):
             problems.append(f'<script src="{el["src"][:40]}">')
         if el.name == 'script' and not el.get('src') and el.get('type') != 'application/ld+json':
             problems.append('<script> inline')
+    for st in soup.find_all('style'):
+        depth = 0
+        for ch in st.get_text():
+            depth += ch == '{'
+            depth -= ch == '}'
+            if depth < 0:
+                break
+        if depth != 0:
+            raise SystemExit(f'\n❌ CSS xatosi: {page} sahifasidagi uslublarda qavslar muvozanatda emas ({{ va }} soni teng emas). Sayt joylanmaydi.\n')
     if problems:
         raise SystemExit(f'\n❌ Xavfsizlik tekshiruvi: {page} sahifasida xavfli kod topildi, sayt joylanmaydi: ' + '; '.join(problems[:5]) + '\n')
 
