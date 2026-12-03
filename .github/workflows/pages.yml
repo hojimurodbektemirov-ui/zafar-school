@@ -35,10 +35,18 @@ jobs:
       # site/tamirlash.html chiqadi. Panel (/panel) va rasmlar ishlayveradi. Qayta yoqish: TAMIRLASH faylini o'chiring.
       - run: |
           if [ -f TAMIRLASH ]; then
+            P=$(grep -oE '^PREVIEW=[a-z0-9-]+' TAMIRLASH | cut -d= -f2)
+            if [ -n "$P" ]; then
+              # full site for the owner at a private address (not indexed)
+              mkdir -p /tmp/full && cp -r public/. /tmp/full/
+              rm -rf /tmp/full/panel /tmp/full/admin /tmp/full/designs /tmp/full/CNAME /tmp/full/robots.txt /tmp/full/sitemap.xml
+              find /tmp/full -name '*.html' -exec sed -i 's|<head>|<head><meta name="robots" content="noindex,nofollow">|' {} +
+            fi
             rm -rf public/variantlar
             find public -maxdepth 1 -name '*.html' -delete
             cp site/tamirlash.html public/index.html
             cp site/tamirlash.html public/404.html
+            if [ -n "$P" ]; then mkdir -p "public/$P" && cp -r /tmp/full/. "public/$P/"; fi
             echo "TEXNIK ISHLAR REJIMI YOQIQ"
           fi
       - uses: actions/configure-pages@v5

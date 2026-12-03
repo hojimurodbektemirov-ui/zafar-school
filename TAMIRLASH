@@ -1,2 +1,5 @@
-Bu fayl bor ekan, sayt o'rniga "texnik ishlar" sahifasi chiqadi.
-Saytni qayta yoqish: shu faylni o'chiring (GitHub'da fayl -> ... -> Delete file -> Commit).
+PREVIEW=korish-ead3799404d6
+
+Bu fayl bor ekan, zafar-school.uz da "texnik ishlar" sahifasi chiqadi,
+to'liq sayt esa faqat maxfiy manzilda ochiladi: https://zafar-school.uz/korish-ead3799404d6/
+Saytni hamma uchun qayta yoqish: shu faylni o'chiring (GitHub'da fayl -> ... -> Delete file -> Commit).
