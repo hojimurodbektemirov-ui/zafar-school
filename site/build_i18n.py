@@ -168,7 +168,7 @@ if __name__ == '__main__':
         security_scan(html, page)
         open(os.path.join(PUB, page), 'w', encoding='utf-8').write(html)
         print(f'public/{page}: {len(html)//1024} KB')
-    open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /admin/\nDisallow: /designs/\nDisallow: /panel/\nSitemap: {SITE}sitemap.xml\n')
+    open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /admin/\nDisallow: /designs/\nDisallow: /panel/\nDisallow: /variantlar/\nSitemap: {SITE}sitemap.xml\n')
     alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{url(p)}"/>' for c, p in PAGES.items())
     sm = ''.join(f'<url><loc>{url(p)}</loc>{alt}</url>' for p in PAGES.values())
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + sm + '</urlset>\n')

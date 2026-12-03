@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>Elita · ZIS sayt varianti</title>
+<link href="../assets/logo-256.jpg" rel="icon"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0}img{display:block;max-width:100%}a{color:inherit}
+.vbadge{position:fixed;left:14px;bottom:14px;z-index:999;background:#111;color:#fff;text-decoration:none;font:600 12.5px system-ui;padding:9px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.vmodal{border:0;padding:0;background:transparent;max-width:min(92vw,440px);margin:auto}
+.vmodal::backdrop{background:rgba(0,0,0,.85)}
+.vmodal video{width:100%;max-height:86vh;border-radius:16px;background:#000;display:block}
+.vclose{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}.row::-webkit-scrollbar{display:none}
+.row>*{scroll-snap-align:start;flex:none}
+[data-video]{cursor:pointer}
+.menu-btn{display:none}
+
+:root{--bg:#F6F1E8;--paper:#FBF8F2;--ink:#10203A;--ink2:#1E3354;--gold:#B8893B;--muted:#5D6677;--line:#E2D8C6;--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.util{background:var(--ink);color:#D9DFEA;font-size:13px}.util .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.util a{color:#F1D9A8;text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(246,241,232,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}.logo img{width:44px;height:44px;border-radius:10px}
+.logo b{font:800 20px var(--serif);letter-spacing:.04em;display:block;line-height:1}.logo small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.navlinks{display:flex;gap:26px;background:var(--bg)}.navlinks a{text-decoration:none;font-weight:500;font-size:14.5px}.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:2px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}.btn.solid:hover{background:var(--gold);border-color:var(--gold)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.menu-btn{background:none;border:1px solid var(--ink);padding:8px 12px;font:600 14px var(--sans)}
+.kicker{font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:clamp(32px,4vw,52px);margin:12px 0 18px}
+section{padding:96px 0}
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,78px);margin:18px 0 22px}.hero h1 i{color:var(--gold)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:520px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.collage{position:relative;height:560px}
+.collage img{position:absolute;object-fit:cover;box-shadow:0 30px 60px rgba(16,32,58,.18)}
+.collage .c1{left:0;top:0;width:62%;height:72%}.collage .c2{right:0;top:12%;width:44%;height:50%;border:10px solid var(--paper)}
+.collage .c3{left:20%;bottom:0;width:52%;height:40%;border:10px solid var(--paper)}
+.seal{position:absolute;right:6%;bottom:6%;width:132px;height:132px;border-radius:50%;background:var(--ink);color:#F1D9A8;display:grid;place-items:center;text-align:center;font:700 13px/1.25 var(--serif);padding:14px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--gold)}
+.seal b{display:block;font-size:30px}
+.stats{background:var(--ink);color:#fff;padding:54px 0}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stats b{font:700 44px var(--serif);color:#F1D9A8;display:block}.stats span{color:#C7CFDC;font-size:14.5px}
+.letter .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.letter figure{position:relative}.letter figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.letter figure figcaption{position:absolute;left:-18px;bottom:28px;background:var(--paper);padding:14px 18px;border-left:3px solid var(--gold);font-size:14px;box-shadow:0 18px 36px rgba(16,32,58,.15)}
+.letter blockquote{font:500 clamp(24px,2.6vw,34px)/1.35 var(--serif);margin:22px 0}
+.letter blockquote::before{content:"“";color:var(--gold);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
+.sign{font:italic 700 30px var(--serif);color:var(--gold)}.sign small{display:block;font:500 14px var(--sans);color:var(--muted);font-style:normal}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.facts span{border:1px solid var(--line);padding:7px 12px;font-size:13.5px;background:var(--paper)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);margin-top:40px}
+.pillars article{padding:30px 28px 10px 0;border-right:1px solid var(--line)}.pillars article+article{padding-left:28px}.pillars article:last-child{border:0}
+.pillars .n{font:700 54px var(--serif);color:var(--gold);line-height:1}
+.pillars h3{font-size:26px;margin:14px 0 10px}.pillars p{color:var(--muted)}
+.pillars ul{list-style:none;padding:0;margin-top:14px}.pillars li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.levels{background:var(--paper)}.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.lv article{background:#fff;border:1px solid var(--line)}.lv img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.lv div{padding:24px}.lv small{color:var(--gold);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px}.lv h3{font-size:26px;margin:8px 0}
+.lv p{color:var(--muted)}.lv b{display:inline-block;margin-top:14px;border-top:2px solid var(--gold);padding-top:8px;font-size:14px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;background:var(--ink);color:#fff}
+.feature>div{padding:48px}.feature h3{font-size:34px;margin:12px 0}.feature p{color:#C7CFDC}
+.feature .big{font:700 64px var(--serif);color:#F1D9A8;line-height:1}
+.feature img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.feature.rev{direction:rtl}.feature.rev>*{direction:ltr}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.tc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1);transition:filter .5s}
+.tc:hover img{filter:none}.tc h3{font-size:20px;margin:14px 0 2px}.tc p{color:var(--gold);font-weight:600;font-size:13.5px}.tc span{color:var(--muted);font-size:14px}
+.masonry{columns:4 220px;column-gap:14px;margin-top:40px}.masonry figure{break-inside:avoid;margin:0 0 14px;position:relative}
+.masonry figcaption{font-size:13px;color:var(--muted);padding:6px 0 2px}
+.vcard{width:220px;position:relative;border:0;padding:0;background:#000;aspect-ratio:9/16;overflow:hidden;text-align:left;color:#fff;font:inherit}
+.vcard img{width:100%;height:100%;object-fit:cover;opacity:.85}.vcard .play{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#F1D9A8;color:var(--ink);display:grid;place-items:center;font-size:13px}
+.vcard b{position:absolute;left:14px;right:14px;bottom:30px;font:700 17px var(--serif)}.vcard small{position:absolute;left:14px;bottom:12px;font-size:12px;opacity:.8}
+.news{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;margin-top:40px}
+.news .lead-n img{width:100%;aspect-ratio:16/10;object-fit:cover}.news .lead-n h3{font-size:32px;margin:16px 0 8px}
+.news ul{list-style:none;padding:0}.news li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.news li img{width:110px;height:84px;object-fit:cover}.news li h4{font:700 18px/1.3 var(--serif)}.news time{font-size:12.5px;color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;counter-reset:s}
+.steps div{padding:28px 24px;border-top:3px solid var(--ink);position:relative}.steps div::before{counter-increment:s;content:"0" counter(s);font:700 40px var(--serif);color:var(--gold);display:block}
+.steps h3{font-size:22px;margin:6px 0}.steps p{color:var(--muted);font-size:14.5px}
+.grant{margin-top:40px;border:1px solid var(--gold);padding:34px;display:flex;gap:30px;align-items:center;background:var(--paper)}.grant b{font:700 48px var(--serif);color:var(--gold);white-space:nowrap}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:40px;border:1px solid var(--line)}
+.perks div{background:var(--bg);padding:26px}.perks i{font-style:normal;font-size:26px}.perks h3{font-size:19px;margin:10px 0 4px}.perks p{color:var(--muted);font-size:14.5px}
+.contact{background:var(--ink);color:#fff}.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{color:#fff}.contact p{color:#C7CFDC}.contact a.tel{font:700 40px var(--serif);color:#F1D9A8;text-decoration:none;display:block;margin:18px 0}
+.contact form{background:var(--paper);color:var(--ink);padding:34px;display:grid;gap:12px}
+.contact input,.contact select{font:inherit;padding:13px 14px;border:1px solid var(--line);background:#fff}
+footer{background:#0B1628;color:#93A0B5;font-size:14px;padding:30px 0}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:980px){.hero .wrap,.letter .wrap,.news,.contact .wrap,.feature{grid-template-columns:1fr}.collage{height:420px}.stats .wrap,.tg{grid-template-columns:1fr 1fr}
+.pillars,.lv,.steps,.perks{grid-template-columns:1fr}.pillars article,.pillars article+article{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}.feature.rev{direction:ltr}.feature>div{padding:32px}
+.letter figure figcaption{left:12px}.logo small{display:none}.util .wrap{flex-direction:column;gap:2px}.grant{flex-direction:column;align-items:flex-start}section{padding:70px 0}}
+
+@media (max-width:860px){.menu-btn{display:inline-flex}nav.navlinks{display:none}nav.navlinks.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;padding:16px 20px;gap:14px;box-shadow:0 18px 30px rgba(0,0,0,.18);border-radius:18px;z-index:60}header .btn.solid,header .pill,header .cta{display:none}}
+</style>
+</head>
+<body class="elita">
+<a class="vbadge" href="./">← Variantlar · Elita</a>
+<div class="util"><div class="wrap"><span>2026–2027 öquv yili: qabul oçiq · Pre-School va 1–8-sinflar</span><span><a href="tel:+998781137773">78 113 77 73</a> · <a href="https://t.me/ZISaloqa">@ZISaloqa</a></span></div></div>
+<header><div class="wrap"><a class="logo" href="#"><img alt="" src="../assets/logo-256.jpg"/><span><b>ZAFAR</b><small>International School</small></span></a>
+<nav class="navlinks" id="nav"><a href="#yonalish">Yönalişlar</a><a href="#sat-it">SAT · IT</a><a href="#ustozlar">Ustozlar</a><a href="#hayot">Maktab hayoti</a><a href="#qabul">Qabul</a><a href="#aloqa">Aloqa</a></nav>
+<a class="btn solid" href="#qabul">Ariza qoldiriş</a><button class="menu-btn" data-menu="nav">Menyu</button></div></header>
+<section class="hero"><div class="wrap">
+<div><p class="kicker">Oltinköl · IT va ingliz tili maktabi</p>
+<h1>Farzandingiz kod tilida ham, <i>English</i>da ham gapiradi.</h1>
+<p class="lead">Zafar International School — xalqaro ta'lim, milliy qadriyatlar asosida. Pre-School va 1–8-sinflar.</p>
+<div class="cta"><a class="btn solid" href="#qabul">Qabul tartibi</a><a class="btn line" href="tel:+998781137773">78 113 77 73</a></div></div>
+<div class="collage"><img alt="" class="c1" src="../assets/campus/oquvchilar.jpg"/><img alt="" class="c2" src="../assets/campus/ingliz-darsi.jpg"/><img alt="" class="c3" src="../assets/campus/it-xona-2.jpg"/>
+<div class="seal"><span><b>TOP-10</b>IRN · respublika</span></div></div>
+</div></section>
+<div class="stats"><div class="wrap"><div><b>TOP-10</b><span>IRN imtihonida respublika böyiça 4-örin</span></div><div><b>100 mln</b><span>sömlik «ZIS Iqtidor Granti» fondi</span></div><div><b>12</b><span>grant ğolibi, boş grant — öqiş bepul</span></div><div><b>50+</b><span>öquvçi IRN olimpiadasida</span></div></div></div>
+<section class="letter"><div class="wrap">
+<figure><img alt="Zafar Ne'matov" src="../assets/founder/tv-speech.jpg" style="aspect-ratio:4/5"/><figcaption>Özbekiston 24 efiridan · Nyu-York, 24.09.2025</figcaption></figure>
+<div><p class="kicker">Asosçi sözi</p><h2>Har bir bola dunyo darajasidagi imkoniyatga loyiq.</h2>
+<blockquote>Bu boşlanişi. Xudo xohlasa, maktabimiz öquvçilari endi dunyo olimpiadalarida iştirok etişadi.</blockquote>
+<p class="sign">Zafar Ne'matov<small>Tadbirkor · Zafar International School asosçisi</small></p>
+<div class="facts"><span>📺 Özbekiston 24 efirida</span><span>🇺🇸 Nyu-York · 2025</span><span>🤝 Vatandoşlar xalqaro biznes marafoni</span></div></div>
+</div></section>
+<section id="yonalish"><div class="wrap"><p class="kicker">Ta'lim falsafasi</p><h2>Uç ustun. Bitta kelajak.</h2>
+<p style="max-width:640px;color:var(--muted)">Biz bolani faqat imtihonga emas, dunyo bilan erkin muloqot qilişga va texnologiya yaratişga tayyorlaymiz.</p>
+<div class="pillars"><article><div class="n">01</div><h3>IT va informatika</h3><p>Kompyuter sinfida amaliy darslar: bola texnologiyadan foydalanibgina qolmay, uni özi yaratişni örganadi.</p><ul><li>Kompyuter sinfida amaliy maşğulotlar</li><li>Algoritmik fikrlaş, loyiha işlari</li><li>Olimpiadalarga tizimli tayyorgarlik</li></ul></article><article><div class="n">02</div><h3>Ingliz tili</h3><p>Ingliz tilini şunçaki örganmaydi, uni amalda işlatadi. Pre-School'dan boşlab har kuni.</p><ul><li>IELTS 7.5 natijali instructor</li><li>Speaking va Listening klublari</li><li>SAT va AP imtihonlariga tayyorlov</li></ul></article><article><div class="n">03</div><h3>Ildiz va tarbiya</h3><p>Dunyo tillarini örgatamiz, lekin ildizi ona tilida ekanini unutmaymiz.</p><ul><li>Ona tili, adabiyot va tarix</li><li>Davlat dasturi töliq</li><li>Odob, mehr va mustaqil fikrlaş</li></ul></article></div></div></section>
+<section class="levels"><div class="wrap"><p class="kicker">Sinflar</p><h2>Poydevordan yuqori sinflargaça</h2>
+<div class="lv"><article><img alt="" loading="lazy" src="../assets/photos/preschool-04.jpg"/><div><small>6 yoş · 0-sinf</small><h3>Pre-School</h3><p>Bir yilda bola 1-sinf davlat dasturini tugatadi va kuçli ingliz tili bilimiga ega böladi.</p><b>18 bola guruhda</b></div></article><article><img alt="" loading="lazy" src="../assets/campus/sinfxona.jpg"/><div><small>1–4-sinflar</small><h3>Boşlanğiç ta'lim</h3><p>Tayyor javob berilmaydi: bola özi izlanadi, özi topadi va amalda sinab köradi.</p><b>22 yillik tajribali ustozlar</b></div></article><article><img alt="" loading="lazy" src="../assets/campus/it-xona.jpg"/><div><small>5–8-sinflar</small><h3>Yuqori sinflar</h3><p>IT, matematika va ingliz tili çuqurlaştiriladi. Olimpiadalar, Zakovat, sayohatlar.</p><b>20%–100% grant çegirmasi</b></div></article></div></div></section>
+<section id="sat-it"><div class="wrap"><p class="kicker">Xalqaro dasturlar</p><h2>SAT, AP va IT: dunyo universitetlariga yöl</h2>
+<div class="feature"><div><p class="kicker">SAT · AP</p><div class="big">800/800</div><h3>SAT Math mutaxassisi bilan</h3>
+<p>Baxriddin Davlatmurodov: 100 öquvçini SAT Math'da 700+ natijaga olib çiqqan, 200+ öquvçining universitetlarga kirişiga yordam bergan.</p></div><img alt="" loading="lazy" src="../assets/photos/expert-bd.jpg"/></div>
+<div class="feature rev"><div><p class="kicker">IT yönalişi</p><div class="big">50+</div><h3>Kelajak kasblarini bugun örganamiz</h3>
+<p>Xojimurod Bektemirov: 6 yillik tajriba, "One Million Prompters" TOP-100 da 6-örin, ASTRUM va IC3 sertifikatlari. Scratch'dan sun'iy intellektgaça.</p></div><img alt="" loading="lazy" src="../assets/photos/xojimurod.jpg" style="object-position:50% 15%"/></div>
+</div></section>
+<section id="ustozlar" style="background:var(--paper)"><div class="wrap"><p class="kicker">Pedagogik jamoa</p><h2>Kuçli ustozlar, kuçli kelajak</h2><div class="tg"><article class="tc"><img alt="Gulçexra Muhammadjonova" loading="lazy" src="../assets/teachers/gulchexra-muhammadjonova-mx0obzrs.jpg"/><h3>Gulçexra Muhammadjonova</h3><p>Boşlanğiç sinf</p><span>27 yil · pedagogik tajriba</span></article><article class="tc"><img alt="Rahimova Muhayyo Dilmurodovna" loading="lazy" src="../assets/teachers/p/muhayyo.jpg"/><h3>Rahimova Muhayyo Dilmurodovna</h3><p>Ona tili va adabiyot · oliy toifa</p><span>2026 · Yil öqituvçisi — Respublika ğolibi</span></article><article class="tc"><img alt="Abdurahimova Şoira Şamsiddinovna" loading="lazy" src="../assets/teachers/abdurahimova-shoira-shamsiddin-mx0o9qxj.jpg"/><h3>Abdurahimova Şoira Şamsiddinovna</h3><p>Boşlanğiç sinf</p><span>22 yil · pedagogik tajriba</span></article><article class="tc"><img alt="Dehqonova Piroya Erkinovna" loading="lazy" src="../assets/teachers/p/piroya.jpg"/><h3>Dehqonova Piroya Erkinovna</h3><p>Boşlanğiç sinf</p><span>TIMSS · uslubidagi mini-testlar</span></article><article class="tc"><img alt="Xojimurod Bektemirov" loading="lazy" src="../assets/teachers/p/xojimurod.jpg"/><h3>Xojimurod Bektemirov</h3><p>IT yönalişi rahbari · AI va dasturlaş</p><span>TOP · ustoz · One Million Prompters, 6-örin</span></article><article class="tc"><img alt="Abboskhon Şarafutdinov" loading="lazy" src="../assets/teachers/abboskhon-sharafutdinov-mx0o5w01.jpg"/><h3>Abboskhon Şarafutdinov</h3><p>English instructor</p><span>7.5 · IELTS · Speaking 8.5</span></article><article class="tc"><img alt="Baxriddin Davlatmurodov" loading="lazy" src="../assets/teachers/p/baxriddin.jpg"/><h3>Baxriddin Davlatmurodov</h3><p>Matematika va SAT Math</p><span>800 · SAT Math · 800/800</span></article><article class="tc"><img alt="Ruxsora Abdujalilova" loading="lazy" src="../assets/teachers/p/ruxsora.jpg"/><h3>Ruxsora Abdujalilova</h3><p>Boşlanğiç sinf</p><span>Öyin · bola javobni özi topadi</span></article></div></div></section>
+<section id="hayot"><div class="wrap"><p class="kicker">Maktab hayoti</p><h2>Kadrlar va lavhalar</h2><div class="masonry"><figure><img alt="" loading="lazy" src="../assets/photos/olimpiada-jamoa.jpg"/><figcaption>IRN olimpiadasiga yöl</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/sanat-darsi-1.jpg"/><figcaption>Tasviriy san'at darsi</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/irn-sovrin.jpg"/><figcaption>IRN: maktabga maxsus sovrin</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/termos-sovga.jpg"/><figcaption>Har bir öquvçiga termos sovğa</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/gimnastika.jpg"/><figcaption>Xalqaro gimnastika: 3-örin</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/sanat-darsi-2.jpg"/><figcaption>Möyqalam va ilhom</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/maktab-formasi.jpg"/><figcaption>Maktab formasi</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/ominahon-finalist.jpg"/><figcaption>NextGen xalqaro olimpiadasi finalisti</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/maktab-avtobusi.jpg"/><figcaption>Yangi maktab avtobusi</figcaption></figure><figure><img alt="" loading="lazy" src="../assets/photos/irn-diplom.jpg"/><figcaption>Minnatdorçilik maktubi</figcaption></figure></div>
+<h3 style="font-size:28px;margin:50px 0 18px">ZIS'da bir kun — videoda</h3><div class="row"><button class="vcard" data-video="../assets/videos/ustozlar-bilimi-talim-sifatini-mx2wcive.mp4"><img alt="" loading="lazy" src="../assets/videos/ustozlar-bilimi-talim-sifatini-mx2wcive.jpg"/><span class="play">▶</span><b>🧠 USTOZLAR BILIMI — TA’LIM SIFATINING POYDEVORI!</b><small>28-noyabr, 2026</small></button>
+<button class="vcard" data-video="../assets/videos/ochilish.mp4"><img alt="" loading="lazy" src="../assets/videos/ochilish.jpg"/><span class="play">▶</span><b>Maktab oçilişi</b><small>2-sentyabr, 2026</small></button>
+<button class="vcard" data-video="../assets/videos/it-5sinf.mp4"><img alt="" loading="lazy" src="../assets/videos/it-5sinf.jpg"/><span class="play">▶</span><b>5-sinf IT darsi</b><small>Grade 5 IT Lesson</small></button>
+<button class="vcard" data-video="../assets/videos/english-7sinf.mp4"><img alt="" loading="lazy" src="../assets/videos/english-7sinf.jpg"/><span class="play">▶</span><b>7-sinf ingliz tili</b><small>English lesson</small></button>
+<button class="vcard" data-video="../assets/videos/it-6sinf.mp4"><img alt="" loading="lazy" src="../assets/videos/it-6sinf.jpg"/><span class="play">▶</span><b>6-sinf informatika</b><small>IT Grade 6</small></button>
+<button class="vcard" data-video="../assets/videos/irn-sovrin.mp4"><img alt="" loading="lazy" src="../assets/videos/irn-sovrin.jpg"/><span class="play">▶</span><b>IRN: maxsus sovrin</b><small>TOP-10 · 4-örin</small></button>
+<button class="vcard" data-video="../assets/videos/jim-metod.mp4"><img alt="" loading="lazy" src="../assets/videos/jim-metod.jpg"/><span class="play">▶</span><b>5 soniyada jimjitlik</b><small>Ustoz sirlari</small></button>
+<button class="vcard" data-video="../assets/videos/tushlik.mp4"><img alt="" loading="lazy" src="../assets/videos/tushlik.jpg"/><span class="play">▶</span><b>Tuşlik vaqti</b><small>Lunchtime</small></button>
+<button class="vcard" data-video="../assets/videos/shirintoylar.mp4"><img alt="" loading="lazy" src="../assets/videos/shirintoylar.jpg"/><span class="play">▶</span><b>Şirintoy erkatoylar</b><small>Pre-School</small></button>
+<button class="vcard" data-video="../assets/videos/chorak-yakuni.mp4"><img alt="" loading="lazy" src="../assets/videos/chorak-yakuni.jpg"/><span class="play">▶</span><b>Çorak yakunlari</b><small>Taqdirlaş kuni</small></button></div></div></section>
+<section style="background:var(--paper)"><div class="wrap"><p class="kicker">Yangiliklar</p><h2>Sönggi voqealar</h2>
+<div class="news"><article class="lead-n"><img alt="" src="../assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-1.jpg"/><time>17-noyabr, 2026</time><h3>❄️ ZIS | Qişki kun tartibi 📅 Noyabr – Fevral</h3><p style="color:var(--muted)">Hurmatli ota-onalar! Qiş mavsumi uçun yangi kun tartibi bilan tanişing:
+
+🕣 Darslar 08:30 da boşlanadi
+🏠 16:00 da uyga javob beriladi
+🍽 Nonuşta 08:25 gaça oçiq
+
+Jadvallar Pre-School, 1–4 va 5–8-sinflar uçun alohida, rasmlarda berilgan.
+
+📞 78 113 77 73</p></article>
+<ul><li><img alt="" loading="lazy" src="../assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg"/><div><time>28-noyabr, 2026</time><h4>⭐️Ibrat Debate in Altinkul</h4></div></li><li><img alt="" loading="lazy" src="../assets/news/farzandingiz-maktabdan-qaytib--mx45x7l4-1.jpg"/><div><time>27-noyabr, 2026</time><h4>Farzandingiz maktabdan qaytib «bugun nima örganding?» degan savolga «hiç narsa» deb javob beryaptimi? 🤔</h4></div></li><li><img alt="" loading="lazy" src="../assets/photos/preschool-04.jpg"/><div><time>16-noyabr, 2026</time><h4>Pre-School 0.4 guruhiga qabul oçildi</h4></div></li><li><img alt="" loading="lazy" src="../assets/photos/irn-sovrin.jpg"/><div><time>13-noyabr, 2026</time><h4>Respublika TOP-10 içida 4-örin!</h4></div></li></ul></div></div></section>
+<section id="qabul"><div class="wrap"><p class="kicker">Qabul 2026–2027</p><h2>Tanlov: sifatning boşlanişi</h2>
+<div class="steps"><div><h3>Ariza</h3><p>Forma, telefon yoki @ZISaloqa orqali</p></div><div><h3>Akademik test</h3><p>2–8-sinflar uçun, 3 ta imkoniyat</p></div><div><h3>Psixologik suhbat</h3><p>Ota-ona va öquvçi bilan</p></div><div><h3>Şartnoma</h3><p>Muvaffaqiyatli ötganlar bilan</p></div></div>
+<div class="grant"><b>100 mln</b><p>sömlik «ZIS Iqtidor Granti»: örin uçun emas, ball uçun. 5–8-sinf öquvçilari uçun 20% dan 100% gaça çegirma.</p></div>
+<div class="perks"><div><i>🚌</i><h3>Maktab avtobusi</h3><p>Konditsionerli, har bola alohida örinda</p></div><div><i>🍲</i><h3>3 mahal ovqat</h3><p>Nonuşta, tuşlik va snack</p></div><div><i>📚</i><h3>Darsliklar bepul</h3><p>Barça sinflar uçun</p></div><div><i>🔒</i><h3>Xavfsizlik</h3><p>Kelib-ketiş ota-ona tilxati bilan</p></div><div><i>💳</i><h3>Click orqali tölov</h3><p>Uydan turib, ilova orqali</p></div><div><i>✈️</i><h3>Sayohat va tadbirlar</h3><p>Toşkent sayohati, Zakovat</p></div></div></div></section>
+<section class="contact" id="aloqa"><div class="wrap"><div><p class="kicker">Aloqa</p><h2>Kelib, öz közingiz bilan köring.</h2>
+<p>"Yuz marta eşitgandan bir marta körgan yaxşi." Maktab bilan tanişing.</p><a class="tel" href="tel:+998781137773">+998 78 113 77 73</a><p>Oltinköl t., Çinobod köçasi, 7 · möljal: Poçta binosi</p><p style="margin-top:12px">Telegram: @ZISaloqa</p></div>
+<form onsubmit="return false"><h3 style="font-size:26px">Qabulga ariza</h3><input placeholder="Ota-ona ismi"/><input placeholder="Telefon"/><input placeholder="Farzand ismi"/><select><option>Sinfni tanlang</option></select><button class="btn solid" type="button">Arizani yuboriş</button><small style="color:var(--muted)">Test sahifa: forma işlamaydi</small></form></div></section>
+<footer><div class="wrap"><span>© 2026 ZIS. All rights reserved.</span><span>Developed by Master Xojimurod</span></div></footer>
+<dialog class="vmodal" id="vmodal"><button aria-label="Yopiş" class="vclose" id="vclose">×</button><video controls="" id="vplayer" playsinline=""></video></dialog>
+<script src="v.js"></script>
+</body>
+</html>
