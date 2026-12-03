@@ -31,6 +31,16 @@ jobs:
       - run: pip install beautifulsoup4 && python site/build_i18n.py
       # admin panel works only with the server; old design drafts are not part of the site
       - run: rm -rf public/admin public/designs
+      # Texnik ishlar rejimi: repozitoriyda TAMIRLASH fayli bo'lsa, sayt sahifalari o'rniga
+      # site/tamirlash.html chiqadi. Panel (/panel) va rasmlar ishlayveradi. Qayta yoqish: TAMIRLASH faylini o'chiring.
+      - run: |
+          if [ -f TAMIRLASH ]; then
+            rm -rf public/variantlar
+            find public -maxdepth 1 -name '*.html' -delete
+            cp site/tamirlash.html public/index.html
+            cp site/tamirlash.html public/404.html
+            echo "TEXNIK ISHLAR REJIMI YOQIQ"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
