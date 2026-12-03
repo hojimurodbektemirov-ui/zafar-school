@@ -116,29 +116,14 @@ section{padding:110px 0}
 .m-quote q{display:block;font:800 clamp(30px,4.4vw,58px)/1.08 var(--display);letter-spacing:-.02em;quotes:"\201C" "\201D"}
 .m-quote q::before,.m-quote q::after{color:var(--code)}
 .m-quote small{display:block;margin-top:14px;font:600 13px var(--mono);letter-spacing:.12em;color:#B9D3CB;text-transform:uppercase}
-.m-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;margin-top:46px;align-items:center}
+.m-grid{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;margin-top:46px}
 .m-print{background:#F7F5EF;padding:18px 18px 14px;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-2deg);transition:transform .5s ease}
 .m-print:hover{transform:rotate(0) scale(1.02)}
 .m-print img{width:100%;border-radius:2px}
 .m-print figcaption{color:#5b4a2c;font:italic 600 13.5px/1.45 Georgia,serif;margin-top:12px}
-.m-spot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 60px rgba(0,0,0,.4);margin:0}
-.m-spot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.m-ring{position:absolute;left:11.6%;top:19.5%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--code);border-radius:50%;z-index:2;box-shadow:0 0 0 4px rgba(6,30,27,.35);pointer-events:none}
-.m-line{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.m-line path{fill:none;stroke:var(--code);stroke-width:2.5;stroke-dasharray:6 6;vector-effect:non-scaling-stroke;animation:mDash 1.2s linear infinite}
-@keyframes mDash{to{stroke-dashoffset:-24}}
-.m-lens{position:absolute;right:4%;top:6%;width:30%;z-index:3;text-align:left}
-.m-lens small{text-align:center}
-@media (max-width:600px){.m-spot figcaption{font-size:12px;padding:26px 12px 10px}.m-spot .m-lens{right:3%;top:5%;width:33%}.m-spot .m-lens b{font-size:10.5px;padding:5px 9px;margin-top:-11px}.m-spot .m-lens small{display:none}}
-.m-lens img{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 0 0 3px var(--code),0 18px 40px rgba(0,0,0,.45);animation:mPop .9s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes mPop{from{transform:scale(.6);opacity:0}}
-.m-lens b{display:inline-block;margin-top:-14px;position:relative;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);font:800 clamp(11px,1.15vw,15px) var(--display);padding:7px 12px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.35);white-space:nowrap}
-.m-lens small{display:block;margin-top:6px;font:700 clamp(10px,.95vw,12.5px) var(--body);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.m-spot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,20,18,.85));font-size:14px;color:#D6E6E0}
-.founder + .moment + .hero{padding-top:70px}
+@media (max-width:600px){.founder + .moment + .hero{padding-top:70px}
 @media (max-width:900px){.founder{padding:110px 0 60px}.founder .wrap{grid-template-columns:1fr;gap:56px}.f-tv{order:-1}.m-grid{grid-template-columns:1fr}.m-print{transform:none}}
-@media (max-width:600px){@media (prefers-reduced-motion:reduce){.m-line path,.m-lens img,.f-live i,.f-screen img{animation:none}}
-.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:150px 0 0}
+@media (max-width:600px){@media (prefers-reduced-motion:reduce){.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:150px 0 0}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(45,180,65,.16);color:#8BE89A;border:1px solid rgba(45,180,65,.45);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600}
@@ -765,7 +750,6 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <div class="m-quote reveal"><q>Незабываемый для меня день. Слава Аллаху.</q><small>— Зафар Нематов · Нью-Йорк, 24 сентября 2025</small></div>
 <div class="m-grid">
 <figure class="m-print reveal"><img alt="Участники Международного бизнес-марафона соотечественников, Нью-Йорк" loading="lazy" src="assets/founder/marathon.jpg"/><figcaption>Церемония старта «Международного бизнес-марафона соотечественников» в США · Нью-Йорк, 24 сентября 2025 года</figcaption></figure>
-<figure class="m-spot reveal"><img alt="Момент с церемонии: Зафар Нематов среди участников" loading="lazy" src="assets/founder/moment.jpg"/><span aria-hidden="true" class="m-ring"></span><svg aria-hidden="true" class="m-line" preserveaspectratio="none" viewbox="0 0 300 200"><path d="M58 34 C 120 10, 160 20, 198 44"></path></svg><div aria-hidden="true" class="m-lens"><img alt="" loading="lazy" src="assets/founder/moment-face.jpg"/><b>Зафар Нематов</b><small>основатель ZIS</small></div><figcaption>Момент с церемонии · Нью-Йорк, 24 сентября 2025</figcaption></figure>
 </div>
 </div>
 </section>
