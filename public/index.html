@@ -78,6 +78,47 @@ section{padding:110px 0}
 }
 
 /* ---------- HERO ---------- */
+/* ===== Founder (top of page) ===== */
+.founder{position:relative;color:#fff;background:#061e1b;overflow:hidden;padding:150px 0 90px;min-height:min(760px,100vh)}
+.founder .f-bg{position:absolute;top:0;bottom:0;right:0;width:58%;background:url(assets/founder/nyc.jpg) 50% 48%/cover}
+.founder .f-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061e1b 0%,rgba(6,30,27,.55) 22%,rgba(6,30,27,0) 45%),linear-gradient(0deg,rgba(6,30,27,.75),transparent 35%)}
+.founder .wrap{position:relative}
+.founder .eyebrow{color:var(--code)}
+.founder h1{font:800 clamp(34px,4.6vw,62px)/1.04 var(--display);letter-spacing:-.02em;margin:18px 0 20px;max-width:650px}
+.founder h1 em{font-style:normal;color:var(--code)}
+.founder .f-lead{font-size:18px;line-height:1.65;color:#D6E6E0;max-width:540px}
+.f-who{margin-top:30px;display:flex;gap:14px;align-items:center}
+.f-who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--code)}
+.f-who b{font:800 18px var(--display);display:block}.f-who small{color:#B9D3CB;font-size:14px}
+.f-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.f-chips span{border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.f-scroll{display:inline-flex;align-items:center;gap:8px;margin-top:34px;color:var(--code);font-weight:700;text-decoration:none}
+.f-scroll i{font-style:normal;display:inline-block;animation:fDown 1.6s ease-in-out infinite}
+@keyframes fDown{50%{transform:translateY(5px)}}
+/* "Unutilmas kun": framed print + spotlight on the founder in the crowd */
+.moment{background:linear-gradient(180deg,#061e1b 0%,#0E3D38 100%);color:#fff;padding:20px 0 100px;scroll-margin-top:60px}
+.m-quote{text-align:center;max-width:820px;margin:0 auto}
+.m-quote q{display:block;font:800 clamp(30px,4.4vw,58px)/1.08 var(--display);letter-spacing:-.02em;quotes:"\201C" "\201D"}
+.m-quote q::before,.m-quote q::after{color:var(--code)}
+.m-quote small{display:block;margin-top:14px;font:600 13px var(--mono);letter-spacing:.12em;color:#B9D3CB;text-transform:uppercase}
+.m-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;margin-top:46px;align-items:center}
+.m-print{background:#F7F5EF;padding:18px 18px 14px;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-2deg);transition:transform .5s ease}
+.m-print:hover{transform:rotate(0) scale(1.02)}
+.m-print img{width:100%;border-radius:2px}
+.m-print figcaption{color:#5b4a2c;font:italic 600 13.5px/1.45 Georgia,serif;margin-top:12px}
+.m-spot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.m-spot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-spot::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 11.6% 19.5%,transparent 0,transparent 11%,rgba(4,20,18,.72) 19%);transition:opacity .6s ease}
+.m-spot:hover::after{opacity:0}
+.m-ring{position:absolute;left:11.6%;top:19.5%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--code);border-radius:50%;z-index:2;animation:mPulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes mPulse{0%{box-shadow:0 0 0 0 rgba(139,232,154,.55)}100%{box-shadow:0 0 0 22px rgba(139,232,154,0)}}
+.m-tag{position:absolute;left:24%;top:30%;z-index:3;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.m-tag::before{content:"";position:absolute;left:-7px;top:14px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.m-spot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,20,18,.9));font-size:14px;color:#D6E6E0}
+.founder + .moment + .hero{padding-top:70px}
+@media (max-width:900px){.founder{padding:76px 0 70px;min-height:0}.founder .f-bg{position:relative;width:auto;height:min(62vh,480px);margin:0 0 -40px;background-position:50% 42%}.founder .f-bg::after{background:linear-gradient(0deg,#061e1b 0%,rgba(6,30,27,.2) 35%,rgba(6,30,27,0) 60%)}.m-grid{grid-template-columns:1fr}.m-print{transform:none}}
+@media (max-width:600px){.m-tag{font-size:12px;padding:6px 9px}.m-spot figcaption{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.m-ring,.f-scroll i{animation:none}}
 .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:150px 0 0}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
@@ -677,7 +718,28 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 </div>
 </header>
 <!-- HERO -->
-<section class="hero" id="top">
+<!-- FOUNDER -->
+<section aria-labelledby="fTitle" class="founder" id="top">
+<div aria-label="Asosçimiz osmonöpar binolar fonida" class="f-bg" role="img"></div>
+<div class="wrap">
+<p class="eyebrow reveal">Asosçimiz</p>
+<h1 class="reveal" id="fTitle">Dunyo tajribasi — <em>Oltinköl farzandlari</em> uçun</h1>
+<p class="f-lead reveal">Zafar International School asosçisi xalqaro hamjamiyat bilan muntazam uçraşib, eng yaxşi ta'lim va biznes tajribalarini örganib keladi. Maqsad bitta: Oltinkölda ösayotgan har bir bola dunyo darajasidagi bilim va imkoniyatga ega bölsin.</p>
+<div class="f-who reveal"><img alt="" height="64" src="assets/founder/polo.jpg" width="64"/><div><b>Zafar International School</b><small>asosçisi</small></div></div>
+<div class="f-chips reveal"><span>🇺🇸 Nyu-York · Vaşington</span><span>Vatandoşlar xalqaro biznes marafoni · 2025</span><span>🇺🇿 Oltinköl</span></div>
+<a class="f-scroll" href="#unutilmas">Unutilmas kun <i aria-hidden="true">↓</i></a>
+</div>
+</section>
+<section aria-label="Unutilmas kun" class="moment" id="unutilmas">
+<div class="wrap">
+<div class="m-quote reveal"><q>Men uçun unutilmas kun. Allohga şukr.</q><small>— asosçimiz · Nyu-York, 24-sentabr 2025</small></div>
+<div class="m-grid">
+<figure class="m-print reveal"><img alt="Vatandoşlar xalqaro biznes marafoni iştirokçilari, Nyu-York" loading="lazy" src="assets/founder/marathon.jpg"/><figcaption>Amerika Qöşma Ştatlarida "Vatandoşlar xalqaro biznes marafoni"ga start beriş marosimi · Nyu-York, 2025-yil 24-sentabr</figcaption></figure>
+<figure class="m-spot reveal"><img alt="Marosimdan lavha: asosçimiz iştirokçilar orasida" loading="lazy" src="assets/founder/moment.jpg"/><span aria-hidden="true" class="m-ring"></span><span class="m-tag">Asosçimiz</span><figcaption>Marosimdan lavha. Suratni ustiga olib boring — butun sahna oçiladi.</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="hero" id="bosh">
 <div aria-hidden="true" class="aurora"></div>
 <div class="wrap">
 <div class="hero-grid">
@@ -982,7 +1044,8 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <div class="reel-nav"><button aria-label="Orqaga" id="rPrev">←</button><button aria-label="Oldinga" id="rNext">→</button></div>
 </div>
 <div class="reels row-scroll" id="reels">
-<button class="reel" type="button" data-src="assets/videos/ochilish.mp4" data-link="https://t.me/zafar_international_school/115"><img src="assets/videos/ochilish.jpg" alt="" loading="lazy"><i class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i><span>Maktab oçilişi<small>2-sentyabr, 2026</small></span></button>
+<button class="reel" type="button" data-src="assets/videos/ustozlar-bilimi-talim-sifatini-mx2wcive.mp4" data-link="https://t.me/zafar_international_school/365"><img src="assets/videos/ustozlar-bilimi-talim-sifatini-mx2wcive.jpg" alt="" loading="lazy"><i class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i><span>🧠 USTOZLAR BILIMI — TA’LIM SIFATINING POYDEVORI!<small>28-noyabr, 2026</small></span></button>
+        <button class="reel" type="button" data-src="assets/videos/ochilish.mp4" data-link="https://t.me/zafar_international_school/115"><img src="assets/videos/ochilish.jpg" alt="" loading="lazy"><i class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i><span>Maktab oçilişi<small>2-sentyabr, 2026</small></span></button>
         <button class="reel" type="button" data-src="assets/videos/it-5sinf.mp4" data-link="https://t.me/zafar_international_school/154"><img src="assets/videos/it-5sinf.jpg" alt="" loading="lazy"><i class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i><span>5-sinf IT darsi<small>Grade 5 IT Lesson</small></span></button>
         <button class="reel" type="button" data-src="assets/videos/english-7sinf.mp4" data-link="https://t.me/zafar_international_school/153"><img src="assets/videos/english-7sinf.jpg" alt="" loading="lazy"><i class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i><span>7-sinf ingliz tili<small>English lesson</small></span></button>
         <button class="reel" type="button" data-src="assets/videos/it-6sinf.mp4" data-link="https://t.me/zafar_international_school/167"><img src="assets/videos/it-6sinf.jpg" alt="" loading="lazy"><i class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i><span>6-sinf informatika<small>IT Grade 6</small></span></button>
@@ -1003,14 +1066,27 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <h2 class="reveal">Sönggi yangiliklar</h2>
 <p class="lead reveal">Eng muhim voqealar. Töliq tasma uçun Telegram kanalimizga obuna böling.</p>
 <div class="news" id="news">
-<article class="post reveal feature album"><button type="button" class="post-media" data-album="[&quot;assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-2.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-3.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-4.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-5.jpg&quot;]" data-cap="⭐️Ibrat Debate in Altinkul" data-link="https://t.me/zafar_international_school/360" aria-label="Albom · 5 ta rasm"><img src="assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg" alt="" loading="lazy"><span class="post-thumbs" aria-hidden="true"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-2.jpg" alt="" loading="lazy"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-3.jpg" alt="" loading="lazy"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-4.jpg" alt="" loading="lazy"><b>+1</b></span><span class="post-count">📷 Albom · 5 ta rasm</span></button><div class="body"><time datetime="2026-11-28">28-noyabr, 2026</time><h3>⭐️Ibrat Debate in Altinkul</h3><p>Bugungi ‘Ibrat debate’ dan lavhalar. Öquvçilarimiz bugun Oltinköl Ixtisoslaşgan maktabi öquvçilari bilan ‘Buying vs renting a house’ mavzusida muhokamada qatnaşişdi. Begona jamoa oldida ingliz tilida gapirişda ilk tajribalariga ega böldilar. Kamçiliklarini bilib olişdi. Keça hayajonlar</p><div class="post-actions"><button type="button" class="more album-open">📚 Albomni köriş (5)</button><a class="more" href="https://t.me/zafar_international_school/360" target="_blank" rel="noopener">Telegram'da öqiş</a></div></div></article>
+<article class="post reveal feature album"><button type="button" class="post-media" data-album="[&quot;assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-1.jpg&quot;, &quot;assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-2.jpg&quot;, &quot;assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-3.jpg&quot;, &quot;assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-4.jpg&quot;]" data-cap="❄️ ZIS | Qişki kun tartibi 📅 Noyabr – Fevral" data-link="https://t.me/zafar_international_school/351" aria-label="Albom · 4 ta rasm"><img src="assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-1.jpg" alt="" loading="lazy"><span class="post-thumbs" aria-hidden="true"><img src="assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-2.jpg" alt="" loading="lazy"><img src="assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-3.jpg" alt="" loading="lazy"><img src="assets/news/zis-qishki-kun-tartibi-noyabr--mx45t3cw-4.jpg" alt="" loading="lazy"></span><span class="post-count">📷 Albom · 4 ta rasm</span></button><div class="body"><time datetime="2026-11-17">17-noyabr, 2026</time><h3>❄️ ZIS | Qişki kun tartibi 📅 Noyabr – Fevral</h3><p>Hurmatli ota-onalar! Qiş mavsumi uçun yangi kun tartibi bilan tanişing:
+
+🕣 Darslar 08:30 da boşlanadi
+🏠 16:00 da uyga javob beriladi
+🍽 Nonuşta 08:25 gaça oçiq
+
+Jadvallar Pre-School, 1–4 va 5–8-sinflar uçun alohida, rasmlarda berilgan.
+
+📞 78 113 77 73</p><div class="post-actions"><button type="button" class="more album-open">📚 Albomni köriş (4)</button><a class="more" href="https://t.me/zafar_international_school/351" target="_blank" rel="noopener">Telegram'da öqiş</a></div></div></article>
+      <article class="post reveal album"><button type="button" class="post-media" data-album="[&quot;assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-2.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-3.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-4.jpg&quot;, &quot;assets/news/ibrat-debate-in-altinkul-mx2sjr6a-5.jpg&quot;]" data-cap="⭐️Ibrat Debate in Altinkul" data-link="https://t.me/zafar_international_school/360" aria-label="Albom · 5 ta rasm"><img src="assets/news/ibrat-debate-in-altinkul-mx2qxlry.jpg" alt="" loading="lazy"><span class="post-thumbs" aria-hidden="true"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-2.jpg" alt="" loading="lazy"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-3.jpg" alt="" loading="lazy"><img src="assets/news/ibrat-debate-in-altinkul-mx2sjr6a-4.jpg" alt="" loading="lazy"><b>+1</b></span><span class="post-count">📷 Albom · 5 ta rasm</span></button><div class="body"><time datetime="2026-11-28">28-noyabr</time><h3>⭐️Ibrat Debate in Altinkul</h3><p>Bugungi ‘Ibrat debate’ dan lavhalar. Öquvçilarimiz bugun Oltinköl Ixtisoslaşgan maktabi öquvçilari bilan ‘Buying vs renting a house’ mavzusida muhokamada qatnaşişdi. Begona jamoa oldida ingliz tilida gapirişda ilk tajribalariga ega böldilar. Kamçiliklarini bilib olişdi. Keça hayajonlar</p><div class="post-actions"><button type="button" class="more album-open">📚 Albomni köriş (5)</button><a class="more" href="https://t.me/zafar_international_school/360" target="_blank" rel="noopener">Telegram'da öqiş</a></div></div></article>
+      <a class="post reveal" href="https://t.me/zafar_international_school/358" target="_blank" rel="noopener"><img src="assets/news/farzandingiz-maktabdan-qaytib--mx45x7l4-1.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-27">27-noyabr</time><h3>Farzandingiz maktabdan qaytib «bugun nima örganding?» degan savolga «hiç narsa» deb javob beryaptimi? 🤔</h3><p>2–3-sinf — poydevor yillari. Aynan şu yoşda bola öqişni yaxşi köradimi yoki undan bezadimi, şu hal böladi. Boy berilgan bir yilni keyin qaytarib bölmaydi.
+
+Zafar International School’da 2 va 3-sinflarga qabul oçildi! 📢
+
+✅ Ingliz tili va IT — kuçaytirilgan dastur
+✅ Öqiş maktabda tugaydi — uyga «ikki</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/346" target="_blank" rel="noopener"><img src="assets/photos/preschool-04.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-16">16-noyabr</time><h3>Pre-School 0.4 guruhiga qabul oçildi</h3><p>Navbatda turgan 14 bolaning barçasiga örin bor. Guruh 18 nafar bilan çeklangan. Birinçi dars: 19-noyabr, 09:00.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/339" target="_blank" rel="noopener"><img src="assets/photos/irn-sovrin.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-13">13-noyabr</time><h3>Respublika TOP-10 içida 4-örin!</h3><p>IRN imtihonida yuqori natijalar uçun maktabimiz respublikaning eng kuçli 10 ta ta'lim muassasasi qatoridan joy oldi. IRON olimpiadasi taşkilotçilari ğoliblarni şaxsan taqdirlab, maktabga maxsus sovrin topşirdi.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/329" target="_blank" rel="noopener"><img src="assets/photos/maktab-avtobusi.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-11">11-noyabr</time><h3>Maxsus maktab avtobusi keladi</h3><p>Konditsionerli avtobus, har bola alohida örinda, kamar bilan. Uzoqda yaşovçilar va kiçik sinflarga ustunlik.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/328" target="_blank" rel="noopener"><img src="assets/photos/grant-rahmat.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-10">10-noyabr</time><h3>Iqtidor granti: 12 ğolib aniqlandi</h3><p>100 mln sömlik fond töliq taqsimlandi. Boş grant 8-sinf öquvçisiga: 85,61 ball, öqiş butunlay bepul.</p><span class="more">Telegram'da öqiş</span></div></a>
       <a class="post reveal" href="https://t.me/zafar_international_school/284" target="_blank" rel="noopener"><img src="assets/photos/ominahon-finalist.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-11-01">1-noyabr</time><h3>Ominahon — xalqaro olimpiada finalisti</h3><p>NextGen xalqaro olimpiadasining hal qiluvçi bosqiçi. Ğolibni Avstraliyadagi finalga 100% grant kutadi.</p><span class="more">Telegram'da öqiş</span></div></a>
-      <a class="post reveal" href="https://t.me/zafar_international_school/250" target="_blank" rel="noopener"><img src="assets/photos/olimpiada-jamoa.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-10-17">17-oktabr</time><h3>50 dan ortiq öquvçi IRN olimpiadasida</h3><p>Maxsus tayyorgarlikdan söng öquvçilarimiz olimpiadaga yöl oldi. Natija: respublika böyiça 4-örin.</p><span class="more">Telegram'da öqiş</span></div></a>
-      <a class="post reveal" href="https://t.me/zafar_international_school/254" target="_blank" rel="noopener"><img src="assets/photos/sanat-darsi-1.jpg" alt="" loading="lazy"><div class="body"><time datetime="2026-10-17">17-oktabr</time><h3>"Art terapiya party" va sevimli ustoz</h3><p>Zulfiya nomidagi davlat mukofoti sovrindori, 17 yillik tajribali rassom Oygul Faziljanovna ota-onalar va bolalar bilan birga ijod qildi.</p><span class="more">Telegram'da öqiş</span></div></a>
 </div>
 <div class="news-more"><a class="btn btn-ink" href="https://t.me/zafar_international_school" rel="noopener" target="_blank">Barça yangiliklar Telegram'da</a></div>
 </div>

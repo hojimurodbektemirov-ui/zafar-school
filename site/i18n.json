@@ -1842,5 +1842,61 @@
  "IT yo'nalishi": {
   "ru": "IT-направление",
   "en": "IT track"
+ },
+ "Asoschimiz": {
+  "ru": "Наш основатель",
+  "en": "Our founder"
+ },
+ "Dunyo tajribasi — <em>Oltinko'l farzandlari</em> uchun": {
+  "ru": "Мировой опыт — <em>для детей Алтынкуля</em>",
+  "en": "World experience — <em>for the children of Oltinko'l</em>"
+ },
+ "Zafar International School asoschisi xalqaro hamjamiyat bilan muntazam uchrashib, eng yaxshi ta'lim va biznes tajribalarini o'rganib keladi. Maqsad bitta: Oltinko'lda o'sayotgan har bir bola dunyo darajasidagi bilim va imkoniyatga ega bo'lsin.": {
+  "ru": "Основатель Zafar International School регулярно встречается с международным сообществом и изучает лучший опыт в образовании и бизнесе. Цель одна: чтобы каждый ребёнок, растущий в Алтынкуле, получил знания и возможности мирового уровня.",
+  "en": "The founder of Zafar International School regularly meets the international community and studies the best practices in education and business. The goal is simple: every child growing up in Oltinko'l should have world-class knowledge and opportunities."
+ },
+ "<b>Zafar International School</b><small>asoschisi</small>": {
+  "ru": "<b>Zafar International School</b><small>основатель</small>",
+  "en": "<b>Zafar International School</b><small>founder</small>"
+ },
+ "<span>🇺🇸 Nyu-York · Vashington</span><span>Vatandoshlar xalqaro biznes marafoni · 2025</span><span>🇺🇿 Oltinko'l</span>": {
+  "ru": "<span>🇺🇸 Нью-Йорк · Вашингтон</span><span>Международный бизнес-марафон соотечественников · 2025</span><span>🇺🇿 Алтынкуль</span>",
+  "en": "<span>🇺🇸 New York · Washington</span><span>International Compatriots Business Marathon · 2025</span><span>🇺🇿 Oltinko'l</span>"
+ },
+ "Unutilmas kun <i aria-hidden=\"true\">↓</i>": {
+  "ru": "Незабываемый день <i aria-hidden=\"true\">↓</i>",
+  "en": "An unforgettable day <i aria-hidden=\"true\">↓</i>"
+ },
+ "Men uchun unutilmas kun. Allohga shukr.": {
+  "ru": "Незабываемый для меня день. Слава Аллаху.",
+  "en": "An unforgettable day for me. Alhamdulillah."
+ },
+ "— asoschimiz · Nyu-York, 24-sentabr 2025": {
+  "ru": "— наш основатель · Нью-Йорк, 24 сентября 2025",
+  "en": "— our founder · New York, 24 September 2025"
+ },
+ "Amerika Qo'shma Shtatlarida \"Vatandoshlar xalqaro biznes marafoni\"ga start berish marosimi · Nyu-York, 2025-yil 24-sentabr": {
+  "ru": "Церемония старта «Международного бизнес-марафона соотечественников» в США · Нью-Йорк, 24 сентября 2025 года",
+  "en": "Launch ceremony of the \"International Compatriots Business Marathon\" in the USA · New York, 24 September 2025"
+ },
+ "Marosimdan lavha. Suratni ustiga olib boring — butun sahna ochiladi.": {
+  "ru": "Момент с церемонии. Наведите на фото — откроется вся сцена.",
+  "en": "A moment from the ceremony. Hover over the photo to reveal the whole scene."
+ },
+ "Unutilmas kun": {
+  "ru": "Незабываемый день",
+  "en": "An unforgettable day"
+ },
+ "Vatandoshlar xalqaro biznes marafoni ishtirokchilari, Nyu-York": {
+  "ru": "Участники Международного бизнес-марафона соотечественников, Нью-Йорк",
+  "en": "Participants of the International Compatriots Business Marathon, New York"
+ },
+ "Marosimdan lavha: asoschimiz ishtirokchilar orasida": {
+  "ru": "Момент с церемонии: наш основатель среди участников",
+  "en": "A moment from the ceremony: our founder among the participants"
+ },
+ "Asoschimiz osmono'par binolar fonida": {
+  "ru": "Наш основатель на фоне небоскрёбов",
+  "en": "Our founder against a skyline of skyscrapers"
  }
 }

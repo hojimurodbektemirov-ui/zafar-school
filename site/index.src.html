@@ -77,6 +77,47 @@ section{padding:110px 0}
 }
 
 /* ---------- HERO ---------- */
+/* ===== Founder (top of page) ===== */
+.founder{position:relative;color:#fff;background:#061e1b;overflow:hidden;padding:150px 0 90px;min-height:min(760px,100vh)}
+.founder .f-bg{position:absolute;top:0;bottom:0;right:0;width:58%;background:url(assets/founder/nyc.jpg) 50% 48%/cover}
+.founder .f-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061e1b 0%,rgba(6,30,27,.55) 22%,rgba(6,30,27,0) 45%),linear-gradient(0deg,rgba(6,30,27,.75),transparent 35%)}
+.founder .wrap{position:relative}
+.founder .eyebrow{color:var(--code)}
+.founder h1{font:800 clamp(34px,4.6vw,62px)/1.04 var(--display);letter-spacing:-.02em;margin:18px 0 20px;max-width:650px}
+.founder h1 em{font-style:normal;color:var(--code)}
+.founder .f-lead{font-size:18px;line-height:1.65;color:#D6E6E0;max-width:540px}
+.f-who{margin-top:30px;display:flex;gap:14px;align-items:center}
+.f-who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--code)}
+.f-who b{font:800 18px var(--display);display:block}.f-who small{color:#B9D3CB;font-size:14px}
+.f-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.f-chips span{border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.f-scroll{display:inline-flex;align-items:center;gap:8px;margin-top:34px;color:var(--code);font-weight:700;text-decoration:none}
+.f-scroll i{font-style:normal;display:inline-block;animation:fDown 1.6s ease-in-out infinite}
+@keyframes fDown{50%{transform:translateY(5px)}}
+/* "Unutilmas kun": framed print + spotlight on the founder in the crowd */
+.moment{background:linear-gradient(180deg,#061e1b 0%,#0E3D38 100%);color:#fff;padding:20px 0 100px;scroll-margin-top:60px}
+.m-quote{text-align:center;max-width:820px;margin:0 auto}
+.m-quote q{display:block;font:800 clamp(30px,4.4vw,58px)/1.08 var(--display);letter-spacing:-.02em;quotes:"\201C" "\201D"}
+.m-quote q::before,.m-quote q::after{color:var(--code)}
+.m-quote small{display:block;margin-top:14px;font:600 13px var(--mono);letter-spacing:.12em;color:#B9D3CB;text-transform:uppercase}
+.m-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;margin-top:46px;align-items:center}
+.m-print{background:#F7F5EF;padding:18px 18px 14px;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-2deg);transition:transform .5s ease}
+.m-print:hover{transform:rotate(0) scale(1.02)}
+.m-print img{width:100%;border-radius:2px}
+.m-print figcaption{color:#5b4a2c;font:italic 600 13.5px/1.45 Georgia,serif;margin-top:12px}
+.m-spot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.m-spot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-spot::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 11.6% 19.5%,transparent 0,transparent 11%,rgba(4,20,18,.72) 19%);transition:opacity .6s ease}
+.m-spot:hover::after{opacity:0}
+.m-ring{position:absolute;left:11.6%;top:19.5%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--code);border-radius:50%;z-index:2;animation:mPulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes mPulse{0%{box-shadow:0 0 0 0 rgba(139,232,154,.55)}100%{box-shadow:0 0 0 22px rgba(139,232,154,0)}}
+.m-tag{position:absolute;left:24%;top:30%;z-index:3;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.m-tag::before{content:"";position:absolute;left:-7px;top:14px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.m-spot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(4,20,18,.9));font-size:14px;color:#D6E6E0}
+.founder + .moment + .hero{padding-top:70px}
+@media (max-width:900px){.founder{padding:76px 0 70px;min-height:0}.founder .f-bg{position:relative;width:auto;height:min(62vh,480px);margin:0 0 -40px;background-position:50% 42%}.founder .f-bg::after{background:linear-gradient(0deg,#061e1b 0%,rgba(6,30,27,.2) 35%,rgba(6,30,27,0) 60%)}.m-grid{grid-template-columns:1fr}.m-print{transform:none}}
+@media (max-width:600px){.m-tag{font-size:12px;padding:6px 9px}.m-spot figcaption{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.m-ring,.f-scroll i{animation:none}}
 .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:150px 0 0}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
@@ -678,7 +719,30 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 </header>
 
 <!-- HERO -->
-<section class="hero" id="top">
+<!-- FOUNDER -->
+<section class="founder" id="top" aria-labelledby="fTitle">
+  <div class="f-bg" role="img" aria-label="Asoschimiz osmono'par binolar fonida"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Asoschimiz</p>
+    <h1 class="reveal" id="fTitle">Dunyo tajribasi — <em>Oltinko'l farzandlari</em> uchun</h1>
+    <p class="f-lead reveal">Zafar International School asoschisi xalqaro hamjamiyat bilan muntazam uchrashib, eng yaxshi ta'lim va biznes tajribalarini o'rganib keladi. Maqsad bitta: Oltinko'lda o'sayotgan har bir bola dunyo darajasidagi bilim va imkoniyatga ega bo'lsin.</p>
+    <div class="f-who reveal"><img src="assets/founder/polo.jpg" alt="" width="64" height="64"><div><b>Zafar International School</b><small>asoschisi</small></div></div>
+    <div class="f-chips reveal"><span>🇺🇸 Nyu-York · Vashington</span><span>Vatandoshlar xalqaro biznes marafoni · 2025</span><span>🇺🇿 Oltinko'l</span></div>
+    <a class="f-scroll" href="#unutilmas">Unutilmas kun <i aria-hidden="true">↓</i></a>
+  </div>
+</section>
+
+<section class="moment" id="unutilmas" aria-label="Unutilmas kun">
+  <div class="wrap">
+    <div class="m-quote reveal"><q>Men uchun unutilmas kun. Allohga shukr.</q><small>— asoschimiz · Nyu-York, 24-sentabr 2025</small></div>
+    <div class="m-grid">
+      <figure class="m-print reveal"><img src="assets/founder/marathon.jpg" alt="Vatandoshlar xalqaro biznes marafoni ishtirokchilari, Nyu-York" loading="lazy"><figcaption>Amerika Qo'shma Shtatlarida "Vatandoshlar xalqaro biznes marafoni"ga start berish marosimi · Nyu-York, 2025-yil 24-sentabr</figcaption></figure>
+      <figure class="m-spot reveal"><img src="assets/founder/moment.jpg" alt="Marosimdan lavha: asoschimiz ishtirokchilar orasida" loading="lazy"><span class="m-ring" aria-hidden="true"></span><span class="m-tag">Asoschimiz</span><figcaption>Marosimdan lavha. Suratni ustiga olib boring — butun sahna ochiladi.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="hero" id="bosh">
   <div class="aurora" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-grid">

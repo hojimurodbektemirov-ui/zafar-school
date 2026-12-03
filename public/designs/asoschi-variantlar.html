@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asoschi bloki: variantlar</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E3D38;--ink-2:#145049;--paper:#F2F5F0;--paper-2:#E4EBE2;--text:#14213D;--muted:#5A6478;--line:#D2DCCF;--gold:#2DB441;--gold-d:#17772A;--code:#8BE89A;
+--display:"Unbounded",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);color:var(--text);background:var(--paper)}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.vlabel{font:700 14px var(--mono);background:#111;color:#fff;padding:10px 32px;letter-spacing:.08em}
+.nav{background:var(--ink);color:#fff;height:76px;display:flex;align-items:center}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav b{font:800 18px var(--display)}.nav span{font-size:14px;opacity:.8;display:flex;gap:22px}
+.eyebrow{font:600 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.name-ph{display:inline-block;border-bottom:2px dashed currentColor;opacity:.95}
+.draft{display:inline-block;font:600 11px var(--mono);letter-spacing:.08em;background:#FFE58A;color:#5a4400;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 22px;font-weight:800;text-decoration:none;font-size:15px}
+
+/* ---------- A: Shahar ustida ---------- */
+.va{position:relative;min-height:640px;color:#fff;overflow:hidden;background:#0b2440}
+.va{background:#061e1b}
+.va .bg{position:absolute;top:0;bottom:0;right:0;width:58%;background:url(../assets/founder/nyc.jpg) 50% 48%/cover}
+.va .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061e1b 0%,rgba(6,30,27,.55) 22%,rgba(6,30,27,0) 45%),linear-gradient(0deg,rgba(6,30,27,.75),transparent 35%)}
+@media (max-width:800px){.va .bg{width:100%;opacity:.45}}
+.va .wrap{position:relative;padding-top:90px;padding-bottom:70px}
+.va .eyebrow{color:var(--code)}
+.va h2{font:800 clamp(34px,4.4vw,60px)/1.04 var(--display);letter-spacing:-.02em;margin:18px 0 20px;max-width:640px}
+.va h2 em{font-style:normal;color:var(--code)}
+.va p{font-size:18px;line-height:1.65;color:#D6E6E0;max-width:540px}
+.va .who{margin-top:30px;display:flex;gap:14px;align-items:center}
+.va .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--code)}
+.va .who b{font:800 20px var(--display);display:block}.va .who small{color:#B9D3CB;font-size:14px}
+.va .chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(6px)}
+
+/* ---------- B: Portret va maqsad ---------- */
+.vb{background:linear-gradient(180deg,#fff 0%,var(--paper) 100%);overflow:hidden}
+.vb .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;padding-top:60px}
+.vb .eyebrow{color:var(--gold-d)}
+.vb h2{font:800 clamp(32px,4vw,54px)/1.06 var(--display);letter-spacing:-.02em;margin:16px 0 22px;color:var(--ink)}
+.vb blockquote{border-left:5px solid var(--gold);padding:6px 0 6px 22px;font:600 21px/1.55 var(--body);color:var(--text)}
+.vb blockquote cite{display:block;font:600 13px var(--mono);font-style:normal;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+.vb .lead{color:var(--muted);font-size:17px;line-height:1.65;margin-top:22px;max-width:560px}
+.vb .chips span{background:var(--paper-2);color:var(--ink)}
+.vb .txt{padding-bottom:70px}
+.vb .portrait{position:relative;align-self:end;display:flex;justify-content:center}
+.vb .portrait::before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:110%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2DB441 0%,#0E3D38 70%)}
+.vb .portrait img{position:relative;height:600px;width:auto;max-width:none;filter:drop-shadow(0 24px 40px rgba(6,30,27,.35))}
+.vb .tag{position:absolute;left:4%;bottom:70px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px rgba(6,30,27,.2);font-weight:800}
+.vb .tag small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+
+/* ---------- C: Hikoya lentasi ---------- */
+.vc{background:var(--ink);color:#fff;padding:80px 0 70px;overflow:hidden}
+.vc .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.vc .eyebrow{color:var(--code)}
+.vc h2{font:800 clamp(32px,4vw,52px)/1.06 var(--display);margin-top:14px;letter-spacing:-.02em}
+.vc .head p{color:#C9DDD6;font-size:17px;line-height:1.65}
+.vc .who{display:flex;gap:12px;align-items:center;margin-top:18px}
+.vc .who img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--code)}
+.vc .who b{font:800 17px var(--display)}.vc .who small{display:block;color:#B9D3CB}
+.tl{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:16px;margin-top:44px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:-18px;height:2px;background:linear-gradient(90deg,var(--code),rgba(139,232,154,.15))}
+.tl figure{position:relative;border-radius:20px;overflow:hidden;height:380px;background:#0a2c28}
+.tl figure::before{content:"";position:absolute;top:-25px;left:22px;width:14px;height:14px;border-radius:50%;background:var(--code);box-shadow:0 0 0 5px rgba(139,232,154,.2)}
+.tl img{width:100%;height:100%;object-fit:cover}
+.tl figure.contain img{object-fit:contain;background:#f6f5f0}
+.tl figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(5,30,27,.92));font-weight:800;font-size:15px}
+.tl figcaption small{display:block;font:500 12px var(--mono);color:#B9D3CB;margin-top:3px}
+.tl .home{background:linear-gradient(160deg,var(--gold),#0b4d3f);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.tl .home b{font:800 26px/1.1 var(--display)}.tl .home span{color:#E2F5E6;margin-top:10px;font-size:14.5px;line-height:1.5}
+.hero-peek{background:var(--ink);color:#fff;padding:40px 0;opacity:.6;font:800 40px var(--display)}
+</style>
+</head>
+<body>
+
+<div class="vlabel">VARIANT A · "SHAHAR USTIDA" — butun ekranli surat, matn chapda</div>
+<header class="nav"><div class="wrap"><b>ZAFAR</b><span>Yo'nalishlar · SAT · IT · Ustozlar · Aloqa</span></div></header>
+<section class="va">
+  <div class="bg"></div>
+  <div class="wrap">
+    <p class="eyebrow">Asoschimiz <span class="draft">MATN — TAKLIF</span></p>
+    <h2>Dunyo tajribasi — <em>Oltinko'l farzandlari</em> uchun</h2>
+    <p>Zafar International School asoschisi xalqaro hamjamiyat bilan muntazam uchrashib, eng yaxshi ta'lim va biznes tajribalarini o'rganib keladi. Maqsad bitta: Oltinko'lda o'sayotgan har bir bola dunyo darajasidagi bilim va imkoniyatga ega bo'lsin.</p>
+    <div class="who"><img src="../assets/founder/polo.jpg" alt=""><div><b class="name-ph">Ism Familiya</b><small>Zafar International School asoschisi</small></div></div>
+    <div class="chips"><span>🇺🇸 Nyu-York · Vashington</span><span>Vatandoshlar xalqaro biznes marafoni · 2025</span><span>🇺🇿 Oltinko'l</span></div>
+  </div>
+</section>
+
+<div class="vlabel">VARIANT B · "PORTRET VA MAQSAD" — fonsiz katta surat, maktab maqsadi</div>
+<header class="nav"><div class="wrap"><b>ZAFAR</b><span>Yo'nalishlar · SAT · IT · Ustozlar · Aloqa</span></div></header>
+<section class="vb">
+  <div class="wrap">
+    <div class="txt">
+      <p class="eyebrow">Asoschimiz <span class="draft">MATN — TAKLIF</span></p>
+      <h2><span class="name-ph">Ism Familiya</span></h2>
+      <blockquote>Bolalarga beriladigan eng katta sovg'a — dunyo bilan teng gaplasha oladigan bilim.<cite>— ZAFAR INTERNATIONAL SCHOOL MAQSADI</cite></blockquote>
+      <p class="lead">Asoschimiz xalqaro tadbirlar va uchrashuvlarda ko'rgan eng yaxshi tajribalarni maktabimizga olib keladi: zamonaviy IT, kuchli ingliz tili va milliy qadriyatlar bir joyda.</p>
+      <div class="chips"><span>🌍 Xalqaro tajriba</span><span>🤝 Vatandoshlar biznes marafoni · Nyu-York 2025</span></div>
+    </div>
+    <div class="portrait">
+      <img src="../assets/founder/nyc-cut.webp" alt="">
+      <div class="tag">Zafar International School<small>asoschisi</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="vlabel">VARIANT C · "HIKOYA LENTASI" — safarlardan maktabgacha</div>
+<header class="nav"><div class="wrap"><b>ZAFAR</b><span>Yo'nalishlar · SAT · IT · Ustozlar · Aloqa</span></div></header>
+<section class="vc">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Asoschimiz <span class="draft">MATN — TAKLIF</span></p>
+        <h2>Katta yo'l — bitta maqsad</h2>
+        <div class="who"><img src="../assets/founder/polo.jpg" alt=""><div><b class="name-ph">Ism Familiya</b><small>Zafar International School asoschisi</small></div></div>
+      </div>
+      <p>Xalqaro uchrashuvlar, yangi tanishuvlar, dunyo shaharlari. Har bir safardan olingan eng yaxshi g'oyalar bir manzilga — Oltinko'ldagi maktabimizga keladi.</p>
+    </div>
+    <div class="tl">
+      <figure class="contain"><img src="../assets/founder/marathon.jpg" alt=""><figcaption>Vatandoshlar xalqaro biznes marafoni<small>Nyu-York · 24-sentabr, 2025</small></figcaption></figure>
+      <figure><img src="../assets/founder/coat-dc.jpg" alt="" style="object-position:50% 20%"><figcaption>Vashington<small>xalqaro uchrashuvlar</small></figcaption></figure>
+      <figure><img src="../assets/founder/nyc.jpg" alt="" style="object-position:50% 55%"><figcaption>Dunyo shaharlarida<small>yangi g'oyalar</small></figcaption></figure>
+      <figure class="home"><b>Oltinko'l</b><span>Zafar International School — barcha tajriba bolalarimiz uchun shu yerda.</span></figure>
+    </div>
+  </div>
+</section>
+</body>
+</html>
