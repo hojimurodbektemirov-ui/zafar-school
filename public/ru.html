@@ -78,26 +78,34 @@ section{padding:110px 0}
 }
 
 /* ---------- HERO ---------- */
-/* ===== Founder (top of page) ===== */
-.founder{position:relative;color:#fff;background:radial-gradient(900px 600px at 85% 30%,#0f4a42 0%,transparent 60%),#061e1b;overflow:hidden;padding:140px 0 80px}
-.founder::before{content:"";position:absolute;inset:0;background:url(assets/founder/nyc.jpg) 70% 40%/cover;opacity:.12;mix-blend-mode:luminosity;mask-image:linear-gradient(90deg,transparent 20%,#000 70%)}
-.founder .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+/* ===== Founder (top of page): rooftop photo ===== */
+.founder{position:relative;color:#fff;background:#061e1b;overflow:hidden;padding:150px 0 100px;min-height:min(780px,100vh)}
+.founder .f-bg{position:absolute;top:0;bottom:0;right:0;width:58%;background:url(assets/founder/nyc.jpg) 50% 48%/cover}
+.founder .f-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061e1b 0%,rgba(6,30,27,.55) 22%,rgba(6,30,27,0) 45%),linear-gradient(0deg,rgba(6,30,27,.75),transparent 35%)}
+.founder .wrap{position:relative}
+.founder .f-text{max-width:600px}
 .founder .eyebrow{color:var(--code)}
-.founder h1{font:800 clamp(40px,5.4vw,74px)/1 var(--display);letter-spacing:-.025em;margin:16px 0 10px}
+.founder h1{font:800 clamp(42px,5.6vw,78px)/1 var(--display);letter-spacing:-.025em;margin:16px 0 12px}
 .f-role{font-size:17px;color:#B9D3CB;font-weight:600}
 .f-role b{color:var(--code)}
-.f-quote{margin:28px 0 0;border-left:4px solid var(--code);padding:4px 0 4px 20px;font:600 clamp(18px,1.6vw,22px)/1.5 var(--body);color:#EAF4F0}
-.f-quote cite{display:block;margin-top:10px;font:600 12.5px var(--mono);font-style:normal;color:#9DBFB5;letter-spacing:.06em}
+.f-lead{margin-top:22px;font-size:18px;line-height:1.65;color:#D6E6E0;max-width:540px}
 .f-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.f-chips span{border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.f-chips span{border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
 .f-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .f-cta a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;font-size:15px}
 .f-cta .f-play{background:var(--gold);color:#05241f}
 .f-cta .f-play:hover{background:#26a03a}
 .f-cta .f-ig{border:2px solid rgba(255,255,255,.35);color:#fff}
 .f-cta .f-ig:hover{border-color:var(--code);color:var(--code)}
+/* ===== 2nd section: portrait from the TV broadcast ===== */
+.f-efir{background:linear-gradient(180deg,#061e1b 0%,#082a25 100%);color:#fff;padding:40px 0 70px;scroll-margin-top:60px}
+.f-efir .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.f-efir .eyebrow{color:var(--code)}
+.f-efir h2{font:800 clamp(28px,3.4vw,44px)/1.1 var(--display);margin:14px 0 18px;letter-spacing:-.02em}
+.f-quote{margin:0;border-left:4px solid var(--code);padding:4px 0 4px 20px;font:600 clamp(18px,1.6vw,22px)/1.5 var(--body);color:#EAF4F0}
+.f-quote cite{display:block;margin-top:10px;font:600 12.5px var(--mono);font-style:normal;color:#9DBFB5;letter-spacing:.06em}
 /* broadcast-style card */
-.f-tv{position:relative;margin:0}
+.f-tv{position:relative;margin:34px 0 0}
 .f-tv .f-note{position:absolute;top:-34px;left:18px;z-index:3;font:italic 700 20px Georgia,serif;color:var(--code);transform:rotate(-3deg)}
 .f-screen{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
 .f-screen img{width:100%;height:100%;object-fit:cover;transform-origin:35% 35%;animation:fKen 18s ease-in-out infinite alternate}
@@ -122,7 +130,7 @@ section{padding:110px 0}
 .m-print img{width:100%;border-radius:2px}
 .m-print figcaption{color:#5b4a2c;font:italic 600 13.5px/1.45 Georgia,serif;margin-top:12px}
 .founder + .moment + .hero{padding-top:70px}
-@media (max-width:900px){.founder{padding:110px 0 60px}.founder .wrap{grid-template-columns:1fr;gap:56px}.f-tv{order:-1}.m-grid{grid-template-columns:1fr}.m-print{transform:none}}
+@media (max-width:900px){.founder{padding:76px 0 60px;min-height:0}.founder .f-bg{position:relative;width:auto;height:min(62vh,480px);margin:0 0 -40px;background-position:50% 42%}.founder .f-bg::after{background:linear-gradient(0deg,#061e1b 0%,rgba(6,30,27,.2) 35%,rgba(6,30,27,0) 60%)}.f-efir .wrap{grid-template-columns:1fr;gap:30px}.m-grid{grid-template-columns:1fr}.m-print{transform:none}}
 @media (prefers-reduced-motion:reduce){.f-live i,.f-screen img{animation:none}}
 .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:150px 0 0}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%)}
@@ -730,25 +738,35 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <!-- HERO -->
 <!-- FOUNDER -->
 <section aria-labelledby="fTitle" class="founder" id="top">
+<div aria-label="Зафар Нематов на фоне небоскрёбов" class="f-bg" role="img"></div>
 <div class="wrap">
 <div class="f-text">
 <p class="eyebrow reveal">Наш основатель</p>
 <h1 class="reveal" id="fTitle">Зафар Нематов</h1>
 <p class="f-role reveal">Предприниматель · основатель <b>Zafar International School</b></p>
-<blockquote class="f-quote reveal">Это только начало. Если на то будет воля Всевышнего, ученики нашей школы теперь будут участвовать в мировых олимпиадах.<cite>— Зафар Нематов, Instagram · 15 ноября 2026</cite></blockquote>
+<p class="f-lead reveal">Основатель Zafar International School регулярно встречается с международным сообществом и изучает лучший опыт в образовании и бизнесе. Цель одна: чтобы каждый ребёнок, растущий в Алтынкуле, получил знания и возможности мирового уровня.</p>
 <div class="f-chips reveal"><span>📺 В эфире «Узбекистан 24»</span><span>🇺🇸 Нью-Йорк · 2025</span><span>🤝 Международный бизнес-марафон соотечественников</span></div>
-<div class="f-cta reveal"><a class="f-play" href="#unutilmas">День в Нью-Йорке ↓</a><a class="f-ig" href="https://www.instagram.com/zafarbek_nematov85/" rel="noopener" target="_blank">Подписаться в Instagram ↗</a></div>
+<div class="f-cta reveal"><a class="f-play" href="#efir">Кадры из эфира ↓</a><a class="f-ig" href="https://www.instagram.com/zafarbek_nematov85/" rel="noopener" target="_blank">Подписаться в Instagram ↗</a></div>
 </div>
+</div>
+</section>
+<section aria-labelledby="efirTitle" class="f-efir" id="efir">
+<div class="wrap">
 <figure class="f-tv reveal">
 <span aria-hidden="true" class="f-note">«Было очень волнительно…»</span>
 <div class="f-screen">
-<img alt="Зафар Нематов выступает на церемонии в Нью-Йорке" height="652" src="assets/founder/tv-speech.jpg" width="1160"/>
+<img alt="Зафар Нематов выступает на церемонии в Нью-Йорке" height="652" loading="lazy" src="assets/founder/tv-speech.jpg" width="1160"/>
 <span class="f-live"><i aria-hidden="true"></i>ИЗ ЭФИРА</span>
 <span class="f-place">Нью-Йорк · 24.09.2025</span>
 <div class="f-lower"><b>Зафар Нематов</b><span>Предприниматель · основатель ZIS</span></div>
 </div>
 <figcaption>Кадр из эфира телеканала «Узбекистан 24» · Waldorf Astoria, Нью-Йорк</figcaption>
 </figure>
+<div>
+<p class="eyebrow reveal">В эфире «Узбекистан 24»</p>
+<h2 class="reveal" id="efirTitle">С трибуны в Нью-Йорке — для учеников нашей школы</h2>
+<blockquote class="f-quote reveal">Это только начало. Если на то будет воля Всевышнего, ученики нашей школы теперь будут участвовать в мировых олимпиадах.<cite>— Зафар Нематов, Instagram · 15 ноября 2026</cite></blockquote>
+</div>
 </div>
 </section>
 <section aria-label="Незабываемый день" class="moment" id="unutilmas">
