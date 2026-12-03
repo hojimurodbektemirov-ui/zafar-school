@@ -130,9 +130,9 @@ section{padding:110px 0}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(45,180,65,.16);color:#8BE89A;border:1px solid rgba(45,180,65,.45);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--code);box-shadow:0 0 0 4px rgba(139,232,154,.25);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(139,232,154,0)}}
-.hero h1{font-size:clamp(38px,6vw,78px);margin:22px 0 22px;font-weight:800}
-.hero h1 .swap{color:var(--gold);display:inline-block;min-width:4ch}
-.hero h1 .code{font-family:var(--mono);font-weight:600;color:var(--code);font-size:.82em}
+.hero h1,.hero h2.h1{font-size:clamp(38px,6vw,78px);margin:22px 0 22px;font-weight:800}
+.hero .h1 .swap,.hero h1 .swap{color:var(--gold);display:inline-block;min-width:4ch}
+.hero .h1 .code,.hero h1 .code{font-family:var(--mono);font-weight:600;color:var(--code);font-size:.82em}
 .hero p.lead{color:#CFE3DC}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 
@@ -655,8 +655,8 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 /* reveal */
 .reveal{}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero .pill,.hero h1,.hero .lead,.hero .hero-cta,.hero .exam-chips,.hero-visual{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.18s}.hero .hero-cta{animation-delay:.26s}.hero .exam-chips{animation-delay:.32s}.hero-visual{animation-delay:.2s}
+.hero .pill,.hero h1,.hero .h1,.hero .lead,.hero .hero-cta,.hero .exam-chips,.hero-visual{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1,.hero h2.h1{animation-delay:.08s}.hero .lead{animation-delay:.18s}.hero .hero-cta{animation-delay:.26s}.hero .exam-chips{animation-delay:.32s}.hero-visual{animation-delay:.2s}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1080px){
@@ -680,7 +680,12 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 }
 @media (max-width:600px){
   .wrap{padding:0 16px}
-  .pillars,.teachers,.perk-grid,.steps,.bento{grid-template-columns:1fr}
+  .pillars,.teachers,.bento{grid-template-columns:1fr}
+  .perk-grid,.steps{grid-template-columns:1fr 1fr;gap:10px}
+  .perk-grid>*,.step{padding:16px}
+  .step h3,.perk-grid h3{font-size:15px}
+  .step p,.perk-grid p{font-size:13px}
+  .to-top{display:none}
   .pillar.it,.tile.wide{grid-column:auto}
   .tile.tall{grid-row:auto}
   .timeline{grid-template-columns:1fr 1fr}
@@ -760,7 +765,7 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <div class="hero-grid">
 <div>
 <span class="pill"><i></i>2026–2027 öquv yili: qabul oçiq</span>
-<h1>Farzandingiz <span class="swap" id="swap">kod</span> tilida ham, <span class="code">English</span>da ham gapiradi.</h1>
+<h2 class="h1">Farzandingiz <span class="swap" id="swap">kod</span> tilida ham, <span class="code">English</span>da ham gapiradi.</h2>
 <p class="lead">Zafar International School: IT va ingliz tiliga ixtisoslaşgan xususiy maktab. Xalqaro ta'lim, milliy qadriyatlar asosida. Pre-School va 1–8-sinflar, Oltinköl tumani.</p>
 <div class="hero-cta">
 <a class="btn btn-gold" href="#qabul">Qabul tartibi
