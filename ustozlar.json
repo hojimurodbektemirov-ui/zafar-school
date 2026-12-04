@@ -34,7 +34,8 @@
         "Teaches children to think for themselves",
         "An individual approach to every child"
       ]
-    }
+    },
+    "id": "mx8w0ku0qwmz0"
   },
   {
     "ism": "Rahimova Muhayyo Dilmurodovna",
@@ -72,7 +73,8 @@
         "National Certificate A+"
       ],
       "batafsil": "Winner of the national Teacher of the Year 2026 contest, National Certificate A+. 18 years of experience."
-    }
+    },
+    "id": "mx8w0ku0vkhc0"
   },
   {
     "ism": "Abdurahimova Shoira Shamsiddinovna",
@@ -110,7 +112,8 @@
         "Interactive methods",
         "Learning through play and project work"
       ]
-    }
+    },
+    "id": "mx8w0ku0fwzse"
   },
   {
     "ism": "Dehqonova Piroya Erkinovna",
@@ -148,7 +151,8 @@
         "Visual materials and motivation"
       ],
       "batafsil": "7 years of experience. Innovative methods, TIMSS-style mini tests and visual materials."
-    }
+    },
+    "id": "mx8w0ku0eda7w"
   },
   {
     "ism": "Xojimurod Bektemirov",
@@ -184,7 +188,8 @@
         "ASTRUM Certified IT Educator, IC3"
       ],
       "batafsil": "Head of the IT track. 6 years of experience and more than 50 IT projects. Professional training in Malaysia, Singapore and Türkiye. Prize winner of the national round of the \"One Million Prompters\" contest (6th place in the TOP-100). Holds the national ASTRUM Certified IT Educator certificate and the international IC3 Digital Literacy (Global Standard 6) certificate."
-    }
+    },
+    "id": "mx8w0ku0n1wkp"
   },
   {
     "ism": "Abboskhon Sharafutdinov",
@@ -221,7 +226,8 @@
         "Free conversation and a Speaking club",
         "IELTS exam preparation"
       ]
-    }
+    },
+    "id": "mx8w0ku026vh0"
   },
   {
     "ism": "Baxriddin Davlatmurodov",
@@ -257,7 +263,8 @@
         "200+ students in universities"
       ],
       "batafsil": "SAT Math 800/800, Mathematics A+. Coached 100 students to 700+ in SAT Math; 5 years of experience."
-    }
+    },
+    "id": "mx8w0ku0ajj0c"
   },
   {
     "ism": "Ruxsora Abdujalilova",
@@ -294,43 +301,7 @@
         "Interactive methods and practice"
       ],
       "batafsil": "Games, practice and interactive methods: children find the answer themselves."
-    }
-  },
-  {
-    "ism": "Oygul Faziljanovna",
-    "rasm": "oygul.jpg",
-    "yonalish": "sanat",
-    "video": "https://t.me/zafar_international_school/254",
-    "uz": {
-      "lavozim": "Tasviriy san'at",
-      "yutuq": "Zulfiya",
-      "yutuq_izoh": "nomidagi davlat mukofoti sovrindori",
-      "fazilatlar": [
-        "17 yillik tajribali rassom",
-        "Xalqaro tanlovlar g'olibi"
-      ],
-      "batafsil": "Zulfiya nomidagi davlat mukofoti sovrindori, 17 yillik tajribali rassom, xalqaro tanlovlar g'olibi."
     },
-    "ru": {
-      "ism": "Ойгул Фазилжановна",
-      "lavozim": "Изобразительное искусство",
-      "yutuq": "Зульфия",
-      "yutuq_izoh": "лауреат государственной премии имени Зульфии",
-      "fazilatlar": [
-        "Художник с 17-летним опытом",
-        "Победитель международных конкурсов"
-      ],
-      "batafsil": "Лауреат государственной премии имени Зульфии, художник с 17-летним опытом, победитель международных конкурсов."
-    },
-    "en": {
-      "lavozim": "Fine art",
-      "yutuq": "Zulfiya",
-      "yutuq_izoh": "State Prize laureate",
-      "fazilatlar": [
-        "An artist with 17 years of experience",
-        "Winner of international contests"
-      ],
-      "batafsil": "Laureate of the Zulfiya State Prize, an artist with 17 years of experience and winner of international contests."
-    }
+    "id": "mx8w0ku0nqa6t"
   }
 ]
