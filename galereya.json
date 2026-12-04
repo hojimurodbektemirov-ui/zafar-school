@@ -12,7 +12,8 @@
     "en": {
       "sarlavha": "Off to the IRN Olympiad",
       "izoh": "17 October · 50+ students"
-    }
+    },
+    "id": "mx8w1wqsvzw5h"
   },
   {
     "rasm": "photos/sanat-darsi-1.jpg",
@@ -27,7 +28,8 @@
     "en": {
       "sarlavha": "Art lesson",
       "izoh": "with Oygul Faziljanovna"
-    }
+    },
+    "id": "mx8w1wqs32zdy"
   },
   {
     "rasm": "photos/irn-sovrin.jpg",
@@ -42,7 +44,8 @@
     "en": {
       "sarlavha": "IRN: a special prize for the school",
       "izoh": "13 November · TOP-10, 4th place"
-    }
+    },
+    "id": "mx8w1wqsr067r"
   },
   {
     "rasm": "photos/termos-sovga.jpg",
@@ -57,7 +60,8 @@
     "en": {
       "sarlavha": "A thermos for every student",
       "izoh": "Care for the cold days"
-    }
+    },
+    "id": "mx8w1wqs1krb4"
   },
   {
     "rasm": "photos/gimnastika.jpg",
@@ -72,7 +76,8 @@
     "en": {
       "sarlavha": "International gymnastics: 3rd place",
       "izoh": "Samarkand · our 1st-grader"
-    }
+    },
+    "id": "mx8w1wqst78lb"
   },
   {
     "rasm": "photos/sanat-darsi-2.jpg",
@@ -87,7 +92,8 @@
     "en": {
       "sarlavha": "Brush and inspiration",
       "izoh": "Art therapy session"
-    }
+    },
+    "id": "mx8w1wqsic7v8"
   },
   {
     "rasm": "photos/maktab-formasi.jpg",
@@ -102,7 +108,8 @@
     "en": {
       "sarlavha": "School uniform",
       "izoh": "The approved official uniform"
-    }
+    },
+    "id": "mx8w1wqs79nsn"
   },
   {
     "rasm": "photos/ominahon-finalist.jpg",
@@ -117,7 +124,8 @@
     "en": {
       "sarlavha": "NextGen International Olympiad finalist",
       "izoh": "Ominahon Nazirjonova"
-    }
+    },
+    "id": "mx8w1wqsu0vw3"
   },
   {
     "rasm": "photos/maktab-avtobusi.jpg",
@@ -132,7 +140,8 @@
     "en": {
       "sarlavha": "New school bus",
       "izoh": "Air-conditioned and safe"
-    }
+    },
+    "id": "mx8w1wqsffn0e"
   },
   {
     "rasm": "photos/irn-diplom.jpg",
@@ -147,22 +156,8 @@
     "en": {
       "sarlavha": "Letter of appreciation",
       "izoh": "from IRN Olympiads"
-    }
-  },
-  {
-    "rasm": "photos/sanat-darsi-3.jpg",
-    "sarlavha": "Har bir bola — rassom",
-    "izoh": "Ijodkorlikning chegarasi yo'q",
-    "turkum": "Darslar",
-    "havola": "https://t.me/zafar_international_school/254",
-    "ru": {
-      "sarlavha": "Каждый ребёнок — художник",
-      "izoh": "Творчество без границ"
     },
-    "en": {
-      "sarlavha": "Every child is an artist",
-      "izoh": "Creativity without limits"
-    }
+    "id": "mx8w1wqssaxr1"
   },
   {
     "rasm": "photos/irn-kitoblar.jpg",
@@ -177,6 +172,7 @@
     "en": {
       "sarlavha": "Structured olympiad preparation",
       "izoh": "IRN Mathematics books"
-    }
+    },
+    "id": "mx8w1wqsd45jq"
   }
 ]
