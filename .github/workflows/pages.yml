@@ -46,6 +46,10 @@ jobs:
             find public -maxdepth 1 -name '*.html' -delete
             cp site/tamirlash.html public/index.html
             cp site/tamirlash.html public/404.html
+            sed -i 's|<meta name="robots" content="index,follow">|<meta name="robots" content="noindex">|' public/404.html
+            # search engines: only the home page exists while in maintenance
+            printf 'User-agent: *\nAllow: /\nDisallow: /panel/\nDisallow: /admin/\nDisallow: /designs/\nSitemap: https://zafar-school.uz/sitemap.xml\n' > public/robots.txt
+            printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://zafar-school.uz/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n' > public/sitemap.xml
             if [ -n "$P" ]; then mkdir -p "public/$P" && cp -r /tmp/full/. "public/$P/"; fi
             echo "TEXNIK ISHLAR REJIMI YOQIQ"
           fi
