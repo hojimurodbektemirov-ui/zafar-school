@@ -18,7 +18,9 @@
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="#0E3D38" name="theme-color"/>
-<link href="assets/logo-256.jpg" rel="icon" type="image/jpeg"/>
+<link href="assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/brand/favicon-64.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -67,7 +69,8 @@ section{padding:110px 0}
 .nav.scrolled{background:rgba(14,61,56,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand img{width:44px;height:44px;border-radius:12px}
+.brand{flex:none}.brand picture{display:block}.brand img{height:44px;width:auto;display:block}
+@media (max-width:600px){.brand img{height:44px}}
 .brand b{font-family:var(--display);font-size:16px;letter-spacing:.02em;display:block;line-height:1.1}
 .brand small{font-size:12px;opacity:.7;font-family:var(--mono)}
 .menu{display:flex;gap:24px;list-style:none}
@@ -328,7 +331,7 @@ footer a{text-decoration:none;color:#CFE3DC}
 footer a:hover{color:var(--gold)}
 .foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;padding:40px 0 32px}
 .foot-brand{display:flex;align-items:center;gap:12px;color:#fff}
-.foot-brand img{width:40px;height:40px;border-radius:11px}
+.foot-brand{flex-direction:column;align-items:flex-start;gap:10px}.foot-brand img{height:64px;width:auto}
 .foot-brand b{font-family:var(--display);font-size:15px;display:block;line-height:1.1}
 .foot-brand small{font-family:var(--mono);font-size:12px;color:#7FA59B}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
@@ -727,8 +730,10 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 
 <div class="wrap">
 <a aria-label="Zafar International School — главная" class="brand" href="#top">
-<img alt="Логотип Zafar International School" src="assets/logo-256.jpg"/>
-<span><b>ZAFAR</b><small>international school</small></span>
+<picture>
+<source height="160" media="(max-width:600px)" srcset="assets/brand/zis-stack.webp" width="493"/>
+<img alt="Zafar International School" height="120" src="assets/brand/zis-line.webp" width="724"/>
+</picture>
 </a>
 <ul class="menu" id="menu">
 <li><a href="#yonalish">Направления</a></li>
@@ -1381,7 +1386,7 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <footer>
 <div class="wrap">
 <div class="foot-top">
-<a class="foot-brand" href="#top"><img alt="" src="assets/logo-256.jpg"/><span><b>ZAFAR</b><small>Международное образование с национальным подходом</small></span></a>
+<a class="foot-brand" href="#top"><img alt="Zafar International School" height="160" src="assets/brand/zis-stack.webp" width="493"/><small>Международное образование с национальным подходом</small></a>
 <nav aria-label="Нижнее меню"><a href="#yonalish">Направления</a><a href="#sat-ap">SAT · AP</a><a href="#it">IT</a><a href="#ustozlar">Учителя</a><a href="#qabul">Приём</a><a href="#aloqa">Контакты</a></nav>
 </div>
 <div class="foot-bottom"><span>© 2026 ZIS. All rights reserved.</span> <a class="dev-sign" href="https://xojimurodbektemirov.uz/" rel="noopener" target="_blank" title="Автор сайта"><span class="tag">&lt;/&gt;</span><span>Developed by <b><em>Master Xojimurod</em></b></span><i aria-hidden="true" class="caret"></i></a></div>

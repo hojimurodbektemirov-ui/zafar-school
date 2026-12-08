@@ -17,7 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E3D38">
-<link rel="icon" href="assets/logo-256.jpg" type="image/jpeg">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -66,7 +68,8 @@ section{padding:110px 0}
 .nav.scrolled{background:rgba(14,61,56,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand img{width:44px;height:44px;border-radius:12px}
+.brand{flex:none}.brand picture{display:block}.brand img{height:44px;width:auto;display:block}
+@media (max-width:600px){.brand img{height:44px}}
 .brand b{font-family:var(--display);font-size:16px;letter-spacing:.02em;display:block;line-height:1.1}
 .brand small{font-size:12px;opacity:.7;font-family:var(--mono)}
 .menu{display:flex;gap:24px;list-style:none}
@@ -327,7 +330,7 @@ footer a{text-decoration:none;color:#CFE3DC}
 footer a:hover{color:var(--gold)}
 .foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;padding:40px 0 32px}
 .foot-brand{display:flex;align-items:center;gap:12px;color:#fff}
-.foot-brand img{width:40px;height:40px;border-radius:11px}
+.foot-brand{flex-direction:column;align-items:flex-start;gap:10px}.foot-brand img{height:64px;width:auto}
 .foot-brand b{font-family:var(--display);font-size:15px;display:block;line-height:1.1}
 .foot-brand small{font-family:var(--mono);font-size:12px;color:#7FA59B}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
@@ -727,8 +730,10 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
   <!--ELON: sozlamalar.json (site/gallery.py)-->
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Zafar International School — bosh sahifa">
-      <img src="assets/logo-256.jpg" alt="Zafar International School logotipi">
-      <span><b>ZAFAR</b><small>international school</small></span>
+      <picture>
+        <source media="(max-width:600px)" srcset="assets/brand/zis-stack.webp" width="493" height="160">
+        <img src="assets/brand/zis-line.webp" alt="Zafar International School" width="724" height="120">
+      </picture>
     </a>
     <ul class="menu" id="menu">
       <li><a href="#yonalish">Yo'nalishlar</a></li>
@@ -1328,7 +1333,7 @@ dialog.tdlg .t-cred{border-radius:16px;min-height:0;padding:18px 20px}
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <a class="foot-brand" href="#top"><img src="assets/logo-256.jpg" alt=""><span><b>ZAFAR</b><small>Xalqaro ta'limga milliy yondashuv</small></span></a>
+      <a class="foot-brand" href="#top"><img src="assets/brand/zis-stack.webp" alt="Zafar International School" width="493" height="160"><small>Xalqaro ta'limga milliy yondashuv</small></a>
       <nav aria-label="Pastki menyu"><a href="#yonalish">Yo'nalishlar</a><a href="#sat-ap">SAT · AP</a><a href="#it">IT</a><a href="#ustozlar">Ustozlar</a><a href="#qabul">Qabul</a><a href="#aloqa">Aloqa</a></nav>
     </div>
     <div class="foot-bottom">
