@@ -287,7 +287,9 @@
   /* ---------- API integration ---------- */
   // When the page is served by the ZIS server, the form and news use the API.
   // Opened as a plain file (file://), it falls back to the Telegram flow and the static news cards.
-  const API = location.protocol.startsWith('http') ? '' : null;
+  // GitHub Pages (zafar-school.uz, *.github.io) is static hosting: there is no /api, so use the Telegram flow there too.
+  const STATIC_HOST = /(^|\.)zafar-school\.uz$|\.github\.io$/.test(location.hostname);
+  const API = location.protocol.startsWith('http') && !STATIC_HOST ? '' : null;
 
   /* news from the server */
   const newsEl = document.getElementById('news');
@@ -314,6 +316,18 @@
       if (!d || !d.items || !d.items.length) return;
       newsEl.replaceChildren(...d.items.map((n,i) => newsCard(n, i === 0)));
     }).catch(() => {});
+  }
+
+  /* on phones show the first 4 news, the rest behind a button */
+  if (newsEl && matchMedia('(max-width:700px)').matches){
+    const extra = [...newsEl.children].slice(4);
+    if (extra.length){
+      extra.forEach(c => c.hidden = true);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn news-toggle';
+      b.textContent = (T.moreNews || 'Show more') + ' (' + extra.length + ')';
+      b.onclick = () => { extra.forEach(c => c.hidden = false); b.remove(); extra[0].querySelector('a,button')?.focus({preventScroll:true}); };
+      newsEl.after(b);
+    }
   }
 
   /* application form */

@@ -9,6 +9,13 @@
 <meta name="description" content="Zafar International School (ZIS) — Oltinko'l tumanidagi xususiy maktab. IT va ingliz tiliga ixtisoslashgan. Pre-School va 1–8-sinflar. Xalqaro ta'limga milliy yondashuv.">
 <meta property="og:title" content="Zafar International School">
 <meta property="og:description" content="Xalqaro ta'limga milliy yondashuv. IT + English. Pre-School va 1–8-sinflarga qabul ochiq.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zafar-school.uz/">
+<meta property="og:site_name" content="Zafar International School">
+<meta property="og:image" content="https://zafar-school.uz/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E3D38">
 <link rel="icon" href="assets/logo-256.jpg" type="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -404,6 +411,9 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .post.feature h3{font-size:26px}
 .post.hidden{display:none}
 .news-more{display:flex;justify-content:center;margin-top:32px}
+.news>[hidden]{display:none!important}
+.news-toggle{display:flex;margin:22px auto 0;background:var(--card);border-color:var(--line);color:var(--ink);width:100%;max-width:420px;justify-content:center}
+.news-toggle:hover{border-color:var(--ink)}
 
 /* lightbox */
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,1000px);max-height:92vh;margin:auto;overflow:visible}
@@ -550,6 +560,7 @@ dialog.vb::backdrop{background:rgba(4,22,20,.9)}
 .lang a{font-family:var(--mono);font-size:12.5px;font-weight:600;color:#CFE3DC;text-decoration:none;padding:6px 9px;border-radius:7px;line-height:1}
 .lang a:hover{color:#fff}
 .lang a[aria-current="page"]{background:var(--gold);color:var(--ink)}
+@media (max-width:1140px){.lang a{padding:12px 11px;font-size:13px}}
 @media (max-width:1140px){.nav .lang{margin-left:auto}}
 
 /* ---------- visit band ---------- */

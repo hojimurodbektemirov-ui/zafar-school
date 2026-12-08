@@ -74,6 +74,7 @@ DATA = {
             'ru': ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
             'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']},
  'more': {'uz': 'Batafsil', 'ru': 'Подробнее', 'en': 'Read more'},
+ 'moreNews': {'uz': "Yana yangiliklarni ko'rsatish", 'ru': 'Показать ещё новости', 'en': 'Show more news'},
  'form': {
   'uz': dict(note="Ariza matni nusxalanadi va @ZISaloqa Telegram chati ochiladi: uni u yerga joylab yuboring.",
              errParent="Ota-ona ismini kiriting.", errChild='Farzand ismini kiriting.', errPhone="Telefon raqamini to'liq kiriting: +998 XX XXX XX XX.",
