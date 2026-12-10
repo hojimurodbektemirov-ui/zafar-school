@@ -111,6 +111,12 @@
   const mustFind = (list, orig) => { const i = findIndex(list, orig); if (i < 0) throw new Gone("Bu yozuv boshqa oynada o'zgartirilgan yoki allaqachon o'chirilgan. Ro'yxat yangilandi — qaytadan urinib ko'ring."); return i; };
 
   /* ---------- pictures: resize in the browser before upload ---------- */
+  // WebP is ~30-40% lighter than JPEG; browsers that cannot encode it (older Safari) fall back to JPEG
+  function encodeCanvas(c, q) {
+    let dataUrl = c.toDataURL('image/webp', q), ext = 'webp';
+    if (!dataUrl.startsWith('data:image/webp')) { dataUrl = c.toDataURL('image/jpeg', q); ext = 'jpg'; }
+    return { dataUrl, b64: dataUrl.split(',')[1], ext };
+  }
   function processImage(file, mode) {
     return new Promise((resolve, reject) => {
       if (!file.type.startsWith('image/')) return reject(new Error('Faqat rasm fayl tanlang.'));
@@ -125,8 +131,7 @@
         const c = document.createElement('canvas'); c.width = W; c.height = H;
         const ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
         URL.revokeObjectURL(url);
-        const dataUrl = c.toDataURL('image/jpeg', 0.85);
-        resolve({ dataUrl, b64: dataUrl.split(',')[1] });
+        resolve(encodeCanvas(c, 0.82));
       };
       img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Rasmni ochib bo'lmadi. Boshqa rasm tanlang (JPG yoki PNG).")); };
       img.src = url;
@@ -161,7 +166,7 @@
       const files = [...input.files]; input.value = '';
       if (pics.length + files.length > max) errEl.textContent = `${max} tadan ko'p rasm bo'lmaydi, ortiqchasi olinmadi.`;
       for (const file of files.slice(0, Math.max(0, max - pics.length))) {
-        try { const r = await processImage(file, 'wide'); pics.push({ src: r.dataUrl, b64: r.b64 }); draw(); }
+        try { const r = await processImage(file, 'wide'); pics.push({ src: r.dataUrl, b64: r.b64, ext: r.ext }); draw(); }
         catch (e) { errEl.textContent = e.message; }
       }
     });
@@ -173,7 +178,7 @@
         const base = slug(name), uploads = [];
         const all = pics.map((p, i) => {
           if (p.path) return p.path;
-          p.path = `${prefix}/${base}-${i + 1}.jpg`; fresh[p.path] = p.src;
+          p.path = `${prefix}/${base}-${i + 1}.${p.ext || 'jpg'}`; fresh[p.path] = p.src;
           uploads.push({ path: `public/assets/${p.path}`, b64: p.b64 });
           return p.path;
         });
@@ -441,7 +446,7 @@
     try {
       const uploads = [];
       if (tImg) {
-        const name = `${slug(item.ism)}.jpg`;
+        const name = `${slug(item.ism)}.${tImg.ext || 'jpg'}`;
         uploads.push({ path: `public/assets/teachers/${name}`, b64: tImg.b64 });
         fresh['teachers/' + name] = tImg.dataUrl; item.rasm = name;
       }
@@ -524,14 +529,13 @@
       v.onerror = () => reject(new Error("Bu videoni brauzer ocha olmadi. MP4 (telefon kamerasi) formatidagi video tanlang."));
     });
   }
-  /** Grab a frame (as JPEG) to use as the cover picture. */
+  /** Grab a frame (WebP, or JPEG) to use as the cover picture. */
   async function grabFrame(v, at) {
     await new Promise((res) => { v.onseeked = res; v.currentTime = Math.min(Math.max(at, 0), Math.max(0, v.duration - 0.1)); });
     const k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
     const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
     c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-    const dataUrl = c.toDataURL('image/jpeg', 0.82);
-    return { dataUrl, b64: dataUrl.split(',')[1] };
+    return encodeCanvas(c, 0.8);
   }
   /** Re-encode in the browser to at most 720p / ~1.2 Mbit/s. Takes about as long as the video plays. */
   async function compressVideo(v, onProgress) {
@@ -650,7 +654,7 @@
       }
       const base = slug(item.sarlavha), uploads = [];
       if (vNew) { btn.textContent = 'Tayyorlanmoqda…'; item.video = `videos/${base}.${vNew.ext}`; uploads.push({ path: `public/assets/${item.video}`, b64: await blobToB64(vNew.blob) }); }
-      if (vPoster) { item.muqova = `videos/${base}.jpg`; fresh[item.muqova] = vPoster.dataUrl; uploads.push({ path: `public/assets/${item.muqova}`, b64: vPoster.b64 }); }
+      if (vPoster) { item.muqova = `videos/${base}.${vPoster.ext || 'jpg'}`; fresh[item.muqova] = vPoster.dataUrl; uploads.push({ path: `public/assets/${item.muqova}`, b64: vPoster.b64 }); }
       const orig = editingV; item.id = orig?.id || uid();
       await mutate('videos', (list) => {
         if (orig) list.splice(mustFind(list, orig), 1, item); else list.unshift(item);

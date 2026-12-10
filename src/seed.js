@@ -19,7 +19,7 @@ export function seedNews(db, cfg) {
   const ins = db.prepare(`INSERT OR IGNORE INTO news (title, body, image, link, source, tg_post_id, published, pinned, published_at)
                           VALUES (?, ?, ?, ?, 'seed', ?, 1, ?, ?)`);
   for (const [date, title, body, img, post, pinned] of NEWS) {
-    ins.run(title, body, `/assets/photos/${img}.jpg`, T + post, post, pinned, date);
+    ins.run(title, body, `/assets/photos/${img}.webp`, T + post, post, pinned, date);
   }
   setMeta(db, 'seeded_news', '1');
   return NEWS.length;

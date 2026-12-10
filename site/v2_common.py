@@ -57,37 +57,37 @@ QUOTE = "Bu boshlanishi. Xudo xohlasa, maktabimiz o'quvchilari endi dunyo olimpi
 
 PILLARS = [
     ('IT va informatika', "Kompyuter sinfida amaliy darslar: bola texnologiyadan foydalanibgina qolmay, uni o'zi yaratishni o'rganadi.",
-     ["Scratch va robototexnika", "Python va veb-sayt", "Sun'iy intellekt bilan loyihalar", "IC3 Digital Literacy sertifikati"], A + 'campus/it-xona.jpg'),
+     ["Scratch va robototexnika", "Python va veb-sayt", "Sun'iy intellekt bilan loyihalar", "IC3 Digital Literacy sertifikati"], A + 'campus/it-xona.webp'),
     ('Ingliz tili', "Ingliz tilini shunchaki o'rganmaydi, uni amalda ishlatadi. Pre-School'dan boshlab har kuni.",
-     ['IELTS 7.5 natijali instructor', 'Speaking va Listening klublari', 'SAT va AP imtihonlariga tayyorlov', "ADChTI bilan hamkorlik memorandumi"], A + 'campus/ingliz-darsi.jpg'),
+     ['IELTS 7.5 natijali instructor', 'Speaking va Listening klublari', 'SAT va AP imtihonlariga tayyorlov', "ADChTI bilan hamkorlik memorandumi"], A + 'campus/ingliz-darsi.webp'),
     ('Ildiz va tarbiya', "Dunyo tillarini o'rgatamiz, lekin ildizi ona tilida ekanini unutmaymiz.",
-     ['Ona tili, adabiyot va tarix', "Davlat dasturi to'liq", "Odob, mehr va mustaqil fikrlash", 'Rus tili barcha sinflarda'], A + 'campus/sinfxona.jpg'),
+     ['Ona tili, adabiyot va tarix', "Davlat dasturi to'liq", "Odob, mehr va mustaqil fikrlash", 'Rus tili barcha sinflarda'], A + 'campus/sinfxona.webp'),
 ]
 
 LEVELS = [
     {'key': 'pre', 'age': '6 yosh', 'grades': '0-sinf', 'name': 'Pre-School', 'grade': 'Pre-School (0-sinf)',
      'text': "Bir yilda bola 1-sinf davlat dasturini tugatadi va kuchli ingliz tili bilimiga ega bo'ladi.",
      'facts': ['18 bola guruhda', "Har kuni ingliz tili", "O'yin orqali mantiq va hisob"],
-     'entry': "Test yo'q: ota-ona va bola bilan psixologik suhbat.", 'img': A + 'campus/doska.jpg'},
+     'entry': "Test yo'q: ota-ona va bola bilan psixologik suhbat.", 'img': A + 'campus/doska.webp'},
     {'key': 'boshl', 'age': '7–10 yosh', 'grades': '1–4-sinflar', 'name': "Boshlang'ich ta'lim", 'grade': '1-sinf',
      'text': "Tayyor javob berilmaydi: bola o'zi izlanadi, o'zi topadi va amalda sinab ko'radi.",
      'facts': ['22 yillik tajribali ustozlar', 'Ingliz va rus tili barcha uchun', 'Kompyuter sinfi, sanʼat, gimnastika'],
-     'entry': "1-sinf: to'g'ridan-to'g'ri suhbat. 2–4-sinflar: akademik test (3 ta imkoniyat) va suhbat.", 'img': A + 'campus/sinfxona.jpg'},
+     'entry': "1-sinf: to'g'ridan-to'g'ri suhbat. 2–4-sinflar: akademik test (3 ta imkoniyat) va suhbat.", 'img': A + 'campus/sinfxona.webp'},
     {'key': 'yuqori', 'age': '11–14 yosh', 'grades': '5–8-sinflar', 'name': 'Yuqori sinflar', 'grade': '5-sinf',
      'text': "IT, matematika va ingliz tili chuqurlashtiriladi. Olimpiadalar, Zakovat, sayohatlar.",
      'facts': ["20%–100% grant chegirmasi", 'SAT va AP yo\'li', 'IRN olimpiadasiga tayyorgarlik'],
-     'entry': "Akademik test (3 ta imkoniyat) va psixologik suhbat. Grant uchun alohida tanlov.", 'img': A + 'campus/it-xona-2.jpg'},
+     'entry': "Akademik test (3 ta imkoniyat) va psixologik suhbat. Grant uchun alohida tanlov.", 'img': A + 'campus/it-xona-2.webp'},
 ]
 
 WINS = [
     ('olimp', 'TOP-10', "IRN imtihonida respublika bo'yicha 4-o'rin",
-     "IRON olimpiadasi tashkilotchilari maktabga tashrif buyurib, g'oliblarni shaxsan taqdirladi va maktabga maxsus sovrin topshirdi.", 'noyabr 2026', A + 'photos/irn-sovrin.jpg'),
-    ('grant', '12', "grant g'olibi", "Bosh grant: 8-sinf o'quvchisi, 85,61 ball, o'qish butunlay bepul.", 'ZIS Iqtidor Granti', A + 'campus/sertifikatlar.jpg'),
+     "IRON olimpiadasi tashkilotchilari maktabga tashrif buyurib, g'oliblarni shaxsan taqdirladi va maktabga maxsus sovrin topshirdi.", 'noyabr 2026', A + 'photos/irn-sovrin.webp'),
+    ('grant', '12', "grant g'olibi", "Bosh grant: 8-sinf o'quvchisi, 85,61 ball, o'qish butunlay bepul.", 'ZIS Iqtidor Granti', A + 'campus/sertifikatlar.webp'),
     ('grant', '284', 'nomzod test topshirdi', "\"ZIS Iqtidor Granti\"ga 400 dan ortiq o'quvchi ro'yxatdan o'tdi.", 'ZIS Iqtidor Granti', ''),
-    ('olimp', '50+', "o'quvchi IRN olimpiadasida", "Olimpiada uchun barcha adabiyotlar olib kelinib, maxsus tayyorgarlik o'tkazildi.", 'oktabr 2026', A + 'photos/olimpiada-jamoa.jpg'),
+    ('olimp', '50+', "o'quvchi IRN olimpiadasida", "Olimpiada uchun barcha adabiyotlar olib kelinib, maxsus tayyorgarlik o'tkazildi.", 'oktabr 2026', A + 'photos/olimpiada-jamoa.webp'),
     ('hamkor', 'ADChTI', 'hamkorlik memorandumi', "Andijon davlat chet tillari instituti bilan ingliz tili ta'limi sifatini oshirish bo'yicha rasmiy hamkorlik.", 'hamkorlik', ''),
     ('hamkor', '🇨🇦', 'Kanadalik professor', "Mr. Louis Schilder o'quvchilar bilan ingliz tilida erkin suhbat qurdi.", 'mehmon', ''),
-    ('olimp', '3-o\'rin', 'Xalqaro gimnastika', "Samarqanddagi musobaqada 1-sinf o'quvchimiz 3-o'rinni egalladi.", 'sport', A + 'photos/gimnastika.jpg'),
+    ('olimp', '3-o\'rin', 'Xalqaro gimnastika', "Samarqanddagi musobaqada 1-sinf o'quvchimiz 3-o'rinni egalladi.", 'sport', A + 'photos/gimnastika.webp'),
 ]
 WIN_TABS = [('all', 'Barchasi'), ('olimp', 'Olimpiada va sport'), ('grant', 'Grant'), ('hamkor', 'Hamkorlik')]
 
