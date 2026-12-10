@@ -290,6 +290,9 @@
   // GitHub Pages (zafar-school.uz, *.github.io) is static hosting: there is no /api, so use the Telegram flow there too.
   const STATIC_HOST = /(^|\.)zafar-school\.uz$|\.github\.io$/.test(location.hostname);
   const API = location.protocol.startsWith('http') && !STATIC_HOST ? '' : null;
+  // On static hosting, applications go to the small Telegram endpoint (worker/) when sozlamalar.json sets "ariza.url".
+  const ARIZA = document.querySelector('meta[name="zis-ariza"]')?.content || '';
+  const ENDPOINT = API !== null ? API + '/api/applications' : (ARIZA || null);
 
   /* news from the server */
   const newsEl = document.getElementById('news');
@@ -333,7 +336,7 @@
   /* application form */
   const form = document.getElementById('apply'), ok = document.getElementById('ok'), btn = document.getElementById('applyBtn');
   const F = T.form;
-  if (API === null) document.getElementById('formNote').textContent = F.note;
+  if (ENDPOINT === null) document.getElementById('formNote').textContent = F.note;
   const showMsg = (text, isErr) => { ok.textContent = text; ok.classList.toggle('error', !!isErr); ok.classList.add('show'); };
   const setErrors = (errs) => form.querySelectorAll('.err').forEach(el => {
     const msg = errs[el.dataset.for] || ''; el.textContent = msg; el.closest('.field').classList.toggle('invalid', !!msg);
@@ -362,16 +365,16 @@
     const f = new FormData(form);
     const errs = localCheck(f); setErrors(errs);
     if (Object.keys(errs).length){ ok.classList.remove('show'); form.querySelector('.field.invalid input')?.focus(); return; }
-    if (API === null) return telegramFallback(f);
+    if (ENDPOINT === null) return telegramFallback(f);
     btn.disabled = true; btn.textContent = F.sending;
     try {
-      const res = await fetch(API + '/api/applications', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(Object.fromEntries(f)) });
+      const res = await fetch(ENDPOINT, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({...Object.fromEntries(f), lang: LANG}) });
       const data = await res.json().catch(() => ({}));
       if (res.ok){
         form.reset(); setErrors({});
         showMsg(F.ok.replace('{id}', data.id ? ' (№ ' + data.id + ')' : ''));
-      } else if ([404, 405, 501].includes(res.status)){
-        await telegramFallback(f); // static hosting (e.g. GitHub Pages): no API server
+      } else if ([403, 404, 405, 501].includes(res.status) || res.status >= 500){
+        await telegramFallback(f); // no API server, or the endpoint could not deliver: never lose the application
       } else if (res.status === 400 && data.fields){ const loc={}; for (const k of Object.keys(data.fields)) loc[k] = {parent:F.errParent, child:F.errChild, phone:F.errPhone}[k] || data.fields[k]; setErrors(loc); showMsg(F.check, true); }
       else showMsg(LANG==='uz' && data.error ? data.error : F.err, true);
     } catch (_){

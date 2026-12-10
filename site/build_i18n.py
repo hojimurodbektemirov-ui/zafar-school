@@ -20,6 +20,28 @@ PAGES = {'uz': 'index.html', 'ru': 'ru.html', 'en': 'en.html'}
 LOCALE = {'uz': 'uz_UZ', 'ru': 'ru_RU', 'en': 'en_US'}
 SITE = 'https://zafar-school.uz/'
 
+def ariza_url():
+    """Qabul formasi endpointi (Cloudflare Worker): sozlamalar.json -> "ariza": {"url": "https://..."}.
+    Bo'sh bo'lsa forma eski usulda ishlaydi (matn nusxalanadi va Telegram ochiladi)."""
+    try:
+        cfg = json.load(open(os.path.join(ROOT, 'sozlamalar.json'), encoding='utf-8'))
+    except FileNotFoundError:
+        return ''
+    u = str((cfg.get('ariza') or {}).get('url') or '').strip()
+    if u and not re.fullmatch(r'https://[a-z0-9.-]+(?::\d+)?(?:/[A-Za-z0-9._~/-]*)?', u):
+        raise SystemExit(f'\n❌ sozlamalar.json: "ariza.url" noto\'g\'ri ({u[:60]}). https:// bilan boshlanadigan manzil yozing yoki bo\'sh qoldiring.\n')
+    return u
+
+def wire_ariza(soup):
+    u = ariza_url()
+    if not u:
+        return
+    origin = re.match(r'https://[^/]+', u).group(0)
+    csp = soup.find('meta', attrs={'http-equiv': 'Content-Security-Policy'})
+    assert "connect-src 'self'" in csp['content'], 'CSP: connect-src topilmadi'
+    csp['content'] = csp['content'].replace("connect-src 'self'", f"connect-src 'self' {origin}", 1)
+    soup.head.append(soup.new_tag('meta', attrs={'name': 'zis-ariza', 'content': u}))
+
 def url(page):
     return SITE + ('' if page == 'index.html' else page)
 
@@ -95,6 +117,7 @@ def translate(lang, tr):
     for a in soup.select('#lang a'):
         if a.get('hreflang') == lang:
             a['aria-current'] = 'page'
+    wire_ariza(soup)
     site_js = soup.find('script', src='js/site.js')
     site_js.insert_before(soup.new_tag('script', src=f'js/t.{lang}.js?v={ver(f"t.{lang}.js")}', defer=None))
     site_js.insert_before('\n')
