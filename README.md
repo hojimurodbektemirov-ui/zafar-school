@@ -64,6 +64,12 @@ va havolalar o'zgarmaydi; istisnolar ro'yxati `site/i18n_core.py` dagi `KEEP` to
    ```
 5. Serverni qayta ishga tushiring. Admin panel → **Sozlamalar** → **Test xabar yuborish**.
 
+## Saytdagi forma arizalarini Telegram'ga yuborish (GitHub Pages uchun)
+
+GitHub Pages'da backend ishlamaydi, shuning uchun forma arizalarni kichik Cloudflare Worker orqali
+to'g'ridan-to'g'ri qabul bo'limi guruhiga yuboradi. Joylash: [`worker/README.md`](worker/README.md).
+Ulash uchun `sozlamalar.json` → `"ariza": {"url": "..."}` ni to'ldirish kifoya.
+
 ## Serverga joylash (hosting)
 
 ### Variant A: Docker (tavsiya)
