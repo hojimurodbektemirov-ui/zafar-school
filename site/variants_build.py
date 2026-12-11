@@ -51,9 +51,9 @@ PILLARS = [
 ]
 STATS = [('TOP-10', "IRN imtihonida respublika bo'yicha 4-o'rin"), ('100 mln', "so'mlik «ZIS Iqtidor Granti» fondi"),
          ('12', 'grant g\'olibi, bosh grant — o\'qish bepul'), ('50+', "o'quvchi IRN olimpiadasida")]
-LEVELS = [('6 yosh · 0-sinf', 'Pre-School', "Bir yilda bola 1-sinf davlat dasturini tugatadi va kuchli ingliz tili bilimiga ega bo'ladi.", '18 bola guruhda', A + 'photos/preschool-04.jpg'),
-          ('1–4-sinflar', "Boshlang'ich ta'lim", "Tayyor javob berilmaydi: bola o'zi izlanadi, o'zi topadi va amalda sinab ko'radi.", '22 yillik tajribali ustozlar', A + 'campus/sinfxona.jpg'),
-          ('5–8-sinflar', 'Yuqori sinflar', "IT, matematika va ingliz tili chuqurlashtiriladi. Olimpiadalar, Zakovat, sayohatlar.", "20%–100% grant chegirmasi", A + 'campus/it-xona.jpg')]
+LEVELS = [('6 yosh · 0-sinf', 'Pre-School', "Bir yilda bola 1-sinf davlat dasturini tugatadi va kuchli ingliz tili bilimiga ega bo'ladi.", '18 bola guruhda', A + 'photos/preschool-04.webp'),
+          ('1–4-sinflar', "Boshlang'ich ta'lim", "Tayyor javob berilmaydi: bola o'zi izlanadi, o'zi topadi va amalda sinab ko'radi.", '22 yillik tajribali ustozlar', A + 'campus/sinfxona.webp'),
+          ('5–8-sinflar', 'Yuqori sinflar', "IT, matematika va ingliz tili chuqurlashtiriladi. Olimpiadalar, Zakovat, sayohatlar.", "20%–100% grant chegirmasi", A + 'campus/it-xona.webp')]
 DAY = [('08:25', 'Nonushta', 'Maktabda issiq nonushta'), ('08:30', 'Darslar', "Interfaol metodlar, o'yinli ta'lim"), ('IT', 'Kompyuter sinfi', 'Mantiq, algoritm, loyiha'),
        ('Tush', 'Tushlik', 'Muvozanatli, foydali taomlar'), ('EN', 'English time', 'Speaking, listening, real muloqot'), ('16:00', 'Uyga', 'Avtobus yoki ota-ona bilan')]
 PERKS = [('🚌', 'Maktab avtobusi', 'Konditsionerli, har bola alohida o\'rinda'), ('🍲', '3 mahal ovqat', 'Nonushta, tushlik va snack'),
@@ -220,14 +220,14 @@ footer{background:#0B1628;color:#93A0B5;font-size:14px;padding:30px 0}footer .wr
  <h1>Farzandingiz kod tilida ham, <i>English</i>da ham gapiradi.</h1>
  <p class="lead">Zafar International School — xalqaro ta'lim, milliy qadriyatlar asosida. Pre-School va 1–8-sinflar.</p>
  <div class="cta"><a class="btn solid" href="#qabul">Qabul tartibi</a><a class="btn line" href="{PHONE_T}">{PHONE}</a></div></div>
- <div class="collage"><img class="c1" src="{A}campus/oquvchilar.jpg" alt=""><img class="c2" src="{A}campus/ingliz-darsi.jpg" alt=""><img class="c3" src="{A}campus/it-xona-2.jpg" alt="">
+ <div class="collage"><img class="c1" src="{A}campus/oquvchilar.webp" alt=""><img class="c2" src="{A}campus/ingliz-darsi.webp" alt=""><img class="c3" src="{A}campus/it-xona-2.webp" alt="">
  <div class="seal"><span><b>TOP-10</b>IRN · respublika</span></div></div>
 </div></section>
 
 <div class="stats"><div class="wrap">{''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in STATS)}</div></div>
 
 <section class="letter"><div class="wrap">
- <figure><img src="{A}founder/tv-speech.jpg" alt="Zafar Ne'matov" style="aspect-ratio:4/5"><figcaption>O'zbekiston 24 efiridan · Nyu-York, 24.09.2025</figcaption></figure>
+ <figure><img src="{A}founder/tv-speech.webp" alt="Zafar Ne'matov" style="aspect-ratio:4/5"><figcaption>O'zbekiston 24 efiridan · Nyu-York, 24.09.2025</figcaption></figure>
  <div><p class="kicker">Asoschi so'zi</p><h2>Har bir bola dunyo darajasidagi imkoniyatga loyiq.</h2>
  <blockquote>{QUOTE}</blockquote>
  <p class="sign">Zafar Ne'matov<small>Tadbirkor · Zafar International School asoschisi</small></p>
@@ -243,9 +243,9 @@ footer{background:#0B1628;color:#93A0B5;font-size:14px;padding:30px 0}footer .wr
 
 <section id="sat-it"><div class="wrap"><p class="kicker">Xalqaro dasturlar</p><h2>SAT, AP va IT: dunyo universitetlariga yo'l</h2>
 <div class="feature"><div><p class="kicker">SAT · AP</p><div class="big">800/800</div><h3>SAT Math mutaxassisi bilan</h3>
-<p>Baxriddin Davlatmurodov: 100 o'quvchini SAT Math'da 700+ natijaga olib chiqqan, 200+ o'quvchining universitetlarga kirishiga yordam bergan.</p></div><img src="{A}photos/expert-bd.jpg" alt="" loading="lazy"></div>
+<p>Baxriddin Davlatmurodov: 100 o'quvchini SAT Math'da 700+ natijaga olib chiqqan, 200+ o'quvchining universitetlarga kirishiga yordam bergan.</p></div><img src="{A}photos/expert-bd.webp" alt="" loading="lazy"></div>
 <div class="feature rev"><div><p class="kicker">IT yo'nalishi</p><div class="big">50+</div><h3>Kelajak kasblarini bugun o'rganamiz</h3>
-<p>Xojimurod Bektemirov: 6 yillik tajriba, "One Million Prompters" TOP-100 da 6-o'rin, ASTRUM va IC3 sertifikatlari. Scratch'dan sun'iy intellektgacha.</p></div><img src="{A}photos/xojimurod.jpg" alt="" loading="lazy" style="object-position:50% 15%"></div>
+<p>Xojimurod Bektemirov: 6 yillik tajriba, "One Million Prompters" TOP-100 da 6-o'rin, ASTRUM va IC3 sertifikatlari. Scratch'dan sun'iy intellektgacha.</p></div><img src="{A}photos/xojimurod.webp" alt="" loading="lazy" style="object-position:50% 15%"></div>
 </div></section>
 
 <section id="ustozlar" style="background:var(--paper)"><div class="wrap"><p class="kicker">Pedagogik jamoa</p><h2>Kuchli ustozlar, kuchli kelajak</h2><div class="tg">{teachers}</div></div></section>
@@ -332,17 +332,17 @@ footer{padding:40px 0 70px;color:var(--muted);font-size:14px;text-align:center}
  <div class="t s7 lime" style="padding:40px"><span class="chip">2026–2027: qabul ochiq</span><h1>Farzandingiz <em>kod tilida</em> ham, English'da ham gapiradi.</h1>
  <p>IT va ingliz tiliga ixtisoslashgan xususiy maktab. Pre-School va 1–8-sinflar, Oltinko'l.</p>
  <a class="pill" href="#qabul">Qabul tartibi</a> <a class="pill light" href="{PHONE_T}">📞 {PHONE}</a></div>
- <div class="t s5 photo" style="min-height:420px"><video src="{A}videos/ochilish.mp4" poster="{A}videos/ochilish.jpg" autoplay muted loop playsinline></video><span class="lbl">▶ Maktab ochilishi</span></div>
+ <div class="t s5 photo" style="min-height:420px"><video src="{A}videos/ochilish.mp4" poster="{A}videos/ochilish.webp" autoplay muted loop playsinline></video><span class="lbl">▶ Maktab ochilishi</span></div>
  <div class="t s3 dark"><div class="big">TOP-10</div><p class="sub">IRN imtihoni · respublikada 4-o'rin</p></div>
  <div class="t s3 sky"><div class="big">100 mln</div><p class="sub">so'mlik grant fondi</p></div>
  <div class="t s3 peach"><div class="big">6–18</div><p class="sub">yosh · Pre-School'dan 8-sinfgacha</p></div>
- <div class="t s3 photo" style="min-height:170px"><img src="{A}campus/it-xona.jpg" alt=""><span class="lbl">💻 IT xona</span></div>
+ <div class="t s3 photo" style="min-height:170px"><img src="{A}campus/it-xona.webp" alt=""><span class="lbl">💻 IT xona</span></div>
 </div></section>
 
 <section><div class="wrap grid">
  <div class="t s12 founder-t lilac"><div><span class="chip">Asoschimiz</span><h2 style="margin:10px 0 0">Zafar Ne'matov</h2><p class="sub">Tadbirkor · Zafar International School asoschisi</p>
  <q>{QUOTE}</q><span class="chip">📺 O'zbekiston 24 efirida</span><span class="chip">🇺🇸 Nyu-York · 2025</span><span class="chip">🤝 Vatandoshlar biznes marafoni</span></div>
- <img src="{A}founder/tv-speech.jpg" alt="Zafar Ne'matov"></div>
+ <img src="{A}founder/tv-speech.webp" alt="Zafar Ne'matov"></div>
 </div></section>
 
 <section id="yonalish"><div class="wrap"><h2>Uch ustun. Bitta kelajak.</h2><div class="grid">
@@ -457,7 +457,7 @@ footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center;border
     panels = ''.join(f'<article class="panel"><img src="{img}" alt="" loading="lazy"><span class="n">{n}</span><div><p class="k">{a}</p><h3>{t}</h3><p>{d}</p></div></article>'
                      for n, (a, t, d, f, img) in zip(['01', '02', '03'], LEVELS))
     pillars = ''.join(f'<article class="panel"><img src="{img}" alt="" loading="lazy"><span class="n">{n}</span><div><h3>{t}</h3><p>{d}</p></div></article>'
-                      for (n, t, d, li), img in zip(PILLARS, [A + 'campus/it-xona-2.jpg', A + 'campus/ingliz-darsi.jpg', A + 'campus/bayroq.jpg']))
+                      for (n, t, d, li), img in zip(PILLARS, [A + 'campus/it-xona-2.webp', A + 'campus/ingliz-darsi.webp', A + 'campus/bayroq.webp']))
     teachers = ''.join(f'<article class="tcard"><img src="{tphoto(t)}" alt="{e(t["ism"])}" loading="lazy"><div><b>{e(t["uz"]["yutuq"])}</b><h3>{e(t["ism"])}</h3><small>{e(t["uz"]["lavozim"])}</small></div></article>' for t in TEACHERS)
     mosaic = ''.join(f'<img src="{A}{e(photos(g)[0])}" alt="" loading="lazy">' for g in GALLERY[:8])
     news = ''.join(f'<a href="{e(n.get("havola") or TG)}" target="_blank" rel="noopener"><time>{dt(n["sana"])}</time><h3>{e(n["sarlavha"])}</h3>' +
@@ -467,7 +467,7 @@ footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center;border
 <header><div class="wrap"><a class="logo" href="#">ZAFAR</a><nav class="navlinks" id="nav">{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}</nav>
 <a class="cta" href="#qabul">Ariza</a><button class="menu-btn" data-menu="nav">Menyu</button></div></header>
 
-<section class="hero"><video src="{A}videos/ochilish.mp4" poster="{A}videos/ochilish.jpg" autoplay muted loop playsinline></video>
+<section class="hero"><video src="{A}videos/ochilish.mp4" poster="{A}videos/ochilish.webp" autoplay muted loop playsinline></video>
 <div class="wrap"><p class="k">Zafar International School · Oltinko'l</p>
 <h1 class="d">Kod tilida.<br><span>English</span>da.<br>O'zbekcha qalb bilan.</h1>
 <p>IT va ingliz tiliga ixtisoslashgan xususiy maktab. Pre-School va 1–8-sinflar. 2026–2027 o'quv yiliga qabul ochiq.</p>
@@ -476,7 +476,7 @@ footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center;border
 <div class="marquee"><div>{words} {words}</div></div>
 
 <section><div class="wrap chapter">
- <div class="frame"><img src="{A}founder/tv-speech.jpg" alt="Zafar Ne'matov"><span>● EFIRDAN · NYU-YORK</span></div>
+ <div class="frame"><img src="{A}founder/tv-speech.webp" alt="Zafar Ne'matov"><span>● EFIRDAN · NYU-YORK</span></div>
  <div><p class="k">1-bob · Asoschi</p><h2 class="d" style="font-size:clamp(46px,6vw,96px)">Zafar<br>Ne'matov</h2><q>{QUOTE}</q><p style="color:var(--muted)">Tadbirkor, Zafar International School asoschisi. O'zbekiston 24 efirida, Vatandoshlar xalqaro biznes marafonida, Nyu-York, 2025.</p></div>
 </div></section>
 
@@ -486,8 +486,8 @@ footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center;border
 <section id="yonalish" style="padding-top:0"><div class="wrap"><p class="k">3-bob · Yo'nalishlar</p><h2 class="d" style="margin-bottom:36px">Uch ustun</h2></div><div class="hscroll">{pillars}{panels}</div></section>
 
 <section id="sat-it" style="padding-top:0"><div class="wrap"><p class="k">4-bob · Xalqaro dasturlar</p><h2 class="d">SAT · AP · IT</h2>
-<div class="duo"><article><img src="{A}photos/expert-bd.jpg" alt=""><div><b>800/800</b><h3>SAT Math</h3><p>Baxriddin Davlatmurodov · 100 o'quvchi 700+ natijada</p></div></article>
-<article><img src="{A}photos/xojimurod.jpg" alt=""><div><b>50+</b><h3>IT loyihalar</h3><p>Xojimurod Bektemirov · One Million Prompters · 6-o'rin</p></div></article></div></div></section>
+<div class="duo"><article><img src="{A}photos/expert-bd.webp" alt=""><div><b>800/800</b><h3>SAT Math</h3><p>Baxriddin Davlatmurodov · 100 o'quvchi 700+ natijada</p></div></article>
+<article><img src="{A}photos/xojimurod.webp" alt=""><div><b>50+</b><h3>IT loyihalar</h3><p>Xojimurod Bektemirov · One Million Prompters · 6-o'rin</p></div></article></div></div></section>
 
 <section id="ustozlar" style="padding-top:0"><div class="wrap"><p class="k">5-bob · Ustozlar</p><h2 class="d" style="margin-bottom:36px">Kuchli ustozlar</h2></div><div class="hscroll">{teachers}</div></section>
 
@@ -501,7 +501,7 @@ footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center;border
 <div class="steps">{''.join(f'<div><b>0{i}</b><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(STEPS, 1))}</div>
 <p style="margin-top:40px;font-size:20px;max-width:760px"><span style="color:var(--acc);font:400 44px var(--d)">100 MLN</span> so'mlik «ZIS Iqtidor Granti» — o'rin uchun emas, ball uchun. 5–8-sinflar uchun 20%–100% chegirma.</p></div></section>
 
-<section class="end" id="aloqa"><img src="{A}campus/kirish.jpg" alt=""><div class="wrap"><p class="k">Final · Aloqa</p><h2 class="d">Kelib, o'z ko'zingiz bilan ko'ring</h2>
+<section class="end" id="aloqa"><img src="{A}campus/kirish.webp" alt=""><div class="wrap"><p class="k">Final · Aloqa</p><h2 class="d">Kelib, o'z ko'zingiz bilan ko'ring</h2>
 <a class="tel" href="{PHONE_T}">{PHONE}</a><p style="color:#D4DED9">{ADDR}</p><p style="margin-top:22px"><a class="cta" href="https://t.me/ZISaloqa">Telegram @ZISaloqa</a> <a class="cta ghost" href="{IG}">Instagram</a></p></div></section>
 <footer>© 2026 ZIS. All rights reserved. · Developed by Master Xojimurod</footer>
 '''

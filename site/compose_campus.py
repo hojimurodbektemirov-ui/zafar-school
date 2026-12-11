@@ -51,7 +51,7 @@ wins=''.join(f'<div class="win"><b>{b}</b><div>{h}{p}</div></div>' for b,h,p in 
 also=''.join(f'<div>{tile(i).h3}{tile(i).p}</div>' for i in (3,4,5))
 # focus texts from old pillars
 pil=take('.pillars > article',True)
-imgs=['assets/campus/it-xona-2.jpg','assets/campus/ingliz-darsi.jpg','assets/campus/bayroq.jpg']
+imgs=['assets/campus/it-xona-2.webp','assets/campus/ingliz-darsi.webp','assets/campus/bayroq.webp']
 alts=["Kompyuter sinfidagi IT darsi","Ingliz tili darsi","Davlat bayrog'i kuni"]
 focus=''
 for a,img,alt in zip(pil,imgs,alts):
@@ -94,7 +94,7 @@ html=f'''<!doctype html>
 </header>
 
 <section class="hero" id="top">
-  <img class="hero-bg" src="assets/campus/sertifikatlar.jpg" alt="ZIS o'quvchilari sertifikatlarini ko'tarib turibdi">
+  <img class="hero-bg" src="assets/campus/sertifikatlar.webp" alt="ZIS o'quvchilari sertifikatlarini ko'tarib turibdi">
   <div class="wrap">
     <div>
       <p class="hero-tag">2026–2027 o'quv yili: qabul ochiq</p>
@@ -118,22 +118,22 @@ html=f'''<!doctype html>
 <section id="kun" style="padding-bottom:80px">
   <div class="wrap sec-head"><h2>ZIS'da bir kun</h2><p class="lede">Nonushtadan uyga ketguncha: har bir soat o'ylangan. Lentani yon tomonga suring.</p></div>
   <div class="strip">
-    <figure class="moment"><img src="assets/campus/kirish.jpg" alt="" loading="lazy"><figcaption><time>08:25</time><span>Kutib olish va nonushta</span></figcaption></figure>
-    <figure class="moment"><img src="assets/campus/doska.jpg" alt="" loading="lazy"><figcaption><time>08:30</time><span>Interaktiv darslar boshlanadi</span></figcaption></figure>
-    <figure class="moment"><img src="assets/campus/it-xona.jpg" alt="" loading="lazy"><figcaption><time>IT</time><span>Kompyuter sinfi: mantiq va loyihalar</span></figcaption></figure>
-    <figure class="moment"><img src="assets/campus/ingliz-darsi.jpg" alt="" loading="lazy"><figcaption><time>EN</time><span>Ingliz tili: speaking va listening</span></figcaption></figure>
-    <figure class="moment"><img src="assets/campus/tushlik.jpg" alt="" loading="lazy"><figcaption><time>Tush</time><span>Muvozanatli issiq tushlik</span></figcaption></figure>
-    <figure class="moment"><img src="assets/campus/sayohat.jpg" alt="" loading="lazy"><figcaption><time>Shanba</time><span>Sayohatlar, olimpiadalar va tadbirlar</span></figcaption></figure>
-    <figure class="moment"><img src="assets/campus/ochilish.jpg" alt="" loading="lazy"><figcaption><time>16:00</time><span>Afternoon snack va uyga</span></figcaption></figure>
+    <figure class="moment"><img src="assets/campus/kirish.webp" alt="" loading="lazy"><figcaption><time>08:25</time><span>Kutib olish va nonushta</span></figcaption></figure>
+    <figure class="moment"><img src="assets/campus/doska.webp" alt="" loading="lazy"><figcaption><time>08:30</time><span>Interaktiv darslar boshlanadi</span></figcaption></figure>
+    <figure class="moment"><img src="assets/campus/it-xona.webp" alt="" loading="lazy"><figcaption><time>IT</time><span>Kompyuter sinfi: mantiq va loyihalar</span></figcaption></figure>
+    <figure class="moment"><img src="assets/campus/ingliz-darsi.webp" alt="" loading="lazy"><figcaption><time>EN</time><span>Ingliz tili: speaking va listening</span></figcaption></figure>
+    <figure class="moment"><img src="assets/campus/tushlik.webp" alt="" loading="lazy"><figcaption><time>Tush</time><span>Muvozanatli issiq tushlik</span></figcaption></figure>
+    <figure class="moment"><img src="assets/campus/sayohat.webp" alt="" loading="lazy"><figcaption><time>Shanba</time><span>Sayohatlar, olimpiadalar va tadbirlar</span></figcaption></figure>
+    <figure class="moment"><img src="assets/campus/ochilish.webp" alt="" loading="lazy"><figcaption><time>16:00</time><span>Afternoon snack va uyga</span></figcaption></figure>
   </div>
 </section>
 
 <section id="talim" style="padding-top:30px">
   <div class="wrap">
     <div class="sec-head"><h2>Poydevordan yuqori sinflargacha</h2></div>
-    <div class="split"><div class="pic"><img src="assets/campus/oquvchilar.jpg" alt="Pre-School o'quvchilari" loading="lazy"></div><div><span class="age">6 yosh</span><h3>Pre-School: poydevor yili</h3><p>Bir yilda bola 1-sinf davlat dasturini tugatadi va kuchli ingliz tili bilimiga ega bo'ladi. Guruhda 18 nafardan ortiq bola bo'lmaydi.</p></div></div>
-    <div class="split"><div class="pic"><img src="assets/campus/sinfxona.jpg" alt="Boshlang'ich sinf darsi" loading="lazy"></div><div><span class="age">1–4-sinflar</span><h3>Tushunib o'qiydigan bolalar</h3><p>Tayyor javob berilmaydi: bola o'zi izlanadi va amalda sinab ko'radi. 22 yillik tajribali ustozlar har bir bolaning sur'atiga moslashadi.</p></div></div>
-    <div class="split"><div class="pic"><img src="assets/campus/it-xona-2.jpg" alt="Yuqori sinf IT darsi" loading="lazy"></div><div><span class="age">5–8-sinflar</span><h3>IT, matematika va olimpiadalar</h3><p>Chuqurlashtirilgan IT, matematika va ingliz tili. 50 dan ortiq o'quvchi IRN olimpiadasida qatnashdi, 12 nafari iqtidor grantini yutdi.</p></div></div>
+    <div class="split"><div class="pic"><img src="assets/campus/oquvchilar.webp" alt="Pre-School o'quvchilari" loading="lazy"></div><div><span class="age">6 yosh</span><h3>Pre-School: poydevor yili</h3><p>Bir yilda bola 1-sinf davlat dasturini tugatadi va kuchli ingliz tili bilimiga ega bo'ladi. Guruhda 18 nafardan ortiq bola bo'lmaydi.</p></div></div>
+    <div class="split"><div class="pic"><img src="assets/campus/sinfxona.webp" alt="Boshlang'ich sinf darsi" loading="lazy"></div><div><span class="age">1–4-sinflar</span><h3>Tushunib o'qiydigan bolalar</h3><p>Tayyor javob berilmaydi: bola o'zi izlanadi va amalda sinab ko'radi. 22 yillik tajribali ustozlar har bir bolaning sur'atiga moslashadi.</p></div></div>
+    <div class="split"><div class="pic"><img src="assets/campus/it-xona-2.webp" alt="Yuqori sinf IT darsi" loading="lazy"></div><div><span class="age">5–8-sinflar</span><h3>IT, matematika va olimpiadalar</h3><p>Chuqurlashtirilgan IT, matematika va ingliz tili. 50 dan ortiq o'quvchi IRN olimpiadasida qatnashdi, 12 nafari iqtidor grantini yutdi.</p></div></div>
   </div>
 </section>
 
@@ -155,7 +155,7 @@ html=f'''<!doctype html>
 
 <section id="yutuqlar">
   <div class="wrap wins">
-    <div class="wins-photo"><img src="assets/photos/olimpiada-jamoa.jpg" alt="IRN olimpiadasi jamoasi" loading="lazy"></div>
+    <div class="wins-photo"><img src="assets/photos/olimpiada-jamoa.webp" alt="IRN olimpiadasi jamoasi" loading="lazy"></div>
     <div>
       {wins_h}{wins_p}
       <div style="margin-top:32px">{wins}</div>
@@ -212,7 +212,7 @@ html=f'''<!doctype html>
 </section>
 
 <section class="contact" id="aloqa">
-  <img src="assets/campus/bayroq.jpg" alt="" loading="lazy">
+  <img src="assets/campus/bayroq.webp" alt="" loading="lazy">
   <div class="wrap">
     <div>{c_h}{c_p}{info}</div>
     {form}

@@ -264,7 +264,7 @@ footer{background:#081F1C;color:#B9D3CB;padding:80px 0 30px;font-size:15px}
 <button class="burger" type="button" data-menu-btn aria-controls="nav" aria-expanded="false" aria-label="Menyu">{ic('menu')}</button>
 </div></header>
 <main id="main">
-<section class="hero"><img src="{A}campus/sertifikatlar.jpg" alt="ZIS o'quvchilari sertifikatlari bilan" fetchpriority="high">
+<section class="hero"><img src="{A}campus/sertifikatlar.webp" alt="ZIS o'quvchilari sertifikatlari bilan" fetchpriority="high">
 <div class="w"><p class="kick">Oltinko'l · Andijon viloyati</p><h1>Xalqaro ta'lim, <em>milliy</em> ildiz.</h1>
 <p>IT va ingliz tiliga ixtisoslashgan xususiy maktab. Pre-School va 1–8-sinflar. Davlat dasturi to'liq, ustiga dunyo bilan erkin muloqot.</p></div></section>
 <div class="band"><div class="w">
@@ -277,7 +277,7 @@ footer{background:#081F1C;color:#B9D3CB;padding:80px 0 30px;font-size:15px}
 <div class="rv"><b data-count="12">12</b><span class="l">grant g'olibi, bosh grant — o'qish bepul</span></div>
 <div class="rv"><b data-count="50" data-suffix="+">50+</b><span class="l">o'quvchi IRN olimpiadasida</span></div></div></div>
 <section class="welcome" id="asoschi"><div class="w">
-<figure class="rv"><img src="{A}founder/nyc.jpg" alt="Zafar Ne'matov" loading="lazy"><figcaption>Zafar Ne'matov · Nyu-York, 2025</figcaption></figure>
+<figure class="rv"><img src="{A}founder/nyc.webp" alt="Zafar Ne'matov" loading="lazy"><figcaption>Zafar Ne'matov · Nyu-York, 2025</figcaption></figure>
 <div class="body rv"><p class="kick">Asoschi so'zi</p><blockquote>“{e(QUOTE)}”</blockquote>
 <p>Zafar International School 2026-yil sentyabrda eshiklarini ochdi. Birinchi oylarning o'zidayoq o'quvchilarimiz respublika olimpiadasida TOP-10 ga kirdi, 12 nafar bola grant yutdi.</p>
 <p>Maqsadimiz: bola dunyo tillarini va texnologiyani o'rgansin, lekin ildizi ona tilida, odobi va mehrida qolsin.</p>
@@ -486,7 +486,7 @@ footer{padding:60px 0 30px;color:var(--muted);font-size:15px}
 <p class="lead">Biz bolani faqat imtihonga emas, dunyo bilan erkin muloqot qilishga va texnologiya yaratishga tayyorlaymiz. Ildizi esa ona tilida qoladi.</p>
 <div class="acts"><a class="btn btn-p" href="#bosqich">Farzandim uchun mos sinf {ic('arrow')}</a><a class="btn btn-l" href="{PHONE_T}">{ic('phone')} {PHONE}</a></div>
 <div class="trust"><div><b>TOP-10</b><span>IRN imtihonida respublika bo'yicha</span></div><div><b>12</b><span>grant g'olibi birinchi yilda</span></div><div><b>3 mahal</b><span>issiq ovqat maktabda</span></div></div></div>
-<div class="collage" aria-hidden="true"><img class="c1" src="{A}campus/oquvchilar.jpg" alt=""><img class="c2" src="{A}campus/it-xona.jpg" alt=""><img class="c3" src="{A}campus/doska.jpg" alt="">
+<div class="collage" aria-hidden="true"><img class="c1" src="{A}campus/oquvchilar.webp" alt=""><img class="c2" src="{A}campus/it-xona.webp" alt=""><img class="c3" src="{A}campus/doska.webp" alt="">
 <span class="chip k1"><span class="dot">18</span><span>bola guruhda<small>Pre-School</small></span></span><span class="chip k2"><span class="dot">EN</span><span>Har kuni ingliz tili<small>Pre-School'dan boshlab</small></span></span></div></div></section>
 <div class="w" id="bosqich"><div class="picker rv"><h2>Farzandingiz necha yoshda?</h2>
 <div class="tabs" role="tablist" aria-label="Yosh">{tabs}</div>{panels}</div></div>
@@ -668,7 +668,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--m);font-
  .calc .in,.calc .out,.form{padding:24px}}
 '''
     vids = [('it-5sinf', '5-sinf · IT darsi'), ('english-7sinf', '7-sinf · English'), ('ochilish', 'Maktab ochilishi')]
-    wall = ''.join(f'<figure><video data-autoplay muted loop playsinline preload="metadata" poster="{A}videos/{v}.jpg" src="{A}videos/{v}.mp4"></video><figcaption>{e(c)}</figcaption></figure>' for v, c in vids)
+    wall = ''.join(f'<figure><video data-autoplay muted loop playsinline preload="metadata" poster="{A}videos/{v}.webp" src="{A}videos/{v}.mp4"></video><figcaption>{e(c)}</figcaption></figure>' for v, c in vids)
     tick = ['<b>TOP-10</b> IRN imtihonida respublika bo\'yicha', '<b>100 mln</b> so\'mlik grant fondi', '<b>12</b> grant g\'olibi', '<b>50+</b> o\'quvchi IRN olimpiadasida',
             '<b>IELTS 7.5</b> natijali instructor', '<b>ADChTI</b> bilan hamkorlik', '<b>3 mahal</b> ovqat', '<b>08:30–16:00</b> dars vaqti']
     tick_html = ''.join(f'<span>{t}</span>' for t in tick) * 2
@@ -736,16 +736,16 @@ a.c em{display:block;font-style:normal;font-size:13px;color:#1F8A3A;font-weight:
 <body><main><h1>Saytning 3 ta yangi varianti</h1>
 <p class="s">Har birini oching va oxirigacha ko'rib chiqing: menyu, filtrlar, ustozlar oynasi, galereya, videolar va ariza formasi ishlaydi. Matn, rasm va videolar saytdagi haqiqiy ma'lumotlardan. Hozirgi sayt o'zgarmagan.</p>
 <div class="g">
-<a class="c" href="1-akademiya.html"><img src="shot-akademiya.jpg" alt=""><div><b>1 · Akademiya</b><span>Britaniya xususiy maktablari tuzilmasi (Eton, Harrow): mega-menyu, rasm ostida 3 ta asosiy harakat, asoschi so'zi, filtrlanadigan natijalar, qabul markazi.</span><em>Andoza: Eton College, Harrow</em></div></a>
-<a class="c" href="2-oila.html"><img src="shot-oila.jpg" alt=""><div><b>2 · Oila</b><span>Ota-onaga qaratilgan, iliq uslub: "Farzandingiz necha yoshda?" tanlovi, kollaj, 3 qadamli ariza, turkumli galereya.</span><em>Andoza: Thompson International School, ISB</em></div></a>
-<a class="c" href="3-kelajak.html"><img src="shot-kelajak.jpg" alt=""><div><b>3 · Kelajak</b><span>Universitet va STEM uslubi, to'q fon: darslardan jonli videolar, bo'limlar ko'rsatkichi, grantni hisoblovchi kalkulyator.</span><em>Andoza: WIUT, Minerva, STEM maktablari</em></div></a>
+<a class="c" href="1-akademiya.html"><img src="shot-akademiya.webp" alt=""><div><b>1 · Akademiya</b><span>Britaniya xususiy maktablari tuzilmasi (Eton, Harrow): mega-menyu, rasm ostida 3 ta asosiy harakat, asoschi so'zi, filtrlanadigan natijalar, qabul markazi.</span><em>Andoza: Eton College, Harrow</em></div></a>
+<a class="c" href="2-oila.html"><img src="shot-oila.webp" alt=""><div><b>2 · Oila</b><span>Ota-onaga qaratilgan, iliq uslub: "Farzandingiz necha yoshda?" tanlovi, kollaj, 3 qadamli ariza, turkumli galereya.</span><em>Andoza: Thompson International School, ISB</em></div></a>
+<a class="c" href="3-kelajak.html"><img src="shot-kelajak.webp" alt=""><div><b>3 · Kelajak</b><span>Universitet va STEM uslubi, to'q fon: darslardan jonli videolar, bo'limlar ko'rsatkichi, grantni hisoblovchi kalkulyator.</span><em>Andoza: WIUT, Minerva, STEM maktablari</em></div></a>
 </div><a class="cur" href="../">← Hozirgi saytga qaytish</a></main></body></html>'''
 
 
 if __name__ == '__main__':
     import glob
     os.makedirs(OUT, exist_ok=True)
-    for old in glob.glob(os.path.join(OUT, '*')):
+    for old in glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, '*.js')):  # keep shot-*.webp previews
         os.remove(old)
     for name, fn in (('1-akademiya.html', akademiya), ('2-oila.html', oila), ('3-kelajak.html', kelajak)):
         open(os.path.join(OUT, name), 'w', encoding='utf-8').write(translit(fn()))
