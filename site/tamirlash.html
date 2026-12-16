@@ -81,8 +81,8 @@ main{position:relative;z-index:1}
   function rnd(a,b){return a+Math.random()*(b-a)}
   function make(top){var big=Math.random()<.55;
     return {x:rnd(0,W),y:top?rnd(-H,0)-20:rnd(0,H),big:big,s:big?rnd(10,30):rnd(1.5,3.6),
-      vy:big?rnd(.35,1):rnd(.5,1.3),ph:rnd(0,6.3),sw:rnd(.3,1.1),a:big?rnd(.5,.95):rnd(.35,.85),
-      r:rnd(0,6.3),vr:rnd(-.01,.01),ix:0,iy:0}}
+      vy:big?rnd(.15,.45):rnd(.22,.55),ph:rnd(0,6.3),sw:rnd(.15,.5),a:big?rnd(.5,.95):rnd(.35,.85),
+      r:rnd(0,6.3),vr:rnd(-.005,.005),ix:0,iy:0}}
   function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
     var n=Math.round(Math.min(260,Math.max(90,W*H/5200)));
     while(F.length<n)F.push(make(false)); F.length=n;}
@@ -94,18 +94,20 @@ main{position:relative;z-index:1}
   addEventListener('pointerdown',function(e){move(e.clientX,e.clientY)},{passive:true});
   document.addEventListener('pointerleave',function(){mouse.x=mouse.y=-1e4;mouse.t=0});
   addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'){mouse.x=mouse.y=-1e4;mouse.t=0}});
-  var R=130,run=true;
-  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(tick)});
+  var R=130,run=true,last=0;
+  document.addEventListener('visibilitychange',function(){var was=run;run=!document.hidden;if(run&&!was){last=0;requestAnimationFrame(tick)}});
+  // tezlik ekran chastotasiga bog'liq emas (60/120/144 Hz)
   function tick(t){if(!run)return;
+    var k=last?Math.min((t-last)/16.667,3):1;last=t;
     cx.clearRect(0,0,W,H);
-    mouse.vx*=.9;mouse.vy*=.9;
+    mouse.vx*=Math.pow(.9,k);mouse.vy*=Math.pow(.9,k);
     for(var i=0;i<F.length;i++){var f=F[i];
       var dx=f.x-mouse.x,dy=f.y-mouse.y,d2=dx*dx+dy*dy;
       if(d2<R*R){var d=Math.sqrt(d2)||1,p=(1-d/R);
-        f.ix+=dx/d*p*2.2+mouse.vx*p*.25; f.iy+=dy/d*p*1.6+mouse.vy*p*.25;
-        f.vr+=(dx>0?1:-1)*p*.02}
-      f.ix*=.94;f.iy*=.94;f.vr*=.985; if(Math.abs(f.vr)<.004)f.vr+=(Math.random()-.5)*.002;
-      f.x+=Math.sin(t/1600+f.ph)*f.sw+f.ix; f.y+=f.vy+f.iy; f.r+=f.vr;
+        f.ix+=(dx/d*p*2.2+mouse.vx*p*.25)*k; f.iy+=(dy/d*p*1.6+mouse.vy*p*.25)*k;
+        f.vr+=(dx>0?1:-1)*p*.02*k}
+      var dm=Math.pow(.94,k);f.ix*=dm;f.iy*=dm;f.vr*=Math.pow(.985,k); if(Math.abs(f.vr)<.002)f.vr+=(Math.random()-.5)*.001;
+      f.x+=(Math.sin(t/2600+f.ph)*f.sw+f.ix)*k; f.y+=(f.vy+f.iy)*k; f.r+=f.vr*k;
       if(f.y>H+40||f.x<-60||f.x>W+60){var n=make(true);n.y=-40;F[i]=f=n}
       cx.globalAlpha=f.a;
       if(f.big){cx.save();cx.translate(f.x,f.y);cx.rotate(f.r);cx.drawImage(sp,-f.s/2,-f.s/2,f.s,f.s);cx.restore()}
