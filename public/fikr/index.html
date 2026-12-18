@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fikringiz muhim — Zafar International School</title>
+<meta name="description" content="Zafar International School: taklif, e'tiroz va so'rovnoma. Fikringizni anonim yuboring.">
+<meta name="theme-color" content="#0E3D38">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--bg:#0E3D38;--bg2:#0B332F;--card:#114540;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.35);--g:#2DB441;--gl:#8BE89A;--ink:#fff;--soft:#CFE3DC;--mute:#9DBFB5;--dk:#05241F;--y:#F9CE14;--r:#FF7A6B}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{min-height:100vh;background:radial-gradient(900px 520px at 85% -5%,#145049 0%,transparent 60%),var(--bg) fixed;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2}
+a{color:var(--gl)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.wide{max-width:1120px}
+header{padding:28px 0 8px;text-align:center}
+header img{height:54px;width:auto}
+.top h1{font-size:clamp(28px,6vw,38px);margin:26px 0 8px}
+.top p{color:var(--soft)}
+.tabs{display:flex;justify-content:center;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
+.tabs a,.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:700 15px system-ui,sans-serif;text-decoration:none;border:2px solid var(--line2);color:#fff;background:transparent;cursor:pointer;min-height:44px}
+.tabs a.on,.pill.p{background:var(--g);border-color:var(--g);color:var(--dk)}
+.pill:disabled{opacity:.55;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.kinds button{border:2px solid var(--line2);background:transparent;color:#fff;border-radius:18px;padding:14px 6px;font:700 16px system-ui,sans-serif;cursor:pointer;min-height:64px}
+.kinds button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--dk)}
+.kinds span{display:block;font-weight:500;font-size:13px;opacity:.8}
+@media(max-width:420px){.kinds button{font-size:14px;padding:12px 4px}.kinds span{font-size:12px}.card{padding:18px 16px}}
+label,.lbl{display:block;font-weight:700;font-size:14px;margin:18px 0 8px;color:var(--soft)}
+input,select,textarea{width:100%;font:16px system-ui,sans-serif;padding:13px 14px;border:1.5px solid var(--line2);border-radius:14px;background:var(--bg2);color:#fff}
+input::placeholder,textarea::placeholder{color:#7FA39A}
+select option{background:var(--bg2)}
+textarea{min-height:140px;resize:vertical}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line2);background:transparent;color:#fff;border-radius:999px;padding:8px 15px;font:600 14px system-ui,sans-serif;cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:#fff;color:var(--dk);border-color:#fff}
+.q{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stars{display:flex}
+.stars button{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:rgba(255,255,255,.22);padding:4px;min-width:40px;min-height:44px}
+.stars button.on{color:var(--y)}
+.send{width:100%;justify-content:center;margin-top:22px;font-size:17px;padding:15px}
+.note{font-size:13px;color:var(--mute)}
+.err{color:var(--r);font-size:14px;min-height:20px;margin-top:8px}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;color:#fff;margin-top:18px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--g)}
+.done{text-align:center;padding:34px 22px}
+.done img{width:64px;margin:0 auto 14px;display:block}
+.code{font:800 34px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--y);background:var(--bg2);border:1.5px dashed var(--line2);border-radius:16px;padding:12px 18px;margin:14px auto;display:inline-block}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:18px 0 34px;border-top:1px solid var(--line);margin-top:18px}
+footer .tabs{margin:0 0 12px}
+footer .tabs a{font-size:14px;padding:9px 15px;min-height:40px}
+/* admin */
+.abar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;flex-wrap:wrap}
+.abar img{height:44px}
+.abar h1{font-size:20px;color:var(--soft);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:34px;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+.stat.hot{border-color:var(--y)}.stat.hot b{color:var(--y)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14px;margin:9px 0;color:var(--soft)}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--g)}
+.bar .t{height:10px;border-radius:6px;background:var(--bg2)}
+.bar b{color:#fff;text-align:end}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.tools select,.tools input{width:auto;flex:1 1 150px;padding:10px 12px}
+.item{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px;background:var(--bg2);border-inline-start:5px solid var(--line2)}
+.item.yangi{border-inline-start-color:var(--y)}.item.jarayonda{border-inline-start-color:#fff}.item.hal_qilindi{border-inline-start-color:var(--g)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute);margin-bottom:8px;align-items:center}
+.tag{background:rgba(255,255,255,.1);border-radius:999px;padding:3px 10px;color:#fff;font-weight:700}
+.tag.etiroz{background:rgba(255,122,107,.18);color:#FFB3AA}.tag.taklif{background:rgba(45,180,65,.2);color:var(--gl)}.tag.sorovnoma{background:rgba(249,206,20,.16);color:var(--y)}
+.st-yangi{color:var(--y);font-weight:700}.st-hal_qilindi{color:var(--gl);font-weight:700}.st-jarayonda{color:#fff;font-weight:700}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(45,180,65,.1);font-size:14px;color:var(--soft);white-space:pre-wrap}
+details summary{cursor:pointer;color:var(--gl);font-weight:700;margin-top:10px;min-height:32px;padding-top:4px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.demo{background:var(--y);color:var(--dk);border-radius:14px;padding:9px 14px;font-size:13px;font-weight:600;margin:0 0 14px;text-align:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.pill,.kinds button,.chips button{transition:background .15s,color .15s,transform .1s}.pill:active{transform:scale(.98)}}
+</style>
+</head>
+<body>
+
+<!-- ===== PUBLIC ===== -->
+<div id="pub">
+  <div class="wrap">
+    <header class="top">
+      <img src="assets/logo-h-light.png" alt="Zafar International School">
+      <h1 id="pTitle">Sizning fikringiz muhim</h1>
+      <p id="pSub">Taklif, e'tiroz yoki so'rovnoma. Murojaatingizni faqat maktab ma'muriyati ko'radi.</p>
+      <nav class="tabs"><a href="#" id="nForm">Fikr yuborish</a><a href="#holat" id="nHolat">Javobni tekshirish</a></nav>
+    </header>
+    <div class="demo" id="demoNote" hidden>Sinov rejimi: ma'lumotlar bazaga yozilmaydi.</div>
+
+    <section id="vForm">
+      <form class="card" id="f" novalidate>
+        <span class="lbl" style="margin-top:0">Murojaat turi</span>
+        <div class="kinds" role="group" aria-label="Murojaat turi">
+          <button type="button" data-k="taklif" aria-pressed="true">Taklif<span>g'oya, yaxshilash</span></button>
+          <button type="button" data-k="etiroz" aria-pressed="false">E'tiroz<span>shikoyat, muammo</span></button>
+          <button type="button" data-k="sorovnoma" aria-pressed="false">So'rovnoma<span>maktabni baholang</span></button>
+        </div>
+
+        <label for="role">Siz kimsiz?</label>
+        <select id="role"><option value="oquvchi">O'quvchi</option><option value="ota-ona">Ota-ona</option><option value="oqituvchi">O'qituvchi / xodim</option><option value="boshqa">Boshqa</option></select>
+
+        <div id="topicBox"><span class="lbl">Mavzu</span><div class="chips" id="topics"></div></div>
+        <div id="surveyBox" hidden><span class="lbl">1 dan 5 gacha baholang</span><div id="qs"></div></div>
+
+        <label for="msg" id="msgLabel">Taklifingizni yozing</label>
+        <textarea id="msg" maxlength="3000" placeholder="Batafsil yozing: nima bo'ldi, qachon, qayerda, qanday yechim taklif qilasiz…"></textarea>
+        <div class="note"><span id="cnt">0</span>/3000</div>
+
+        <label class="check"><input type="checkbox" id="anon" checked> Anonim yuborish</label>
+        <div class="row" id="who" hidden>
+          <div><label for="name">Ism</label><input id="name" maxlength="80" autocomplete="name"></div>
+          <div><label for="phone">Telefon (javob uchun)</label><input id="phone" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __"></div>
+        </div>
+
+        <button class="pill p send" id="send">Yuborish</button>
+        <div class="err" id="ferr" role="alert"></div>
+        <p class="note">Yuborgach sizga kuzatuv kodi beriladi — shu kod bilan ma'muriyat javobini ko'rasiz.</p>
+      </form>
+
+      <div class="card done" id="ok" hidden>
+        <img src="assets/mark.png" alt="">
+        <h2>Rahmat! Murojaatingiz qabul qilindi</h2>
+        <p class="note" style="margin-top:8px">Kuzatuv kodingiz — uni saqlab qo'ying yoki rasmga oling:</p>
+        <div class="code" id="okCode"></div>
+        <p class="note">"Javobni tekshirish" bo'limida shu kod bilan javobni ko'rasiz.</p>
+        <div class="tabs" style="margin-bottom:0"><button class="pill" type="button" id="copyCode">Kodni nusxalash</button><button class="pill p" type="button" id="again">Yana yozish</button></div>
+      </div>
+    </section>
+
+    <section id="vHolat" hidden>
+      <form class="card" id="sf">
+        <label for="scode" style="margin-top:0">Kuzatuv kodi</label>
+        <input id="scode" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="Masalan: 7F3A9C21">
+        <button class="pill p send">Tekshirish</button>
+        <div class="err" id="serr" role="alert"></div>
+        <div id="sres"></div>
+      </form>
+    </section>
+
+    <footer>
+      <nav class="tabs"><a href="tel:+998781137773">78 113 77 73</a><a href="https://t.me/ZISaloqa">Telegram @ZISaloqa</a></nav>
+      Oltinko'l t., Chinobod ko'chasi, 7 · mo'ljal: Pochta binosi
+    </footer>
+  </div>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div id="adm" hidden>
+  <div class="wrap wide">
+    <div class="abar">
+      <img src="assets/logo-h-light.png" alt="Zafar International School">
+      <h1>Murojaatlar paneli</h1>
+      <div class="tools" style="margin:0"><button class="pill" type="button" id="reload">Yangilash</button><button class="pill" type="button" id="logout">Chiqish</button></div>
+    </div>
+    <div class="demo" id="demoNote2" hidden>Sinov rejimi: ma'lumotlar bazaga yozilmaydi.</div>
+
+    <form class="card" id="lf" hidden style="max-width:420px;margin:30px auto">
+      <h2>Ma'muriyat uchun kirish</h2>
+      <label for="lemail">Email</label><input id="lemail" type="email" autocomplete="username">
+      <label for="lpass">Parol</label><input id="lpass" type="password" autocomplete="current-password">
+      <button class="pill p send">Kirish</button>
+      <div class="err" id="lerr" role="alert"></div>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="grid">
+        <div class="card">
+          <div class="tools">
+            <select id="fk" aria-label="Tur"><option value="">Barcha turlar</option><option value="taklif">Taklif</option><option value="etiroz">E'tiroz</option><option value="sorovnoma">So'rovnoma</option></select>
+            <select id="fs" aria-label="Holat"><option value="">Barcha holatlar</option><option value="yangi">Yangi</option><option value="jarayonda">Jarayonda</option><option value="hal_qilindi">Hal qilindi</option></select>
+            <input id="fq" placeholder="Qidirish: matn, kod, ism…" aria-label="Qidirish">
+          </div>
+          <div id="list"></div>
+        </div>
+        <aside>
+          <div class="card"><h3>So'rovnoma natijalari</h3><p class="note" id="svN"></p><div id="avg"></div></div>
+          <div class="card"><h3>Mavzular bo'yicha</h3><div id="tops"></div></div>
+          <div class="card"><h3>Eksport</h3><p class="note">Barcha murojaatlarni Excel uchun CSV qilib nusxalaydi.</p><button class="pill" type="button" id="csv" style="margin-top:10px">CSV nusxalash</button></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+/* ====== SOZLAMA ====== demo:true yoki manzil oxirida ?demo -> sinov rejimi (bazaga yozmaydi) */
+const CONFIG = {
+  demo: false,
+  url: "https://gugsyghrxkgflirtbhrb.supabase.co",
+  key: "sb_publishable_bhF2jRl64qY9yUbn6Orzuw_I7Dj-PEa"
+};
+const DEMO = CONFIG.demo || /[?&]demo\b/.test(location.search);
+
+const KIND = {taklif:"Taklif",etiroz:"E'tiroz",sorovnoma:"So'rovnoma"};
+const ROLE = {oquvchi:"O'quvchi","ota-ona":"Ota-ona",oqituvchi:"O'qituvchi",boshqa:"Boshqa"};
+const STAT = {yangi:"Yangi",jarayonda:"Jarayonda",hal_qilindi:"Hal qilindi"};
+const TOPICS = ["Ta'lim sifati","O'qituvchi","Ovqatlanish","Tozalik","Xavfsizlik","Transport","To'lov","Sport va to'garaklar","Boshqa"];
+const QS = [["talim","Ta'lim sifati"],["oqituvchi","O'qituvchilar munosabati"],["ovqat","Ovqatlanish"],["tozalik","Tozalik va qulaylik"],["xavfsizlik","Xavfsizlik"],["togarak","Sport va to'garaklar"]];
+
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = d => new Date(d).toLocaleString("uz-UZ",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+
+let sb = null;
+if (!DEMO && window.supabase) sb = window.supabase.createClient(CONFIG.url, CONFIG.key);
+$("demoNote").hidden = $("demoNote2").hidden = !!sb;
+
+/* ---- demo storage ---- */
+const LS = "zis26_feedback";
+let mem = null;
+const dLoad = () => { if (mem) return mem; try { return mem = JSON.parse(localStorage.getItem(LS)) || []; } catch { return mem = []; } };
+const dSave = a => { mem = a; try { localStorage.setItem(LS, JSON.stringify(a)); } catch {} };
+const newCode = () => Math.random().toString(16).slice(2,10).toUpperCase().padEnd(8,"0");
+
+const api = {
+  async submit(p) {
+    if (sb) { const {data,error} = await sb.rpc("submit_feedback", p); if (error) throw error; return data; }
+    const code = newCode(), a = dLoad();
+    a.unshift({id:code, code, kind:p.p_kind, role:p.p_role, topic:p.p_topic, message:p.p_message, ratings:p.p_ratings, name:p.p_name, phone:p.p_phone, status:"yangi", reply:null, created_at:new Date().toISOString()});
+    dSave(a); return code;
+  },
+  async status(code) {
+    if (sb) { const {data,error} = await sb.rpc("feedback_status", {p_code: code}); if (error) throw error; return data?.[0] || null; }
+    return dLoad().find(x => x.code === code.trim().toUpperCase()) || null;
+  },
+  async list() {
+    if (sb) { const {data,error} = await sb.from("feedback").select("*").order("created_at",{ascending:false}).limit(2000); if (error) throw error; return data; }
+    return dLoad();
+  },
+  async update(id, patch) {
+    if (sb) { const {error} = await sb.from("feedback").update({...patch, updated_at:new Date().toISOString()}).eq("id", id); if (error) throw error; return; }
+    const a = dLoad(), x = a.find(r => r.id === id); Object.assign(x, patch); dSave(a);
+  }
+};
+
+/* ---- routing: #holat, #admin ---- */
+function route() {
+  const h = location.hash.slice(1), admin = h === "admin";
+  $("pub").hidden = admin; $("adm").hidden = !admin;
+  if (admin) { document.title = "Murojaatlar paneli — ZIS"; openAdmin(); return; }
+  document.title = "Fikringiz muhim — Zafar International School";
+  const st = h === "holat";
+  $("vForm").hidden = st; $("vHolat").hidden = !st;
+  $("nForm").classList.toggle("on", !st); $("nHolat").classList.toggle("on", st);
+  $("pTitle").textContent = st ? "Murojaatingiz holati" : "Sizning fikringiz muhim";
+  $("pSub").textContent = st ? "Yuborishda berilgan kuzatuv kodini kiriting." : "Taklif, e'tiroz yoki so'rovnoma. Murojaatingizni faqat maktab ma'muriyati ko'radi.";
+}
+addEventListener("hashchange", route);
+
+/* ---- form ---- */
+let kind = "taklif", topic = "", ratings = {};
+$("topics").innerHTML = TOPICS.map(t => `<button type="button" aria-pressed="false">${esc(t)}</button>`).join("");
+$("topics").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  topic = topic === b.textContent ? "" : b.textContent;
+  for (const x of $("topics").children) x.setAttribute("aria-pressed", x.textContent === topic);
+});
+$("qs").innerHTML = QS.map(([k,l]) => `<div class="q"><span>${esc(l)}</span><span class="stars" data-q="${k}" role="group" aria-label="${esc(l)}">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n} ball">★</button>`).join("")}</span></div>`).join("");
+$("qs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const g = b.parentElement, n = +b.dataset.n; ratings[g.dataset.q] = n;
+  for (const s of g.children) s.classList.toggle("on", +s.dataset.n <= n);
+});
+document.querySelector(".kinds").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  kind = b.dataset.k;
+  for (const x of document.querySelectorAll(".kinds button")) x.setAttribute("aria-pressed", x === b);
+  $("surveyBox").hidden = kind !== "sorovnoma"; $("topicBox").hidden = kind === "sorovnoma";
+  $("msgLabel").textContent = kind === "sorovnoma" ? "Qo'shimcha izoh (ixtiyoriy)" : kind === "etiroz" ? "Muammoni batafsil yozing" : "Taklifingizni yozing";
+});
+$("msg").addEventListener("input", () => $("cnt").textContent = $("msg").value.length);
+$("anon").addEventListener("change", () => $("who").hidden = $("anon").checked);
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault(); $("ferr").textContent = "";
+  const msg = $("msg").value.trim();
+  if (kind === "sorovnoma" ? Object.keys(ratings).length < 3 : msg.length < 5) {
+    $("ferr").textContent = kind === "sorovnoma" ? "Kamida 3 ta savolni baholang." : "Iltimos, fikringizni yozing (kamida 5 belgi).";
+    return;
+  }
+  $("send").disabled = true; $("send").textContent = "Yuborilmoqda…";
+  try {
+    const anon = $("anon").checked;
+    const code = await api.submit({p_kind:kind, p_role:$("role").value, p_topic: kind==="sorovnoma" ? null : topic || null, p_message: msg || null,
+      p_ratings: kind==="sorovnoma" ? ratings : null, p_name: anon ? null : $("name").value, p_phone: anon ? null : $("phone").value});
+    $("okCode").textContent = code; $("f").hidden = true; $("ok").hidden = false; scrollTo(0,0);
+    $("f").reset(); ratings = {}; topic = ""; $("cnt").textContent = 0; $("who").hidden = true;
+    for (const s of document.querySelectorAll(".stars button,.chips button")) { s.classList.remove("on"); s.setAttribute("aria-pressed", false); }
+  } catch (err) { $("ferr").textContent = "Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."; console.error(err); }
+  $("send").disabled = false; $("send").textContent = "Yuborish";
+});
+$("again").addEventListener("click", () => { $("ok").hidden = true; $("f").hidden = false; });
+$("copyCode").addEventListener("click", async e => {
+  try { await navigator.clipboard.writeText($("okCode").textContent); e.target.textContent = "Nusxalandi ✓"; } catch { e.target.textContent = "Kodni yozib oling"; }
+});
+
+/* ---- status ---- */
+$("sf").addEventListener("submit", async e => {
+  e.preventDefault(); $("serr").textContent = ""; $("sres").innerHTML = "";
+  const c = $("scode").value.trim(); if (!c) return;
+  try {
+    const r = await api.status(c);
+    if (!r) { $("serr").textContent = "Bunday kod topilmadi. Kodni tekshirib qayta kiriting."; return; }
+    $("sres").innerHTML = `<div class="item ${esc(r.status)}"><div class="meta"><span class="tag ${esc(r.kind)}">${esc(KIND[r.kind])}</span><span>${esc(fmt(r.created_at))}</span><span class="st-${esc(r.status)}">${esc(STAT[r.status])}</span></div>
+      ${r.reply ? `<div class="reply"><b>Ma'muriyat javobi:</b>\n${esc(r.reply)}</div>` : `<div class="msg note">Hozircha javob yo'q — murojaatingiz ko'rib chiqilmoqda.</div>`}</div>`;
+  } catch (err) { $("serr").textContent = "Xatolik yuz berdi. Keyinroq urinib ko'ring."; console.error(err); }
+});
+
+/* ---- admin ---- */
+let rows = [];
+async function openAdmin() {
+  if (sb) {
+    const {data} = await sb.auth.getSession();
+    if (!data.session) { $("lf").hidden = false; $("panel").hidden = true; $("logout").hidden = $("reload").hidden = true; return; }
+  }
+  $("lf").hidden = true; $("panel").hidden = false; $("logout").hidden = $("reload").hidden = false; load();
+}
+$("lf").addEventListener("submit", async e => {
+  e.preventDefault(); $("lerr").textContent = "";
+  const {error} = await sb.auth.signInWithPassword({email:$("lemail").value.trim(), password:$("lpass").value});
+  $("lpass").value = "";
+  if (error) { $("lerr").textContent = "Email yoki parol noto'g'ri."; return; }
+  openAdmin();
+});
+$("logout").addEventListener("click", async () => { if (sb) await sb.auth.signOut(); location.hash = ""; });
+$("reload").addEventListener("click", load);
+for (const id of ["fk","fs","fq"]) $(id).addEventListener("input", draw);
+
+async function load() {
+  try { rows = await api.list(); draw(); }
+  catch (err) { $("list").innerHTML = `<p class="err">Ruxsat yo'q: bu email ma'muriyat ro'yxatida emas yoki ulanishda xatolik.</p>`; console.error(err); }
+}
+function draw() {
+  const c = k => rows.filter(r => r.kind === k).length, nw = rows.filter(r => r.status === "yangi").length;
+  const st = [["Jami murojaat", rows.length],["Javob kutmoqda", nw, nw ? "hot" : ""],["Taklif", c("taklif")],["E'tiroz", c("etiroz")],["So'rovnoma", c("sorovnoma")]];
+  $("stats").innerHTML = st.map(([l,n,cl]) => `<div class="stat ${cl||""}"><b>${n}</b><span>${l}</span></div>`).join("");
+
+  const sv = rows.filter(r => r.kind === "sorovnoma" && r.ratings);
+  $("svN").textContent = sv.length ? `${sv.length} ta javob, o'rtacha ball (5 dan)` : "Hozircha so'rovnoma javobi yo'q.";
+  $("avg").innerHTML = sv.length ? QS.map(([k,l]) => {
+    const v = sv.map(r => +r.ratings[k]).filter(Boolean), m = v.length ? v.reduce((a,b)=>a+b,0)/v.length : 0;
+    return `<div class="bar"><span>${esc(l)}</span><div class="t"><i style="width:${m/5*100}%"></i></div><b>${m ? m.toFixed(1) : "—"}</b></div>`;
+  }).join("") : "";
+
+  const tc = {}; for (const r of rows) if (r.topic) tc[r.topic] = (tc[r.topic]||0) + 1;
+  const te = Object.entries(tc).sort((a,b)=>b[1]-a[1]), tm = te[0]?.[1] || 1;
+  $("tops").innerHTML = te.length ? te.map(([t,n]) => `<div class="bar"><span>${esc(t)}</span><div class="t"><i style="width:${n/tm*100}%"></i></div><b>${n}</b></div>`).join("") : `<p class="note">Hozircha ma'lumot yo'q.</p>`;
+
+  const fk = $("fk").value, fs = $("fs").value, q = $("fq").value.toLowerCase();
+  const list = rows.filter(r => (!fk || r.kind===fk) && (!fs || r.status===fs) && (!q || [r.message,r.topic,r.name,r.phone,r.code,r.reply].join(" ").toLowerCase().includes(q)));
+  $("list").innerHTML = list.length ? list.map(r => `
+    <div class="item ${esc(r.status)}" data-id="${esc(r.id)}">
+      <div class="meta"><span class="tag ${esc(r.kind)}">${esc(KIND[r.kind])}</span>${r.topic?`<span class="tag">${esc(r.topic)}</span>`:""}<span>${esc(ROLE[r.role]||"")}</span><span>${esc(fmt(r.created_at))}</span><span>#${esc(r.code)}</span><span class="st-${esc(r.status)}">${esc(STAT[r.status])}</span></div>
+      ${r.ratings ? `<div class="note">${QS.filter(([k])=>r.ratings[k]).map(([k,l])=>`${esc(l)}: ${esc(r.ratings[k])}★`).join(" · ")}</div>` : ""}
+      ${r.message ? `<div class="msg">${esc(r.message)}</div>` : ""}
+      <div class="note" style="margin-top:6px">${r.name || r.phone ? esc([r.name, r.phone].filter(Boolean).join(" · ")) : "Anonim"}</div>
+      ${r.reply ? `<div class="reply"><b>Javob:</b> ${esc(r.reply)}</div>` : ""}
+      <details><summary>${r.reply ? "Javobni tahrirlash" : "Javob berish"}</summary>
+        <label>Holat</label><select class="st">${Object.entries(STAT).map(([k,l])=>`<option value="${k}" ${k===r.status?"selected":""}>${l}</option>`).join("")}</select>
+        <label>Javob (murojaatchi kuzatuv kodi orqali ko'radi)</label><textarea class="rp" maxlength="3000">${esc(r.reply||"")}</textarea>
+        <button class="pill p sv" type="button" style="margin-top:12px">Saqlash</button>
+      </details>
+    </div>`).join("") : `<div class="empty">Murojaat topilmadi.</div>`;
+}
+$("list").addEventListener("click", async e => {
+  if (!e.target.classList.contains("sv")) return;
+  const it = e.target.closest(".item"), b = e.target;
+  b.disabled = true; b.textContent = "Saqlanmoqda…";
+  try { await api.update(it.dataset.id, {status: it.querySelector(".st").value, reply: it.querySelector(".rp").value.trim() || null}); await load(); }
+  catch (err) { b.disabled = false; b.textContent = "Xatolik — qayta urinish"; console.error(err); }
+});
+$("csv").addEventListener("click", async e => {
+  const h = ["kod","sana","tur","rol","mavzu","matn","baholar","ism","telefon","holat","javob"];
+  const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const t = [h.join(",")].concat(rows.map(r => [r.code, fmt(r.created_at), KIND[r.kind], ROLE[r.role], r.topic, r.message, r.ratings?JSON.stringify(r.ratings):"", r.name, r.phone, STAT[r.status], r.reply].map(q).join(","))).join("\n");
+  try { await navigator.clipboard.writeText(t); e.target.textContent = "Nusxalandi ✓"; } catch { e.target.textContent = "Nusxalab bo'lmadi"; }
+  setTimeout(() => e.target.textContent = "CSV nusxalash", 2000);
+});
+
+route();
+}
+</script>
+</body>
+</html>
